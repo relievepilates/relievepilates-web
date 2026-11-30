@@ -1,24 +1,839 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relieve Pilates</title>
+  <title>RELIEVE PILATES // Awakening Your Peak Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 80px 20px;
-      background-color: #f8f7f4;
-      color: #222;
+    :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #9d4edd;
+      --dark-bg: #07090f;
     }
-    h1 {
-      margin-bottom: 12px;
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-cyber { font-family: 'Orbitron', sans-serif; }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.08);
+    }
+    .system-window {
+      background: linear-gradient(135deg, rgba(10, 18, 38, 0.95), rgba(22, 12, 46, 0.95));
+      border: 1px solid #00f0ff;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.12);
+    }
+    .flying-orb {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff 10%, #00f0ff 55%, #9d4edd 100%);
+      box-shadow: 0 0 20px #00f0ff, 0 0 40px #9d4edd;
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(157, 78, 221, 0.8); }
+    }
+    .cart-dock { animation: pulseGlow 3s infinite; }
+    .tab-active {
+      background: linear-gradient(90deg, rgba(0,240,255,0.2), rgba(157,78,221,0.2));
+      border-bottom: 2px solid #00f0ff;
+      color: #00f0ff;
     }
   </style>
 </head>
-<body>
-  <h1>Relieve Pilates</h1>
-  <p>Website sedang dalam tahap pengembangan.</p>
+<body class="min-h-screen pb-28">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="sticky top-0 z-40 glass-panel border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center font-cyber font-black text-slate-950">R</div>
+        <div>
+          <span class="font-cyber font-bold tracking-wider text-white text-lg">RELIEVE <span class="text-cyan-400">PILATES</span></span>
+          <span class="block text-[10px] tracking-[0.25em] text-purple-300 uppercase">System Awakening v2.6</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <button onclick="switchPage('studio')" id="nav-studio" class="px-3 py-2 rounded-t tab-active transition">STUDIO & PACKAGES</button>
+        <button onclick="switchPage('adventure')" id="nav-adventure" class="px-3 py-2 rounded-t text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <span>⚔️ ADVENTURE MODE</span>
+          <span id="badge-sessions" class="bg-cyan-500 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchPage('admin')" id="nav-admin" class="px-3 py-2 rounded-t text-slate-400 hover:text-purple-300 transition">⚙️ ADMIN CMS</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE 1: STUDIO & GAMIFIED STORE ==================== -->
+  <main id="page-studio" class="max-w-7xl mx-auto px-4 pt-8 space-y-16">
+    
+    <!-- HERO & STUDIO EXPLANATION -->
+    <section class="relative rounded-3xl overflow-hidden system-window p-8 md:p-12">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-5">
+          <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 text-xs font-cyber tracking-widest">
+            [ SYSTEM NOTIFICATION: NEW QUEST AVAILABLE ]
+          </div>
+          <h1 id="studio-title" class="font-cyber text-3xl md:text-5xl font-black leading-tight text-white">
+            TRANSFORM YOUR POSTURE. <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">LEVEL UP YOUR BODY.</span>
+          </h1>
+          <p id="studio-desc" class="text-slate-300 leading-relaxed text-sm md:text-base">
+            Relieve Pilates Studio menggabungkan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi. Setiap sesi latihan adalah quest nyata untuk membentuk postur ideal, kekuatan core, dan fleksibilitas maksimal.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#packages-section" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-cyber font-bold text-xs tracking-wider hover:opacity-90 transition">
+              PILIH PAKET QUEST
+            </a>
+            <button onclick="switchPage('adventure')" class="px-6 py-3 rounded-xl border border-purple-400/50 text-purple-200 font-cyber font-bold text-xs tracking-wider hover:bg-purple-500/10 transition">
+              SIMULASI BODY GOAL →
+            </button>
+          </div>
+        </div>
+
+        <!-- FUTURISTIC STUDIO MEDIA SHOWCASE -->
+        <div id="media-showcase" class="grid grid-cols-2 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES WITH FLY-TO-CART & CHARACTER GOAL REVEAL -->
+    <section id="packages-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div>
+          <p class="text-cyan-400 font-cyber text-xs tracking-widest">// SELECT YOUR TRAINING CLASS</p>
+          <h2 class="font-cyber text-2xl md:text-3xl font-bold text-white">CLASS PACKAGES & BODY GOAL UNLOCK</h2>
+        </div>
+        <p class="text-xs text-slate-400">Klik paket untuk melempar ke keranjang & melihat inspirasi target body goal.</p>
+      </div>
+
+      <div id="packages-grid" class="grid md:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- WEEKLY STUDIO SCHEDULE -->
+    <section class="space-y-6">
+      <div>
+        <p class="text-purple-400 font-cyber text-xs tracking-widest">// LIVE TIMETABLE</p>
+        <h2 class="font-cyber text-2xl md:text-3xl font-bold text-white">JADWAL MINGGUAN STUDIO</h2>
+      </div>
+      <div class="glass-panel rounded-2xl overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-cyan-500/20 text-cyan-300 font-cyber text-xs">
+              <th class="p-4">HARI</th>
+              <th class="p-4">JAM</th>
+              <th class="p-4">NAMA KELAS</th>
+              <th class="p-4">INSTRUKTUR</th>
+              <th class="p-4">LEVEL</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody" class="divide-y divide-slate-800">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INSTRUCTORS -->
+    <section class="space-y-6">
+      <div>
+        <p class="text-cyan-400 font-cyber text-xs tracking-widest">// GUILD MASTERS</p>
+        <h2 class="font-cyber text-2xl md:text-3xl font-bold text-white">CERTIFIED INSTRUCTORS</h2>
+      </div>
+      <div id="instructors-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: ADVENTURE MODE (SOLO LEVELING SYSTEM) ==================== -->
+  <main id="page-adventure" class="hidden max-w-7xl mx-auto px-4 pt-8 space-y-8">
+    
+    <!-- PLAYER STATUS HEADER -->
+    <div class="system-window rounded-3xl p-6 md:p-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-cyan-500/20 pb-6">
+        <div>
+          <span class="text-xs font-cyber text-cyan-400 tracking-widest">[ PLAYER STATUS WINDOW ]</span>
+          <div class="flex items-center gap-3 mt-1">
+            <h1 id="player-rank-title" class="font-cyber text-2xl md:text-4xl font-black text-white">E-RANK BEGINNER</h1>
+            <span id="player-level-badge" class="px-3 py-1 rounded-md bg-purple-600/30 border border-purple-400 text-purple-200 font-cyber text-xs">LVL 1</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Selesaikan sesi Pilates & capai target berat badan untuk berevolusi ke S-Rank Monarch!</p>
+        </div>
+
+        <div class="flex items-center gap-6 bg-slate-950/70 px-5 py-3 rounded-2xl border border-cyan-500/30">
+          <div>
+            <span class="block text-[10px] text-slate-400 font-cyber">SISA PAKET KELAS</span>
+            <span id="adv-remaining-sessions" class="font-cyber text-2xl font-black text-cyan-400">0 Sesi</span>
+          </div>
+          <div class="h-8 w-[1px] bg-slate-700"></div>
+          <div>
+            <span class="block text-[10px] text-slate-400 font-cyber">PROGRESS TARGET</span>
+            <span id="adv-progress-pct" class="font-cyber text-2xl font-black text-purple-400">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVATAR TRANSFORMER: SELFIE + EXISTING VS TARGET POSTURE -->
+      <div class="grid lg:grid-cols-3 gap-8 pt-6">
+        
+        <!-- CONTROLS & SELFIE CAPTURE -->
+        <div class="space-y-5 bg-slate-950/50 p-5 rounded-2xl border border-slate-800">
+          <h3 class="font-cyber text-sm text-cyan-300">1. SCAN WAJAH & DATA TUBUH</h3>
+          
+          <div class="space-y-2">
+            <label class="block text-xs text-slate-300">Upload / Ambil Selfie Wajah:</label>
+            <input type="file" accept="image/*" capture="user" onchange="handleSelfieUpload(event)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-cyan-500 file:text-slate-950 file:font-bold cursor-pointer" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Tinggi Badan (cm)</label>
+              <input type="number" id="input-height" value="165" min="130" max="210" oninput="updateBodySimulation()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Berat Sekarang (kg)</label>
+              <input type="number" id="input-current-weight" value="68" min="35" max="180" oninput="updateBodySimulation()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-purple-300 mb-1">Target Berat Badan Impian (kg)</label>
+            <input type="number" id="input-target-weight" value="54" min="35" max="150" oninput="updateBodySimulation()" class="w-full bg-slate-900 border border-purple-500/50 rounded-lg px-3 py-2 text-white text-sm" />
+          </div>
+
+          <button onclick="saveWeightProgress()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 font-cyber font-bold text-xs text-white tracking-wider hover:opacity-90">
+            UPDATE PROGRESS & CEK LEVEL UP
+          </button>
+        </div>
+
+        <!-- VISUAL COMPARISON: EXISTING VS TARGET POSTURE -->
+        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4">
+          <!-- CURRENT FORM -->
+          <div class="bg-slate-950/60 border border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-between">
+            <span class="text-xs font-cyber text-slate-400">EXISTING FORM (<span id="lbl-curr-bmi">BMI 25.0</span>)</span>
+            <div class="relative my-4 flex flex-col items-center">
+              <!-- Face Circle -->
+              <div class="w-16 h-16 rounded-full border-2 border-slate-400 overflow-hidden bg-slate-800 z-10 flex items-center justify-center">
+                <img id="face-preview-curr" src="" class="hidden w-full h-full object-cover" />
+                <span id="face-placeholder-curr" class="text-2xl">🧑</span>
+              </div>
+              <!-- Dynamic SVG Silhouette -->
+              <svg id="svg-curr-body" width="160" height="210" viewBox="0 0 160 210" class="-mt-2 transition-all duration-300">
+                <!-- Torso & Limbs dynamically scaled by JS -->
+                <ellipse id="curr-shoulders" cx="80" cy="32" rx="38" ry="14" fill="#475569" />
+                <path id="curr-torso" d="M46,32 Q42,85 52,115 L108,115 Q118,85 114,32 Z" fill="#64748b" />
+                <rect id="curr-leg-l" x="55" y="112" width="18" height="88" rx="9" fill="#475569" />
+                <rect id="curr-leg-r" x="87" y="112" width="18" height="88" rx="9" fill="#475569" />
+              </svg>
+            </div>
+            <p id="lbl-curr-stats" class="text-xs text-slate-300 font-semibold">165 cm / 68 kg</p>
+          </div>
+
+          <!-- TARGET AWAKENED FORM -->
+          <div class="bg-gradient-to-b from-cyan-950/30 to-purple-950/30 border border-cyan-400/50 rounded-2xl p-4 flex flex-col items-center justify-between relative overflow-hidden">
+            <span class="text-xs font-cyber text-cyan-300">AWAKENED TARGET (<span id="lbl-targ-bmi">BMI 19.8</span>)</span>
+            <div class="relative my-4 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-full border-2 border-cyan-400 shadow-[0_0_15px_#00f0ff] overflow-hidden bg-slate-800 z-10 flex items-center justify-center">
+                <img id="face-preview-targ" src="" class="hidden w-full h-full object-cover" />
+                <span id="face-placeholder-targ" class="text-2xl">✨</span>
+              </div>
+              <svg id="svg-targ-body" width="160" height="210" viewBox="0 0 160 210" class="-mt-2 transition-all duration-300">
+                <defs>
+                  <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f0ff" />
+                    <stop offset="100%" stop-color="#9d4edd" />
+                  </linearGradient>
+                </defs>
+                <ellipse id="targ-shoulders" cx="80" cy="32" rx="34" ry="12" fill="url(#cyberGrad)" />
+                <path id="targ-torso" d="M52,32 Q58,78 56,115 L104,115 Q102,78 108,32 Z" fill="url(#cyberGrad)" />
+                <rect id="targ-leg-l" x="58" y="112" width="15" height="90" rx="7.5" fill="#00f0ff" />
+                <rect id="targ-leg-r" x="87" y="112" width="15" height="90" rx="7.5" fill="#00f0ff" />
+              </svg>
+            </div>
+            <p id="lbl-targ-stats" class="text-xs text-cyan-300 font-semibold">165 cm / 54 kg (Target Ideal)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBER QR BARCODE & NUTRITION HOMEWORK (PR POLA MAKAN) -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- QR CHECK-IN PASS -->
+      <div class="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
+        <div id="member-qrcode" class="bg-white p-3 rounded-xl shrink-0"></div>
+        <div class="space-y-2">
+          <span class="text-xs font-cyber text-cyan-400">STUDIO ACCESS PASS</span>
+          <h3 class="font-cyber text-lg font-bold text-white">QR BARCODE ABSENSI</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Tunjukkan QR ini ke resepsionis/instruktur sebelum kelas dimulai. Setiap scan otomatis mengurangi 1 kuota sesi & membuka PR Pola Makan baru.
+          </p>
+          <p class="text-[11px] font-mono text-purple-300" id="member-code-text">ID: RLV-HUNTER-8821</p>
+        </div>
+      </div>
+
+      <!-- DAILY NUTRITION QUEST (PR POLA MAKAN) -->
+      <div class="glass-panel rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-cyber text-purple-400">POST-CLASS QUEST // PR POLA MAKAN</span>
+          <span class="text-[11px] bg-purple-500/20 text-purple-200 px-2 py-0.5 rounded">Active Quest</span>
+        </div>
+        <h3 class="font-cyber text-lg font-bold text-white">MISI NUTRISI HARI INI</h3>
+        <div id="nutrition-homework-box" class="p-4 rounded-xl bg-slate-950/70 border border-purple-500/30 text-sm text-slate-200 leading-relaxed">
+          Selesaikan sesi pertama Anda atau scan QR kehadiran di studio untuk menerima PR Pola Makan personal dari instruktur!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 3: ADMIN CMS & QR SCANNER ==================== -->
+  <main id="page-admin" class="hidden max-w-7xl mx-auto px-4 pt-8 space-y-8">
+    <div class="glass-panel rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-cyber text-2xl font-bold text-white">ADMIN COMMAND CENTER</h1>
+        <p class="text-xs text-slate-400">Kelola paket, animasi target karakter, jadwal mingguan, instruktur, media, & scan absensi member.</p>
+      </div>
+      <button onclick="resetDemoData()" class="px-4 py-2 rounded-lg border border-red-500/40 text-red-300 text-xs hover:bg-red-500/10">Reset Default Data</button>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- 1. STUDIO CHECK-IN SCANNER & PR POLA MAKAN -->
+      <div class="system-window rounded-2xl p-6 space-y-4">
+        <h2 class="font-cyber text-lg text-cyan-300">📷 STUDIO QR CHECK-IN & INPUT PR MAKAN</h2>
+        <p class="text-xs text-slate-300">Simulasi scan barcode member saat datang ke kelas (otomatis potong kuota kelas & kirim PR pola makan ke halaman Adventure member):</p>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">PR Pola Makan Setelah Kelas Ini:</label>
+          <textarea id="admin-pr-input" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white">Minum 2.5L air mineral, konsumsi protein tinggi (dada ayam/telur/tempe) 30 menit setelah latihan, dan hindari gula tambahan hingga kelas berikutnya.</textarea>
+        </div>
+        <button onclick="adminScanMemberAttendance()" class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-cyber font-bold text-xs hover:bg-cyan-400">
+          SCAN QR MEMBER SEKARANG (-1 SESI & KIRIM PR)
+        </button>
+      </div>
+
+      <!-- 2. EDIT GENERAL STUDIO & MEDIA -->
+      <div class="glass-panel rounded-2xl p-6 space-y-4">
+        <h2 class="font-cyber text-lg text-purple-300">🏢 EDIT STUDIO INFO & GALERI FUTURISTIK</h2>
+        <input id="admin-studio-title" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Judul Hero Studio" />
+        <textarea id="admin-studio-desc" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Deskripsi Studio"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="admin-media-url" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="URL Foto/Video Studio" />
+          <input id="admin-media-caption" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Caption Futuristik" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="adminSaveStudioInfo()" class="px-4 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold">Simpan Info Studio</button>
+          <button onclick="adminAddMedia()" class="px-4 py-2 rounded-lg bg-slate-800 text-cyan-300 border border-cyan-500/30 text-xs font-bold">+ Tambah Foto/Video</button>
+        </div>
+      </div>
+
+      <!-- 3. TAMBAH / EDIT PAKET + ANIMASI KARAKTER GOAL -->
+      <div class="glass-panel rounded-2xl p-6 space-y-4">
+        <h2 class="font-cyber text-lg text-cyan-300">💎 TAMBAH PAKET KELAS & KARAKTER BODY GOAL</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="pkg-name" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Nama Paket (mis: 24 Sessions)" />
+          <input id="pkg-sessions" type="number" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Jumlah Sesi (mis: 24)" />
+          <input id="pkg-price" type="number" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Harga Rp (mis: 4800000)" />
+          <input id="pkg-celebs" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Karakter Goal (mis: Jennie / Gal Gadot)" />
+        </div>
+        <input id="pkg-celeb-img" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="URL Foto/Animasi Karakter Target" />
+        <textarea id="pkg-goal-desc" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Detail penjelasan body goal yang didapat dari paket ini..."></textarea>
+        <button onclick="adminAddPackage()" class="w-full py-2.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">+ Simpan Paket & Karakter Goal</button>
+      </div>
+
+      <!-- 4. TAMBAH JADWAL MINGGUAN & INSTRUKTUR -->
+      <div class="glass-panel rounded-2xl p-6 space-y-4">
+        <h2 class="font-cyber text-lg text-purple-300">📅 UPDATE JADWAL MINGGUAN & INSTRUKTUR</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="sch-day" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Hari (mis: Senin)" />
+          <input id="sch-time" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Jam (mis: 09:00 - 10:00)" />
+          <input id="sch-class" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Kelas (mis: Reformer Core)" />
+          <input id="sch-inst" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Nama Instruktur" />
+        </div>
+        <button onclick="adminAddSchedule()" class="w-full py-2 rounded-lg bg-purple-600 text-white font-bold text-xs">+ Tambah ke Jadwal Mingguan</button>
+        
+        <hr class="border-slate-800" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="inst-name" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Nama Instruktur Baru" />
+          <input id="inst-photo" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="URL Foto Instruktur" />
+        </div>
+        <input id="inst-bio" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" placeholder="Biography & Sertifikasi Instruktur" />
+        <button onclick="adminAddInstructor()" class="w-full py-2 rounded-lg bg-slate-800 border border-purple-500/40 text-purple-200 font-bold text-xs">+ Tambah Instruktur</button>
+      </div>
+    </div>
+
+    <!-- TRANSACTION LOGS (EXPORTABLE TO CSV/EXCEL) -->
+    <div class="glass-panel rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-cyber text-lg text-white">💳 DATABASE CHECKOUT & TRANSAKSI</h2>
+        <button onclick="exportTransactionsCSV()" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">Download Excel (.CSV)</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="p-3">ORDER ID</th>
+              <th class="p-3">TANGGAL</th>
+              <th class="p-3">PAKET</th>
+              <th class="p-3">TOTAL</th>
+              <th class="p-3">STATUS MIDTRANS</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tx-tbody" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CHARACTER BODY GOAL POPUP MODAL ==================== -->
+  <div id="goal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="system-window max-w-lg w-full rounded-3xl p-6 space-y-5 relative animate-[fadeIn_0.3s_ease]">
+      <button onclick="closeGoalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+      <div class="text-xs font-cyber text-cyan-400 tracking-widest">[ BODY GOAL ARCHETYPE UNLOCKED ]</div>
+      <div class="flex items-center gap-4">
+        <img id="modal-celeb-img" src="" class="w-24 h-24 rounded-2xl object-cover border-2 border-cyan-400 shadow-[0_0_20px_rgba(0,240,255,0.4)]" />
+        <div>
+          <span class="text-[11px] text-purple-300 uppercase font-bold">Inspirasi Target Fisik:</span>
+          <h3 id="modal-celeb-name" class="font-cyber text-xl font-black text-white"></h3>
+          <p id="modal-pkg-title" class="text-xs text-cyan-300 mt-1"></p>
+        </div>
+      </div>
+      <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 text-sm text-slate-200 leading-relaxed" id="modal-goal-desc"></div>
+      <button onclick="closeGoalModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 font-cyber font-bold text-xs text-white">
+        LANJUTKAN & LIHAT KERANJANG
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING CENTER-BOTTOM GAMIFIED CART DOCK ==================== -->
+  <div id="bottom-cart-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl glass-panel cart-dock rounded-2xl px-5 py-3 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div id="cart-icon-target" class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-xl shadow-lg">
+        🛒
+      </div>
+      <div>
+        <div class="text-[11px] font-cyber text-cyan-300">QUEST INVENTORY (<span id="cart-count">0</span> ITEM)</div>
+        <div id="cart-total" class="font-cyber text-base sm:text-lg font-black text-white">Rp 0</div>
+      </div>
+    </div>
+    <button onclick="checkoutWithMidtrans()" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-cyber font-black text-xs tracking-wider transition">
+      CHECKOUT MIDTRANS →
+    </button>
+  </div>
+
+  <script>
+    // ==================== STATE & DEFAULT DATA ====================
+    const defaultData = {
+      studioTitle: "TRANSFORM YOUR POSTURE. LEVEL UP YOUR BODY.",
+      studioDesc: "Relieve Pilates Studio memadukan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi. Setiap kelas adalah quest nyata menuju postur ideal Anda.",
+      media: [
+        { url: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80", caption: "CYBER REFORMER ARENA // ZONE A" },
+        { url: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80", caption: "CORE & POSTURE CALIBRATION" }
+      ],
+      packages: [
+        {
+          id: "pkg-8",
+          name: "8 Sessions Starter Quest",
+          sessions: 8,
+          price: 1850000,
+          celebName: "Zendaya / Jennie Kim Archetype",
+          celebImg: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+          goalDesc: "Fokus pada perbaikan postur bahu & tulang belakang, aktivasi deep core, serta tampilan tubuh lebih jenjang, lean, dan ringan dalam 4 minggu."
+        },
+        {
+          id: "pkg-16",
+          name: "16 Sessions Sculpt Awakening",
+          sessions: 16,
+          price: 3400000,
+          celebName: "Margot Robbie / Hailee Steinfeld Archetype",
+          celebImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+          goalDesc: "Membentuk definisi pinggang ramping (hourglass), mengencangkan glutes & paha dalam, serta meningkatkan stamina dan keseimbangan tubuh secara signifikan."
+        },
+        {
+          id: "pkg-24",
+          name: "24 Sessions S-Rank Transformation",
+          sessions: 24,
+          price: 4800000,
+          celebName: "Gal Gadot / Scarlett Johansson Archetype",
+          celebImg: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
+          goalDesc: "Transformasi total komposisi tubuh: otot lean terdefinisi, kekuatan core atletis, postur tegak berwibawa, dan pembakaran lemak optimal."
+        }
+      ],
+      schedule: [
+        { day: "Senin", time: "08:00 - 09:00", className: "Reformer Foundation", instructor: "Coach Clarissa", level: "E-D Rank (All Level)" },
+        { day: "Rabu", time: "17:30 - 18:30", className: "Core & Glute Sculpt", instructor: "Coach Elena", level: "C-B Rank (Intermediate)" },
+        { day: "Sabtu", time: "10:00 - 11:00", className: "Athletic Cadillac Burn", instructor: "Coach Clarissa", level: "A-S Rank (Intense)" }
+      ],
+      instructors: [
+        { name: "Coach Clarissa", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80", bio: "STOTT Pilates Certified Instructor dengan spesialisasi koreksi skoliosis, postur perkantoran, dan athletic conditioning." },
+        { name: "Coach Elena", photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80", bio: "Spesialis Reformer Sculpt & Prenatal/Postnatal Pilates dengan pengalaman 6 tahun melatih transformasi body-toning." }
+      ],
+      cart: [],
+      member: {
+        id: "RLV-HUNTER-8821",
+        remainingSessions: 0,
+        completedSessions: 0,
+        height: 165,
+        startWeight: 68,
+        currentWeight: 68,
+        targetWeight: 54,
+        selfie: "",
+        homework: "Selesaikan sesi pertama Anda atau scan QR kehadiran di studio untuk menerima PR Pola Makan personal!"
+      },
+      transactions: []
+    };
+
+    let state = JSON.parse(localStorage.getItem("relieve_pilates_state")) || defaultData;
+
+    function saveState() {
+      localStorage.setItem("relieve_pilates_state", JSON.stringify(state));
+      renderAll();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem("relieve_pilates_state");
+      state = JSON.parse(JSON.stringify(defaultData));
+      saveState();
+      alert("Data berhasil di-reset ke pengaturan awal.");
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchPage(page) {
+      ["studio", "adventure", "admin"].forEach(p => {
+        document.getElementById(`page-${p}`).classList.add("hidden");
+        document.getElementById(`nav-${p}`).classList.remove("tab-active");
+      });
+      document.getElementById(`page-${page}`).classList.remove("hidden");
+      document.getElementById(`nav-${page}`).classList.add("tab-active");
+      if (page === "adventure") updateBodySimulation();
+    }
+
+    // ==================== FLY TO CART + GOAL MODAL ====================
+    function addToCartWithAnimation(pkgId, event) {
+      const pkg = state.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      // 1. Flying Orb Animation to Center-Bottom Cart
+      const btnRect = event.currentTarget.getBoundingClientRect();
+      const cartRect = document.getElementById("cart-icon-target").getBoundingClientRect();
+
+      const orb = document.createElement("div");
+      orb.className = "flying-orb";
+      orb.style.left = `${btnRect.left + btnRect.width / 2}px`;
+      orb.style.top = `${btnRect.top + btnRect.height / 2}px`;
+      document.body.appendChild(orb);
+
+      requestAnimationFrame(() => {
+        orb.style.left = `${cartRect.left + cartRect.width / 2}px`;
+        orb.style.top = `${cartRect.top + cartRect.height / 2}px`;
+        orb.style.transform = "scale(0.3)";
+        orb.style.opacity = "0.2";
+      });
+
+      setTimeout(() => orb.remove(), 760);
+
+      // 2. Add to Cart
+      state.cart.push(pkg);
+      saveState();
+
+      // 3. Reveal Character Body Goal Modal
+      document.getElementById("modal-celeb-img").src = pkg.celebImg;
+      document.getElementById("modal-celeb-name").textContent = pkg.celebName;
+      document.getElementById("modal-pkg-title").textContent = `Unlocked via: ${pkg.name} (${pkg.sessions} Sesi)`;
+      document.getElementById("modal-goal-desc").textContent = pkg.goalDesc;
+      document.getElementById("goal-modal").classList.remove("hidden");
+    }
+
+    function closeGoalModal() {
+      document.getElementById("goal-modal").classList.add("hidden");
+    }
+
+    // ==================== MIDTRANS CHECKOUT SIMULATION ====================
+    function checkoutWithMidtrans() {
+      if (state.cart.length === 0) {
+        alert("Keranjang masih kosong. Pilih paket kelas terlebih dahulu!");
+        return;
+      }
+      const totalAmount = state.cart.reduce((sum, item) => sum + Number(item.price), 0);
+      const totalSessions = state.cart.reduce((sum, item) => sum + Number(item.sessions), 0);
+      const pkgNames = state.cart.map(i => i.name).join(", ");
+      const orderId = "RLV-" + Date.now().toString().slice(-6);
+
+      // Catatan: Di produksi, panggil endpoint Backend/Cloudflare Worker Anda untuk mendapatkan snapToken Midtrans:
+      // window.snap.pay(snapToken, { onSuccess: function(result){ ... } })
+      const confirmPay = confirm(
+        `[MIDTRANS SNAP PAYMENT GATEWAY]\n\nOrder ID: ${orderId}\nPaket: ${pkgNames}\nTotal Bayar: Rp ${totalAmount.toLocaleString("id-ID")}\n\nKlik OK untuk simulasi pembayaran berhasil.`
+      );
+
+      if (confirmPay) {
+        state.member.remainingSessions += totalSessions;
+        state.transactions.unshift({
+          orderId,
+          date: new Date().toLocaleString("id-ID"),
+          packages: pkgNames,
+          total: totalAmount,
+          status: "SETTLEMENT (PAID)"
+        });
+        state.cart = [];
+        saveState();
+        alert(`Pembayaran Berhasil! +${totalSessions} Sesi telah ditambahkan ke akun Adventure Mode Anda.`);
+        switchPage("adventure");
+      }
+    }
+
+    // ==================== ADVENTURE MODE: SELFIE & POSTURE ENGINE ====================
+    function handleSelfieUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.member.selfie = evt.target.result;
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateBodySimulation() {
+      const h = Number(document.getElementById("input-height").value) || 165;
+      const cw = Number(document.getElementById("input-current-weight").value) || 68;
+      const tw = Number(document.getElementById("input-target-weight").value) || 54;
+
+      const currBmi = (cw / ((h / 100) ** 2)).toFixed(1);
+      const targBmi = (tw / ((h / 100) ** 2)).toFixed(1);
+
+      document.getElementById("lbl-curr-bmi").textContent = `BMI ${currBmi}`;
+      document.getElementById("lbl-targ-bmi").textContent = `BMI ${targBmi}`;
+      document.getElementById("lbl-curr-stats").textContent = `${h} cm / ${cw} kg`;
+      document.getElementById("lbl-targ-stats").textContent = `${h} cm / ${tw} kg (Target Goal)`;
+
+      // Scale torso width based on BMI
+      const currScaleX = Math.min(1.45, Math.max(0.75, currBmi / 21.5));
+      const targScaleX = Math.min(1.3, Math.max(0.72, targBmi / 21.5));
+
+      document.getElementById("svg-curr-body").style.transform = `scaleX(${currScaleX})`;
+      document.getElementById("svg-targ-body").style.transform = `scaleX(${targScaleX})`;
+    }
+
+    function saveWeightProgress() {
+      const h = Number(document.getElementById("input-height").value);
+      const cw = Number(document.getElementById("input-current-weight").value);
+      const tw = Number(document.getElementById("input-target-weight").value);
+
+      if (state.member.currentWeight === state.member.startWeight && cw !== state.member.startWeight) {
+        // Keep initial startWeight as baseline
+      }
+      state.member.height = h;
+      state.member.currentWeight = cw;
+      state.member.targetWeight = tw;
+      saveState();
+      alert("Status tubuh & level karakter berhasil diperbarui!");
+    }
+
+    // ==================== ADMIN FUNCTIONS ====================
+    function adminScanMemberAttendance() {
+      if (state.member.remainingSessions <= 0) {
+        alert("Kuota kelas member 0! Member perlu checkout paket terlebih dahulu.");
+        return;
+      }
+      const prText = document.getElementById("admin-pr-input").value;
+      state.member.remainingSessions -= 1;
+      state.member.completedSessions += 1;
+      state.member.homework = prText;
+      saveState();
+      alert(`Scan Berhasil! Sisa sesi member berkurang menjadi ${state.member.remainingSessions} sesi. PR Pola Makan terkirim!`);
+    }
+
+    function adminSaveStudioInfo() {
+      state.studioTitle = document.getElementById("admin-studio-title").value || state.studioTitle;
+      state.studioDesc = document.getElementById("admin-studio-desc").value || state.studioDesc;
+      saveState();
+      alert("Info Studio diperbarui!");
+    }
+
+    function adminAddMedia() {
+      const url = document.getElementById("admin-media-url").value;
+      const caption = document.getElementById("admin-media-caption").value;
+      if (!url) return;
+      state.media.unshift({ url, caption: caption || "RELIEVE STUDIO ARCHIVE" });
+      saveState();
+    }
+
+    function adminAddPackage() {
+      const name = document.getElementById("pkg-name").value;
+      const sessions = Number(document.getElementById("pkg-sessions").value);
+      const price = Number(document.getElementById("pkg-price").value);
+      const celebName = document.getElementById("pkg-celebs").value;
+      const celebImg = document.getElementById("pkg-celeb-img").value || "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80";
+      const goalDesc = document.getElementById("pkg-goal-desc").value;
+      if (!name || !sessions || !price) return alert("Lengkapi nama, jumlah sesi, dan harga!");
+
+      state.packages.push({
+        id: "pkg-" + Date.now(),
+        name, sessions, price, celebName, celebImg, goalDesc
+      });
+      saveState();
+      alert("Paket & Karakter Goal berhasil ditambahkan!");
+    }
+
+    function adminAddSchedule() {
+      const day = document.getElementById("sch-day").value;
+      const time = document.getElementById("sch-time").value;
+      const className = document.getElementById("sch-class").value;
+      const instructor = document.getElementById("sch-inst").value;
+      if (!day || !time || !className) return;
+      state.schedule.push({ day, time, className, instructor, level: "All Level" });
+      saveState();
+    }
+
+    function adminAddInstructor() {
+      const name = document.getElementById("inst-name").value;
+      const photo = document.getElementById("inst-photo").value || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80";
+      const bio = document.getElementById("inst-bio").value;
+      if (!name) return;
+      state.instructors.push({ name, photo, bio });
+      saveState();
+    }
+
+    function exportTransactionsCSV() {
+      let csv = "Order ID,Tanggal,Paket,Total,Status\n";
+      state.transactions.forEach(t => {
+        csv += `"${t.orderId}","${t.date}","${t.packages}",${t.total},"${t.status}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "relieve-pilates-transactions.csv";
+      a.click();
+    }
+
+    // ==================== RENDER UI ====================
+    function renderAll() {
+      // Studio Texts & Media
+      document.getElementById("studio-title").textContent = state.studioTitle;
+      document.getElementById("studio-desc").textContent = state.studioDesc;
+      document.getElementById("admin-studio-title").value = state.studioTitle;
+      document.getElementById("admin-studio-desc").value = state.studioDesc;
+
+      document.getElementById("media-showcase").innerHTML = state.media.slice(0, 4).map(m => `
+        <div class="relative rounded-2xl overflow-hidden border border-cyan-500/30 group h-44">
+          <img src="${m.url}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent flex items-end p-3">
+            <span class="font-cyber text-[10px] text-cyan-300 tracking-wider">${m.caption}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Packages
+      document.getElementById("packages-grid").innerHTML = state.packages.map(pkg => `
+        <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-400 transition group">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 font-cyber text-xs">${pkg.sessions} SESSIONS</span>
+              <span class="text-[11px] text-purple-300">✨ Goal Unlock</span>
+            </div>
+            <h3 class="font-cyber text-xl font-bold text-white">${pkg.name}</h3>
+            <div class="font-cyber text-2xl font-black text-cyan-400">Rp ${Number(pkg.price).toLocaleString("id-ID")}</div>
+            <p class="text-xs text-slate-400 line-clamp-2">${pkg.goalDesc}</p>
+          </div>
+          <button onclick="addToCartWithAnimation('${pkg.id}', event)" class="mt-6 w-full py-3 rounded-xl bg-slate-800 group-hover:bg-gradient-to-r group-hover:from-cyan-500 group-hover:to-purple-600 text-white group-hover:text-slate-950 font-cyber font-bold text-xs tracking-wider transition">
+            + AMBIL PAKET & LIHAT GOAL
+          </button>
+        </div>
+      `).join("");
+
+      // Schedule
+      document.getElementById("schedule-tbody").innerHTML = state.schedule.map(s => `
+        <tr class="hover:bg-cyan-500/5">
+          <td class="p-4 font-bold text-white">${s.day}</td>
+          <td class="p-4 font-mono text-cyan-300">${s.time}</td>
+          <td class="p-4 font-semibold">${s.className}</td>
+          <td class="p-4 text-slate-300">${s.instructor}</td>
+          <td class="p-4"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-200 text-xs">${s.level}</span></td>
+        </tr>
+      `).join("");
+
+      // Instructors
+      document.getElementById("instructors-grid").innerHTML = state.instructors.map(inst => `
+        <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
+          <img src="${inst.photo}" class="w-20 h-20 rounded-2xl object-cover border border-purple-400/50 shrink-0" />
+          <div>
+            <h3 class="font-cyber font-bold text-white">${inst.name}</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${inst.bio}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // Cart Dock
+      const totalCart = state.cart.reduce((s, i) => s + Number(i.price), 0);
+      document.getElementById("cart-count").textContent = state.cart.length;
+      document.getElementById("cart-total").textContent = `Rp ${totalCart.toLocaleString("id-ID")}`;
+
+      // Adventure Mode Stats & Rank Calculation
+      document.getElementById("badge-sessions").textContent = state.member.remainingSessions;
+      document.getElementById("adv-remaining-sessions").textContent = `${state.member.remainingSessions} Sesi`;
+      document.getElementById("nutrition-homework-box").textContent = state.member.homework;
+
+      const totalDiff = Math.max(1, Math.abs(state.member.startWeight - state.member.targetWeight));
+      const achievedDiff = Math.max(0, state.member.startWeight - state.member.currentWeight);
+      const pct = Math.min(100, Math.round((achievedDiff / totalDiff) * 100));
+      document.getElementById("adv-progress-pct").textContent = `${pct}%`;
+
+      const level = 1 + state.member.completedSessions + Math.floor(pct / 10);
+      let rank = "E-RANK AWAKENED";
+      if (level >= 25) rank = "S-RANK SHADOW MONARCH";
+      else if (level >= 15) rank = "A-RANK ELITE HUNTER";
+      else if (level >= 8) rank = "B-RANK VANGUARD";
+      else if (level >= 4) rank = "C-RANK STRIKER";
+
+      document.getElementById("player-level-badge").textContent = `LVL ${level}`;
+      document.getElementById("player-rank-title").textContent = rank;
+
+      if (state.member.selfie) {
+        ["curr", "targ"].forEach(k => {
+          const img = document.getElementById(`face-preview-${k}`);
+          img.src = state.member.selfie;
+          img.classList.remove("hidden");
+          document.getElementById(`face-placeholder-${k}`).classList.add("hidden");
+        });
+      }
+
+      // Admin Transactions
+      document.getElementById("admin-tx-tbody").innerHTML = state.transactions.length
+        ? state.transactions.map(t => `
+            <tr>
+              <td class="p-3 font-mono text-cyan-300">${t.orderId}</td>
+              <td class="p-3">${t.date}</td>
+              <td class="p-3">${t.packages}</td>
+              <td class="p-3 font-bold">Rp ${t.total.toLocaleString("id-ID")}</td>
+              <td class="p-3 text-emerald-400 font-bold">${t.status}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" class="p-4 text-center text-slate-500">Belum ada transaksi checkout.</td></tr>`;
+    }
+
+    // Generate QR Code once on load
+    new QRCode(document.getElementById("member-qrcode"), {
+      text: state.member.id,
+      width: 110,
+      height: 110
+    });
+
+    renderAll();
+    updateBodySimulation();
+  </script>
 </body>
 </html>
