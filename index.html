@@ -6,6 +6,7 @@
   <title>RELIEVE PILATES // Awakening Your Peak Form</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -13,6 +14,11 @@
       --neon-purple: #9d4edd;
       --dark-bg: #07090f;
     }
+  const SUPABASE_URL = "https://vqnqbvswfgrmdoqkchbr.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_gdwgGiDjYrIWYFGwSx5Efg_Ue3U3TVf";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const MEMBER_CODE = "RLV-HUNTER-8821";
+    
     body {
       background-color: var(--dark-bg);
       color: #e2e8f0;
@@ -436,55 +442,23 @@
   </div>
 
   <script>
-    // ==================== STATE & DEFAULT DATA ====================
+// ==================== KONFIGURASI SUPABASE ====================
+    const SUPABASE_URL = "https://vqnqbvswfgrmdoqkchbr.supabase.co";
+    const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_ANDA_DISINI";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const MEMBER_CODE = "RLV-HUNTER-8821";
+
+    // ==================== STATE AWAL ====================
     const defaultData = {
       studioTitle: "TRANSFORM YOUR POSTURE. LEVEL UP YOUR BODY.",
-      studioDesc: "Relieve Pilates Studio memadukan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi. Setiap kelas adalah quest nyata menuju postur ideal Anda.",
-      media: [
-        { url: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80", caption: "CYBER REFORMER ARENA // ZONE A" },
-        { url: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80", caption: "CORE & POSTURE CALIBRATION" }
-      ],
-      packages: [
-        {
-          id: "pkg-8",
-          name: "8 Sessions Starter Quest",
-          sessions: 8,
-          price: 1850000,
-          celebName: "Zendaya / Jennie Kim Archetype",
-          celebImg: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
-          goalDesc: "Fokus pada perbaikan postur bahu & tulang belakang, aktivasi deep core, serta tampilan tubuh lebih jenjang, lean, dan ringan dalam 4 minggu."
-        },
-        {
-          id: "pkg-16",
-          name: "16 Sessions Sculpt Awakening",
-          sessions: 16,
-          price: 3400000,
-          celebName: "Margot Robbie / Hailee Steinfeld Archetype",
-          celebImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-          goalDesc: "Membentuk definisi pinggang ramping (hourglass), mengencangkan glutes & paha dalam, serta meningkatkan stamina dan keseimbangan tubuh secara signifikan."
-        },
-        {
-          id: "pkg-24",
-          name: "24 Sessions S-Rank Transformation",
-          sessions: 24,
-          price: 4800000,
-          celebName: "Gal Gadot / Scarlett Johansson Archetype",
-          celebImg: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
-          goalDesc: "Transformasi total komposisi tubuh: otot lean terdefinisi, kekuatan core atletis, postur tegak berwibawa, dan pembakaran lemak optimal."
-        }
-      ],
-      schedule: [
-        { day: "Senin", time: "08:00 - 09:00", className: "Reformer Foundation", instructor: "Coach Clarissa", level: "E-D Rank (All Level)" },
-        { day: "Rabu", time: "17:30 - 18:30", className: "Core & Glute Sculpt", instructor: "Coach Elena", level: "C-B Rank (Intermediate)" },
-        { day: "Sabtu", time: "10:00 - 11:00", className: "Athletic Cadillac Burn", instructor: "Coach Clarissa", level: "A-S Rank (Intense)" }
-      ],
-      instructors: [
-        { name: "Coach Clarissa", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80", bio: "STOTT Pilates Certified Instructor dengan spesialisasi koreksi skoliosis, postur perkantoran, dan athletic conditioning." },
-        { name: "Coach Elena", photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80", bio: "Spesialis Reformer Sculpt & Prenatal/Postnatal Pilates dengan pengalaman 6 tahun melatih transformasi body-toning." }
-      ],
+      studioDesc: "Relieve Pilates Studio memadukan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi.",
+      media: [],
+      packages: [],
+      schedule: [],
+      instructors: [],
       cart: [],
       member: {
-        id: "RLV-HUNTER-8821",
+        id: MEMBER_CODE,
         remainingSessions: 0,
         completedSessions: 0,
         height: 165,
@@ -497,21 +471,89 @@
       transactions: []
     };
 
-    let state = JSON.parse(localStorage.getItem("relieve_pilates_state")) || defaultData;
+    let state = JSON.parse(JSON.stringify(defaultData));
 
-    function saveState() {
-      localStorage.setItem("relieve_pilates_state", JSON.stringify(state));
-      renderAll();
+    // ==================== MUAT DATA DARI SUPABASE ====================
+    async function loadFromSupabase() {
+      try {
+        const [
+          { data: settings },
+          { data: media },
+          { data: pkgs },
+          { data: sch },
+          { data: inst },
+          { data: member },
+          { data: txs }
+        ] = await Promise.all([
+          sb.from("studio_settings").select("*").eq("id", 1).single(),
+          sb.from("media_items").select("*").order("created_at", { ascending: false }),
+          sb.from("packages").select("*").order("sessions", { ascending: true }),
+          sb.from("schedules").select("*").order("created_at", { ascending: true }),
+          sb.from("instructors").select("*").order("created_at", { ascending: true }),
+          sb.from("member_profiles").select("*").eq("member_code", MEMBER_CODE).single(),
+          sb.from("transactions").select("*").order("created_at", { ascending: false })
+        ]);
+
+        if (settings) {
+          state.studioTitle = settings.studio_title;
+          state.studioDesc = settings.studio_desc;
+        }
+        if (media) state.media = media;
+        if (pkgs) {
+          state.packages = pkgs.map(p => ({
+            id: p.id,
+            name: p.name,
+            sessions: p.sessions,
+            price: p.price,
+            celebName: p.celeb_name,
+            celebImg: p.celeb_img,
+            goalDesc: p.goal_desc
+          }));
+        }
+        if (sch) {
+          state.schedule = sch.map(s => ({
+            day: s.day,
+            time: s.time,
+            className: s.class_name,
+            instructor: s.instructor,
+            level: s.level
+          }));
+        }
+        if (inst) state.instructors = inst;
+        if (member) {
+          state.member = {
+            id: member.member_code,
+            remainingSessions: member.remaining_sessions,
+            completedSessions: member.completed_sessions,
+            height: Number(member.height),
+            startWeight: Number(member.start_weight),
+            currentWeight: Number(member.current_weight),
+            targetWeight: Number(member.target_weight),
+            selfie: member.selfie_url || "",
+            homework: member.homework
+          };
+          document.getElementById("input-height").value = state.member.height;
+          document.getElementById("input-current-weight").value = state.member.currentWeight;
+          document.getElementById("input-target-weight").value = state.member.targetWeight;
+        }
+        if (txs) {
+          state.transactions = txs.map(t => ({
+            orderId: t.order_id,
+            date: t.created_label,
+            packages: t.packages,
+            total: t.total,
+            status: t.status
+          }));
+        }
+
+        renderAll();
+        updateBodySimulation();
+      } catch (err) {
+        console.error("Gagal memuat data dari Supabase:", err);
+      }
     }
 
-    function resetDemoData() {
-      localStorage.removeItem("relieve_pilates_state");
-      state = JSON.parse(JSON.stringify(defaultData));
-      saveState();
-      alert("Data berhasil di-reset ke pengaturan awal.");
-    }
-
-    // ==================== NAVIGATION ====================
+    // ==================== NAVIGASI ====================
     function switchPage(page) {
       ["studio", "adventure", "admin"].forEach(p => {
         document.getElementById(`page-${p}`).classList.add("hidden");
@@ -527,7 +569,6 @@
       const pkg = state.packages.find(p => p.id === pkgId);
       if (!pkg) return;
 
-      // 1. Flying Orb Animation to Center-Bottom Cart
       const btnRect = event.currentTarget.getBoundingClientRect();
       const cartRect = document.getElementById("cart-icon-target").getBoundingClientRect();
 
@@ -546,11 +587,9 @@
 
       setTimeout(() => orb.remove(), 760);
 
-      // 2. Add to Cart
       state.cart.push(pkg);
-      saveState();
+      renderAll();
 
-      // 3. Reveal Character Body Goal Modal
       document.getElementById("modal-celeb-img").src = pkg.celebImg;
       document.getElementById("modal-celeb-name").textContent = pkg.celebName;
       document.getElementById("modal-pkg-title").textContent = `Unlocked via: ${pkg.name} (${pkg.sessions} Sesi)`;
@@ -562,8 +601,8 @@
       document.getElementById("goal-modal").classList.add("hidden");
     }
 
-    // ==================== MIDTRANS CHECKOUT SIMULATION ====================
-    function checkoutWithMidtrans() {
+    // ==================== CHECKOUT (SIMPAN KE SUPABASE) ====================
+    async function checkoutWithMidtrans() {
       if (state.cart.length === 0) {
         alert("Keranjang masih kosong. Pilih paket kelas terlebih dahulu!");
         return;
@@ -573,36 +612,43 @@
       const pkgNames = state.cart.map(i => i.name).join(", ");
       const orderId = "RLV-" + Date.now().toString().slice(-6);
 
-      // Catatan: Di produksi, panggil endpoint Backend/Cloudflare Worker Anda untuk mendapatkan snapToken Midtrans:
-      // window.snap.pay(snapToken, { onSuccess: function(result){ ... } })
       const confirmPay = confirm(
         `[MIDTRANS SNAP PAYMENT GATEWAY]\n\nOrder ID: ${orderId}\nPaket: ${pkgNames}\nTotal Bayar: Rp ${totalAmount.toLocaleString("id-ID")}\n\nKlik OK untuk simulasi pembayaran berhasil.`
       );
 
       if (confirmPay) {
-        state.member.remainingSessions += totalSessions;
-        state.transactions.unshift({
-          orderId,
-          date: new Date().toLocaleString("id-ID"),
+        const newRemaining = state.member.remainingSessions + totalSessions;
+
+        await sb.from("transactions").insert({
+          order_id: orderId,
+          created_label: new Date().toLocaleString("id-ID"),
           packages: pkgNames,
           total: totalAmount,
           status: "SETTLEMENT (PAID)"
         });
+
+        await sb.from("member_profiles")
+          .update({ remaining_sessions: newRemaining, updated_at: new Date().toISOString() })
+          .eq("member_code", MEMBER_CODE);
+
         state.cart = [];
-        saveState();
-        alert(`Pembayaran Berhasil! +${totalSessions} Sesi telah ditambahkan ke akun Adventure Mode Anda.`);
+        await loadFromSupabase();
+        alert(`Pembayaran Berhasil! +${totalSessions} Sesi telah tersimpan di database Supabase.`);
         switchPage("adventure");
       }
     }
 
     // ==================== ADVENTURE MODE: SELFIE & POSTURE ENGINE ====================
-    function handleSelfieUpload(e) {
+    async function handleSelfieUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(evt) {
-        state.member.selfie = evt.target.result;
-        saveState();
+      reader.onload = async function(evt) {
+        const base64Img = evt.target.result;
+        await sb.from("member_profiles")
+          .update({ selfie_url: base64Img, updated_at: new Date().toISOString() })
+          .eq("member_code", MEMBER_CODE);
+        await loadFromSupabase();
       };
       reader.readAsDataURL(file);
     }
@@ -620,7 +666,6 @@
       document.getElementById("lbl-curr-stats").textContent = `${h} cm / ${cw} kg`;
       document.getElementById("lbl-targ-stats").textContent = `${h} cm / ${tw} kg (Target Goal)`;
 
-      // Scale torso width based on BMI
       const currScaleX = Math.min(1.45, Math.max(0.75, currBmi / 21.5));
       const targScaleX = Math.min(1.3, Math.max(0.72, targBmi / 21.5));
 
@@ -628,51 +673,74 @@
       document.getElementById("svg-targ-body").style.transform = `scaleX(${targScaleX})`;
     }
 
-    function saveWeightProgress() {
+    async function saveWeightProgress() {
       const h = Number(document.getElementById("input-height").value);
       const cw = Number(document.getElementById("input-current-weight").value);
       const tw = Number(document.getElementById("input-target-weight").value);
 
-      if (state.member.currentWeight === state.member.startWeight && cw !== state.member.startWeight) {
-        // Keep initial startWeight as baseline
-      }
-      state.member.height = h;
-      state.member.currentWeight = cw;
-      state.member.targetWeight = tw;
-      saveState();
-      alert("Status tubuh & level karakter berhasil diperbarui!");
+      await sb.from("member_profiles").update({
+        height: h,
+        current_weight: cw,
+        target_weight: tw,
+        updated_at: new Date().toISOString()
+      }).eq("member_code", MEMBER_CODE);
+
+      await loadFromSupabase();
+      alert("Status tubuh & level karakter berhasil disimpan ke Supabase!");
     }
 
-    // ==================== ADMIN FUNCTIONS ====================
-    function adminScanMemberAttendance() {
+    // ==================== ADMIN FUNCTIONS (TERHUBUNG SUPABASE) ====================
+    async function adminScanMemberAttendance() {
       if (state.member.remainingSessions <= 0) {
         alert("Kuota kelas member 0! Member perlu checkout paket terlebih dahulu.");
         return;
       }
       const prText = document.getElementById("admin-pr-input").value;
-      state.member.remainingSessions -= 1;
-      state.member.completedSessions += 1;
-      state.member.homework = prText;
-      saveState();
-      alert(`Scan Berhasil! Sisa sesi member berkurang menjadi ${state.member.remainingSessions} sesi. PR Pola Makan terkirim!`);
+      const newRemaining = state.member.remainingSessions - 1;
+      const newCompleted = state.member.completedSessions + 1;
+
+      await sb.from("member_profiles").update({
+        remaining_sessions: newRemaining,
+        completed_sessions: newCompleted,
+        homework: prText,
+        updated_at: new Date().toISOString()
+      }).eq("member_code", MEMBER_CODE);
+
+      await loadFromSupabase();
+      alert(`Scan Berhasil! Sisa sesi member berkurang menjadi ${newRemaining} sesi. PR Pola Makan tersimpan!`);
     }
 
-    function adminSaveStudioInfo() {
-      state.studioTitle = document.getElementById("admin-studio-title").value || state.studioTitle;
-      state.studioDesc = document.getElementById("admin-studio-desc").value || state.studioDesc;
-      saveState();
-      alert("Info Studio diperbarui!");
+    async function adminSaveStudioInfo() {
+      const title = document.getElementById("admin-studio-title").value || state.studioTitle;
+      const desc = document.getElementById("admin-studio-desc").value || state.studioDesc;
+
+      await sb.from("studio_settings").update({
+        studio_title: title,
+        studio_desc: desc,
+        updated_at: new Date().toISOString()
+      }).eq("id", 1);
+
+      await loadFromSupabase();
+      alert("Info Studio diperbarui di Supabase!");
     }
 
-    function adminAddMedia() {
+    async function adminAddMedia() {
       const url = document.getElementById("admin-media-url").value;
       const caption = document.getElementById("admin-media-caption").value;
       if (!url) return;
-      state.media.unshift({ url, caption: caption || "RELIEVE STUDIO ARCHIVE" });
-      saveState();
+
+      await sb.from("media_items").insert({
+        url,
+        caption: caption || "RELIEVE STUDIO ARCHIVE"
+      });
+
+      document.getElementById("admin-media-url").value = "";
+      document.getElementById("admin-media-caption").value = "";
+      await loadFromSupabase();
+      alert("Media berhasil ditambahkan!");
     }
 
-    function adminAddPackage() {
+    async function adminAddPackage() {
       const name = document.getElementById("pkg-name").value;
       const sessions = Number(document.getElementById("pkg-sessions").value);
       const price = Number(document.getElementById("pkg-price").value);
@@ -681,31 +749,52 @@
       const goalDesc = document.getElementById("pkg-goal-desc").value;
       if (!name || !sessions || !price) return alert("Lengkapi nama, jumlah sesi, dan harga!");
 
-      state.packages.push({
+      await sb.from("packages").insert({
         id: "pkg-" + Date.now(),
-        name, sessions, price, celebName, celebImg, goalDesc
+        name,
+        sessions,
+        price,
+        celeb_name: celebName,
+        celeb_img: celebImg,
+        goal_desc: goalDesc
       });
-      saveState();
-      alert("Paket & Karakter Goal berhasil ditambahkan!");
+
+      await loadFromSupabase();
+      alert("Paket & Karakter Goal berhasil disimpan ke Supabase!");
     }
 
-    function adminAddSchedule() {
+    async function adminAddSchedule() {
       const day = document.getElementById("sch-day").value;
       const time = document.getElementById("sch-time").value;
       const className = document.getElementById("sch-class").value;
       const instructor = document.getElementById("sch-inst").value;
       if (!day || !time || !className) return;
-      state.schedule.push({ day, time, className, instructor, level: "All Level" });
-      saveState();
+
+      await sb.from("schedules").insert({
+        day,
+        time,
+        class_name: className,
+        instructor,
+        level: "All Level"
+      });
+
+      await loadFromSupabase();
+      alert("Jadwal berhasil ditambahkan!");
     }
 
-    function adminAddInstructor() {
+    async function adminAddInstructor() {
       const name = document.getElementById("inst-name").value;
       const photo = document.getElementById("inst-photo").value || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80";
       const bio = document.getElementById("inst-bio").value;
       if (!name) return;
-      state.instructors.push({ name, photo, bio });
-      saveState();
+
+      await sb.from("instructors").insert({ name, photo, bio });
+      await loadFromSupabase();
+      alert("Instruktur berhasil ditambahkan!");
+    }
+
+    async function resetDemoData() {
+      alert("Karena database sudah terhubung ke Supabase, Anda bisa mengedit/menghapus baris data langsung melalui Table Editor di dashboard Supabase.");
     }
 
     function exportTransactionsCSV() {
@@ -722,7 +811,6 @@
 
     // ==================== RENDER UI ====================
     function renderAll() {
-      // Studio Texts & Media
       document.getElementById("studio-title").textContent = state.studioTitle;
       document.getElementById("studio-desc").textContent = state.studioDesc;
       document.getElementById("admin-studio-title").value = state.studioTitle;
@@ -737,7 +825,6 @@
         </div>
       `).join("");
 
-      // Packages
       document.getElementById("packages-grid").innerHTML = state.packages.map(pkg => `
         <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-400 transition group">
           <div class="space-y-3">
@@ -755,7 +842,6 @@
         </div>
       `).join("");
 
-      // Schedule
       document.getElementById("schedule-tbody").innerHTML = state.schedule.map(s => `
         <tr class="hover:bg-cyan-500/5">
           <td class="p-4 font-bold text-white">${s.day}</td>
@@ -766,7 +852,6 @@
         </tr>
       `).join("");
 
-      // Instructors
       document.getElementById("instructors-grid").innerHTML = state.instructors.map(inst => `
         <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
           <img src="${inst.photo}" class="w-20 h-20 rounded-2xl object-cover border border-purple-400/50 shrink-0" />
@@ -777,12 +862,10 @@
         </div>
       `).join("");
 
-      // Cart Dock
       const totalCart = state.cart.reduce((s, i) => s + Number(i.price), 0);
       document.getElementById("cart-count").textContent = state.cart.length;
       document.getElementById("cart-total").textContent = `Rp ${totalCart.toLocaleString("id-ID")}`;
 
-      // Adventure Mode Stats & Rank Calculation
       document.getElementById("badge-sessions").textContent = state.member.remainingSessions;
       document.getElementById("adv-remaining-sessions").textContent = `${state.member.remainingSessions} Sesi`;
       document.getElementById("nutrition-homework-box").textContent = state.member.homework;
@@ -811,29 +894,27 @@
         });
       }
 
-      // Admin Transactions
       document.getElementById("admin-tx-tbody").innerHTML = state.transactions.length
         ? state.transactions.map(t => `
             <tr>
               <td class="p-3 font-mono text-cyan-300">${t.orderId}</td>
               <td class="p-3">${t.date}</td>
               <td class="p-3">${t.packages}</td>
-              <td class="p-3 font-bold">Rp ${t.total.toLocaleString("id-ID")}</td>
+              <td class="p-3 font-bold">Rp ${Number(t.total).toLocaleString("id-ID")}</td>
               <td class="p-3 text-emerald-400 font-bold">${t.status}</td>
             </tr>
           `).join("")
         : `<tr><td colspan="5" class="p-4 text-center text-slate-500">Belum ada transaksi checkout.</td></tr>`;
     }
 
-    // Generate QR Code once on load
+    // Generate QR Code & Muat Data dari Supabase saat Halaman Dibuka
     new QRCode(document.getElementById("member-qrcode"), {
-      text: state.member.id,
+      text: MEMBER_CODE,
       width: 110,
       height: 110
     });
 
-    renderAll();
-    updateBodySimulation();
+    loadFromSupabase();
   </script>
 </body>
 </html>
