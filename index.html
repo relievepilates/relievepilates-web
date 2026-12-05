@@ -200,29 +200,26 @@
   <main id="page-studio" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-24">
 
 <!-- HERO SECTION MATCHING REFERENCE -->
-    <section class="relative min-h-[540px] sm:min-h-[600px] rounded-[2.25rem] overflow-hidden border border-[#d9b573]/20 bg-[#110e0b] shadow-[0_30px_80px_rgba(0,0,0,0.65)] flex flex-col justify-between">
+    <section class="relative min-h-[540px] sm:min-h-[590px] rounded-[2.25rem] overflow-hidden border border-[#d9b573]/20 bg-[#110e0b] shadow-[0_30px_80px_rgba(0,0,0,0.65)] flex flex-col justify-between">
       <!-- Ambient Light & Decorative Halo Curves -->
-      <div class="pointer-events-none absolute -top-20 left-[24%] w-[540px] h-[540px] rounded-full halo-ring opacity-60 z-10"></div>
-      <div class="pointer-events-none absolute top-8 right-[6%] w-[400px] h-[400px] rounded-full halo-ring opacity-75 z-10"></div>
+      <div class="pointer-events-none absolute -top-20 left-[24%] w-[540px] h-[540px] rounded-full halo-ring opacity-55 z-10"></div>
+      <div class="pointer-events-none absolute top-8 right-[8%] w-[390px] h-[390px] rounded-full halo-ring opacity-70 z-10"></div>
 
-      <!-- FULL-BLEED RIGHT/BACKGROUND IMAGE WITH SEAMLESS LEFT & BOTTOM GRADIENT BLEND -->
-      <div class="pointer-events-none absolute inset-0 z-0">
+      <!-- RIGHT-ALIGNED SUBJECT + REFORMER (UTUH, TIDAK KEBESARAN, TIDAK IKUT TRANSPARAN) -->
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[66%] z-10 flex items-end justify-end">
         <img
           id="hero-main-image"
           src="Cinematic Golden Pilates Lunge.png"
           alt="Relieve Pilates Awakening"
-          class="w-full h-full object-cover object-[78%_center] sm:object-[82%_center] brightness-95 contrast-105"
+          class="w-full h-[88%] sm:h-[92%] object-contain object-right-bottom brightness-100 contrast-105 select-none"
           style="
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 26%, rgba(0,0,0,0.85) 46%, #000 62%), linear-gradient(to top, transparent 0%, rgba(0,0,0,0.8) 18%, #000 35%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 26%, rgba(0,0,0,0.85) 46%, #000 62%);
-            mask-composite: intersect;
-            -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 14%, #000 30%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 14%, #000 30%);
           "
         />
-        <!-- Gradasi warna latar menyatu dari kiri (area teks) dan bawah (area strip) -->
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0e0c09] via-[#14100c]/75 to-transparent"></div>
-        <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#110e0b] via-[#110e0b]/60 to-transparent"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_74%_46%,rgba(235,198,132,0.16),transparent_52%)]"></div>
+        <!-- Blend halus hanya di sisi kiri & bawah agar menyatu dengan latar -->
+        <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#110e0b] to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#110e0b] via-[#110e0b]/45 to-transparent"></div>
       </div>
 
       <!-- Left Vertical SCROLL Indicator -->
@@ -236,23 +233,23 @@
       </div>
 
       <!-- MAIN HERO CONTENT -->
-      <div class="relative z-20 grid lg:grid-cols-12 gap-8 items-center px-6 sm:px-12 lg:pl-20 lg:pr-10 pt-10 sm:pt-14 pb-6 my-auto">
+      <div class="relative z-20 grid lg:grid-cols-12 gap-6 items-center px-6 sm:px-12 lg:pl-20 lg:pr-10 pt-10 sm:pt-12 pb-4 my-auto">
         <!-- LEFT EDITORIAL COPY -->
-        <div class="lg:col-span-6 space-y-6">
+        <div class="lg:col-span-5 space-y-6">
           <div class="inline-flex items-center gap-2.5 text-[#d9b573] text-[11px] uppercase tracking-[0.26em]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#e5c484] shadow-[0_0_10px_#e5c484]"></span>
             <span>A Modern Pilates Studio</span>
             <span class="text-[#d9b573]/60 tracking-normal">~✦~</span>
           </div>
 
-          <h1 id="studio-title" class="font-luxury text-4xl sm:text-5xl xl:text-[3.65rem] font-normal leading-[1.06] tracking-[0.02em] text-[#f5efe6] uppercase">
+          <h1 id="studio-title" class="font-luxury text-4xl sm:text-5xl xl:text-[3.55rem] font-normal leading-[1.06] tracking-[0.02em] text-[#f5efe6] uppercase">
             TRANSFORM YOUR POSTURE.
             <span class="block italic font-normal gold-gradient-text mt-1">
               LEVEL UP YOUR BODY.
             </span>
           </h1>
 
-          <p id="studio-desc" class="text-[#c8bfb2] leading-relaxed text-sm sm:text-[15px] font-light max-w-lg">
+          <p id="studio-desc" class="text-[#c8bfb2] leading-relaxed text-sm sm:text-[15px] font-light max-w-md">
             Relieve Pilates Studio memadukan presisi Reformer &amp; Cadillac Pilates modern dengan sistem progres berbasis gamifikasi untuk membentuk postur ideal, kekuatan core, dan fleksibilitas maksimal.
           </p>
 
@@ -272,9 +269,9 @@
         </div>
 
         <!-- RIGHT FLOATING HUD CARDS AREA -->
-        <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[380px]">
+        <div class="lg:col-span-7 relative min-h-[290px] sm:min-h-[380px]">
           <!-- FLOATING HUD 1: FLEXIBILITY +32% -->
-          <div class="hud-glass rounded-2xl px-4 py-3 flex items-center gap-3 absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20">
+          <div class="hud-glass rounded-2xl px-4 py-3 flex items-center gap-3 absolute left-2 sm:left-10 top-1/2 -translate-y-1/2 z-20">
             <div class="w-9 h-9 rounded-xl bg-[#d9b573]/15 border border-[#d9b573]/35 flex items-center justify-center text-[#f0d7a3] text-sm">
               ↗
             </div>
@@ -302,7 +299,7 @@
           </div>
 
           <!-- FLOATING HUD 3: REAL-TIME FORM CORRECTION -->
-          <div class="hud-glass rounded-xl px-3.5 py-2.5 absolute right-2 bottom-4 z-20">
+          <div class="hud-glass rounded-xl px-3.5 py-2.5 absolute right-2 bottom-6 z-20">
             <span class="block text-[10px] text-[#f5efe6] font-medium">Real-time</span>
             <span class="block text-[10px] text-[#c8bfb2]">Form Correction</span>
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e5c484] mt-1 shadow-[0_0_8px_#e5c484]"></span>
