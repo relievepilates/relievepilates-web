@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RELIEVE PILATES — Atelier & Awakening</title>
+  <title>RELIEVE PILATES — Private Reformer & Awakening Atelier</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #0b0a09;
-      --bg-elevated: #141210;
-      --bg-card: #191613;
-      --gold-primary: #d6b26e;
-      --gold-bright: #ebd29d;
-      --gold-muted: #8a6f3d;
-      --ivory: #f4efe6;
-      --sand-muted: #a69c8e;
-      --border-hairline: rgba(214, 178, 110, 0.22);
+      --bg-obsidian: #0d0b09;
+      --bg-warm-dark: #17130e;
+      --bg-card: #1b1611;
+      --gold-primary: #d9b573;
+      --gold-bright: #f0d7a3;
+      --gold-muted: #8e7240;
+      --ivory: #f5efe6;
+      --sand-muted: #a69b8d;
+      --border-hairline: rgba(217, 181, 115, 0.2);
     }
 
     html {
@@ -29,8 +29,8 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 0%, rgba(214, 178, 110, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(168, 130, 76, 0.06), transparent 38%),
+        radial-gradient(circle at 68% 18%, rgba(235, 198, 132, 0.16), transparent 44%),
+        radial-gradient(circle at 18% 12%, rgba(168, 130, 76, 0.08), transparent 40%),
         var(--bg-obsidian);
       color: var(--ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -42,51 +42,63 @@
     }
 
     .luxury-surface {
-      background: linear-gradient(165deg, rgba(25, 22, 19, 0.88), rgba(14, 12, 10, 0.94));
-      backdrop-filter: blur(18px);
+      background: linear-gradient(165deg, rgba(28, 23, 18, 0.82), rgba(15, 12, 10, 0.92));
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border-hairline);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(235, 210, 157, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(240, 215, 163, 0.12);
+    }
+
+    .hud-glass {
+      background: linear-gradient(145deg, rgba(34, 28, 21, 0.68), rgba(18, 15, 12, 0.82));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(240, 215, 163, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 244, 222, 0.14);
     }
 
     .luxury-card {
-      background: linear-gradient(180deg, rgba(27, 24, 20, 0.78) 0%, rgba(15, 13, 11, 0.92) 100%);
-      border: 1px solid rgba(214, 178, 110, 0.16);
+      background: linear-gradient(180deg, rgba(29, 24, 19, 0.78) 0%, rgba(15, 13, 10, 0.94) 100%);
+      border: 1px solid rgba(217, 181, 115, 0.16);
       transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .luxury-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(214, 178, 110, 0.48);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(214, 178, 110, 0.09);
+      border-color: rgba(217, 181, 115, 0.48);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(217, 181, 115, 0.08);
     }
 
     .gold-gradient-text {
-      background: linear-gradient(120deg, #f4efe6 0%, #ebd29d 48%, #c59b52 100%);
+      background: linear-gradient(135deg, #faf5ec 0%, #edd39e 55%, #c89d54 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #e2c282 0%, #c49a50 100%);
-      color: #120f0b;
+      background: linear-gradient(135deg, #e5c484 0%, #c4984e 100%);
+      color: #14100b;
       transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn-gold:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 10px 25px rgba(214, 178, 110, 0.25);
+      filter: brightness(1.07);
+      box-shadow: 0 10px 28px rgba(217, 181, 115, 0.28);
     }
 
     .btn-outline-gold {
-      border: 1px solid rgba(214, 178, 110, 0.45);
-      color: #ebd29d;
-      background: rgba(214, 178, 110, 0.05);
+      border: 1px solid rgba(217, 181, 115, 0.42);
+      color: #f0d7a3;
+      background: rgba(217, 181, 115, 0.05);
       transition: all 0.25s ease;
     }
 
     .btn-outline-gold:hover {
-      background: rgba(214, 178, 110, 0.14);
-      border-color: #ebd29d;
+      background: rgba(217, 181, 115, 0.14);
+      border-color: #f0d7a3;
+    }
+
+    .halo-ring {
+      border: 1px solid rgba(240, 215, 163, 0.28);
+      box-shadow: 0 0 45px rgba(232, 194, 126, 0.14), inset 0 0 35px rgba(232, 194, 126, 0.08);
     }
 
     .flying-orb {
@@ -102,18 +114,32 @@
     }
 
     @keyframes subtleGoldPulse {
-      0%, 100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(214, 178, 110, 0.25); }
-      50% { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(214, 178, 110, 0.22); }
+      0%, 100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(217, 181, 115, 0.25); }
+      50% { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(217, 181, 115, 0.22); }
     }
 
     .cart-dock {
       animation: subtleGoldPulse 3.6s infinite ease-in-out;
     }
 
-    .tab-active {
-      background: rgba(214, 178, 110, 0.14);
-      border-bottom: 2px solid #d6b26e;
-      color: #ebd29d;
+    .nav-link-active {
+      color: #f5efe6;
+      position: relative;
+    }
+
+    .nav-link-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #e5c484, transparent);
+    }
+
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
 
     input, textarea {
@@ -121,88 +147,257 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-28 selection:bg-[#d6b26e]/30 selection:text-[#f4efe6]">
+<body class="min-h-screen pb-28 selection:bg-[#d9b573]/30 selection:text-[#f5efe6]">
 
-  <!-- TOP NAVIGATION -->
-  <nav class="sticky top-0 z-40 border-b border-[#d6b26e]/20 bg-[#0b0a09]/85 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-full border border-[#d6b26e]/60 bg-gradient-to-b from-[#262018] to-[#110f0c] flex items-center justify-center font-luxury font-bold text-xl text-[#ebd29d] tracking-wider">
+  <!-- ==================== TOP NAVIGATION (EDITORIAL LUXURY) ==================== -->
+  <nav class="sticky top-0 z-40 border-b border-[#d9b573]/15 bg-[#0d0b09]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- BRAND LOGO -->
+      <button onclick="navigateTo('studio')" class="flex items-center gap-3.5 text-left group">
+        <div class="w-10 h-10 rounded-full border border-[#d9b573]/55 bg-gradient-to-b from-[#292219] to-[#120f0c] flex items-center justify-center font-luxury font-semibold text-xl text-[#f0d7a3] tracking-wider group-hover:border-[#f0d7a3] transition">
           R
         </div>
         <div>
-          <span class="font-luxury font-bold tracking-[0.14em] text-[#f4efe6] text-xl uppercase">
-            RELIEVE <span class="text-[#d6b26e]">PILATES</span>
+          <span class="font-luxury font-semibold tracking-[0.16em] text-[#f5efe6] text-lg sm:text-xl uppercase block leading-none">
+            RELIEVE PILATES
           </span>
-          <span class="block text-[10px] tracking-[0.28em] text-[#a69c8e] uppercase">
+          <span class="block text-[9px] tracking-[0.26em] text-[#a69b8d] uppercase mt-1">
             Private Reformer &amp; Awakening Atelier
           </span>
         </div>
+      </button>
+
+      <!-- CENTER SUBMENU: STUDIO, CLASS, ADVENTURE MODE, CONTACT US -->
+      <div class="flex items-center gap-5 sm:gap-8 text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase">
+        <button onclick="navigateTo('studio')" id="nav-studio" class="nav-link-active text-[#f5efe6] hover:text-[#f0d7a3] transition py-1">
+          STUDIO
+        </button>
+        <button onclick="navigateTo('class')" id="nav-class" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1">
+          CLASS
+        </button>
+        <button onclick="navigateTo('adventure')" id="nav-adventure" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1 flex items-center gap-2">
+          <span>ADVENTURE MODE</span>
+          <span id="badge-sessions" class="bg-[#d9b573] text-[#14100b] text-[10px] font-bold px-2 py-0.5 rounded-full tracking-normal">0</span>
+        </button>
+        <button onclick="navigateTo('contact')" id="nav-contact" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1">
+          CONTACT US
+        </button>
       </div>
 
-      <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
-        <button onclick="switchPage('studio')" id="nav-studio" class="px-3.5 py-2 rounded-t-lg tab-active transition tracking-wide">
-          STUDIO &amp; PACKAGES
-        </button>
-        <button onclick="switchPage('adventure')" id="nav-adventure" class="px-3.5 py-2 rounded-t-lg text-[#a69c8e] hover:text-[#ebd29d] transition flex items-center gap-2 tracking-wide">
-          <span>ADVENTURE MODE</span>
-          <span id="badge-sessions" class="bg-[#d6b26e] text-[#120f0b] text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
-        </button>
-        <button onclick="switchPage('admin')" id="nav-admin" class="px-3.5 py-2 rounded-t-lg text-[#a69c8e] hover:text-[#ebd29d] transition tracking-wide">
-          ADMIN CMS
+      <!-- RIGHT CTA PILL -->
+      <div class="hidden md:flex items-center gap-3">
+        <button onclick="navigateTo('class')" class="pl-4 pr-1.5 py-1.5 rounded-full border border-[#d9b573]/40 bg-[#1a1510]/80 hover:border-[#f0d7a3] transition flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-[#f5efe6]">
+          <span>Book a Session</span>
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#e5c484] to-[#b88b44] text-[#14100b] flex items-center justify-center font-bold text-xs">
+            ›
+          </span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- ==================== PAGE 1: STUDIO & GAMIFIED STORE ==================== -->
-  <main id="page-studio" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-20">
+  <!-- ==================== PAGE 1: STUDIO & CLASS STORE ==================== -->
+  <main id="page-studio" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-24">
 
-    <!-- HERO & STUDIO EXPLANATION -->
-    <section class="relative rounded-[2rem] overflow-hidden luxury-surface p-7 sm:p-10 md:p-14">
-      <div class="grid md:grid-cols-2 gap-10 items-center">
-        <div class="space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#d6b26e]/35 bg-[#d6b26e]/10 text-[#ebd29d] text-[11px] uppercase tracking-[0.22em]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#d6b26e]"></span>
-            <span>Curated Movement &amp; Leveling</span>
+    <!-- HERO SECTION MATCHING REFERENCE -->
+    <section class="relative rounded-[2.25rem] overflow-hidden border border-[#d9b573]/20 bg-gradient-to-r from-[#120f0c] via-[#1c1610] to-[#3a2c1d] shadow-[0_30px_80px_rgba(0,0,0,0.65)]">
+      <!-- Ambient Light & Decorative Halo Curves -->
+      <div class="pointer-events-none absolute -top-24 left-[28%] w-[520px] h-[520px] rounded-full halo-ring opacity-70"></div>
+      <div class="pointer-events-none absolute top-10 right-[8%] w-[380px] h-[380px] rounded-full halo-ring opacity-80"></div>
+      <div class="pointer-events-none absolute bottom-12 right-[18%] w-[260px] h-[260px] rounded-full halo-ring opacity-65"></div>
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_45%,rgba(245,214,158,0.26),transparent_55%)]"></div>
+
+      <!-- Left Vertical SCROLL Indicator -->
+      <div class="hidden xl:flex flex-col items-center gap-3 absolute left-6 top-1/2 -translate-y-1/2 z-20 text-[#a69b8d]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#d9b573]"></span>
+        <div class="w-[1px] h-10 bg-[#d9b573]/30"></div>
+        <span class="writing-vertical text-[10px] tracking-[0.32em] uppercase">SCROLL</span>
+        <a href="#class-section" class="w-7 h-7 rounded-full border border-[#d9b573]/35 flex items-center justify-center text-xs text-[#f0d7a3] hover:bg-[#d9b573]/15 transition">
+          ↓
+        </a>
+      </div>
+
+      <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center px-6 sm:px-12 lg:pl-20 lg:pr-10 pt-10 sm:pt-14 pb-8">
+        <!-- LEFT EDITORIAL COPY -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 text-[#d9b573] text-[11px] uppercase tracking-[0.26em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e5c484] shadow-[0_0_10px_#e5c484]"></span>
+            <span>A Modern Pilates Studio</span>
+            <span class="text-[#d9b573]/60 tracking-normal">~✦~</span>
           </div>
 
-          <h1 id="studio-title" class="font-luxury text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.06] gold-gradient-text">
-            TRANSFORM YOUR POSTURE. LEVEL UP YOUR BODY.
+          <h1 id="studio-title" class="font-luxury text-4xl sm:text-5xl xl:text-[3.65rem] font-normal leading-[1.06] tracking-[0.02em] text-[#f5efe6] uppercase">
+            TRANSFORM YOUR POSTURE.
+            <span class="block italic font-normal gold-gradient-text mt-1">
+              LEVEL UP YOUR BODY.
+            </span>
           </h1>
 
-          <p id="studio-desc" class="text-[#c7bfb2] leading-relaxed text-sm sm:text-base font-light max-w-xl">
-            Relieve Pilates Studio memadukan presisi Reformer &amp; Cadillac Pilates modern dengan sistem progres berbasis gamifikasi. Setiap sesi latihan adalah quest nyata untuk membentuk postur ideal, kekuatan core, dan fleksibilitas maksimal.
+          <p id="studio-desc" class="text-[#c8bfb2] leading-relaxed text-sm sm:text-[15px] font-light max-w-lg">
+            Relieve Pilates Studio memadukan presisi Reformer &amp; Cadillac Pilates modern dengan sistem progres berbasis gamifikasi untuk membentuk postur ideal, kekuatan core, dan fleksibilitas maksimal.
           </p>
 
-          <div class="flex flex-wrap gap-3.5 pt-2">
-            <a href="#packages-section" class="px-6 py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
-              Pilih Paket Kelas
-            </a>
-            <button onclick="switchPage('adventure')" class="px-6 py-3.5 rounded-full btn-outline-gold font-medium text-xs uppercase tracking-[0.18em]">
-              Simulasi Body Goal →
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="navigateTo('class')" class="pl-6 pr-2 py-2 rounded-full btn-gold font-semibold text-[11px] uppercase tracking-[0.18em] flex items-center gap-3.5 shadow-lg">
+              <span>Start Your Journey</span>
+              <span class="w-7 h-7 rounded-full bg-[#14100b]/15 flex items-center justify-center text-xs">
+                ›
+              </span>
+            </button>
+
+            <button onclick="navigateTo('adventure')" class="px-5 py-3 rounded-full btn-outline-gold font-medium text-[11px] uppercase tracking-[0.18em] flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-[#f0d7a3]/50 flex items-center justify-center text-[9px]">▶</span>
+              <span>Simulasi Body Goal</span>
             </button>
           </div>
         </div>
 
-        <!-- LUXURY STUDIO MEDIA SHOWCASE -->
-        <div id="media-showcase" class="grid grid-cols-2 gap-4">
-          <!-- Populated dynamically by JS -->
+        <!-- RIGHT EDITORIAL REFORMER VISUAL + FLOATING GLASS HUD CARDS -->
+        <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[430px] flex items-center justify-center">
+          <!-- Main Studio Image Frame -->
+          <div class="relative w-full h-[360px] sm:h-[430px] rounded-[1.75rem] overflow-hidden border border-[#f0d7a3]/25 shadow-2xl">
+            <img
+              id="hero-main-image"
+              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1100&q=85"
+              alt="Relieve Pilates Reformer Atelier"
+              class="w-full h-full object-cover object-center brightness-95 contrast-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d0b09]/80 via-transparent to-[#1c1610]/25"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#14100c]/55 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- FLOATING HUD 1: FLEXIBILITY +32% -->
+          <div class="hud-glass rounded-2xl px-4 py-3 flex items-center gap-3 absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20">
+            <div class="w-9 h-9 rounded-xl bg-[#d9b573]/15 border border-[#d9b573]/35 flex items-center justify-center text-[#f0d7a3] text-sm">
+              ↗
+            </div>
+            <div>
+              <span class="block text-[10px] text-[#a69b8d] tracking-wider">Flexibility</span>
+              <span class="font-luxury text-xl font-semibold text-[#f5efe6] leading-none">+32%</span>
+            </div>
+          </div>
+
+          <!-- FLOATING HUD 2: POSTURE SCORE 96 -->
+          <div class="hud-glass rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 absolute right-3 sm:-right-3 top-6 z-20">
+            <div class="w-10 h-14 rounded-xl bg-[#0d0b09]/70 border border-[#d9b573]/25 flex items-center justify-center text-[#e5c484] text-lg">
+              ✦
+            </div>
+            <div>
+              <span class="block text-[10px] text-[#a69b8d] tracking-wider">Posture Score</span>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span class="font-luxury text-2xl sm:text-3xl font-semibold text-[#f5efe6] leading-none">96</span>
+                <span class="text-[10px] text-emerald-300 font-medium">+12%</span>
+              </div>
+              <div class="w-16 h-1.5 mt-2 rounded-full bg-[#d9b573]/20 overflow-hidden">
+                <div class="w-4/5 h-full bg-gradient-to-r from-[#d9b573] to-[#f0d7a3]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOATING HUD 3: REAL-TIME FORM CORRECTION -->
+          <div class="hud-glass rounded-xl px-3.5 py-2.5 absolute right-4 bottom-6 z-20">
+            <span class="block text-[10px] text-[#f5efe6] font-medium">Real-time</span>
+            <span class="block text-[10px] text-[#c8bfb2]">Form Correction</span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e5c484] mt-1"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM FEATURE STRIP BAR (LIKE REFERENCE) -->
+      <div class="relative z-10 mx-4 sm:mx-8 mb-6 rounded-2xl hud-glass p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-3 h-16 rounded-xl overflow-hidden border border-[#d9b573]/20 relative">
+          <img
+            src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=600&q=80"
+            alt="Reformer Detail"
+            class="w-full h-full object-cover opacity-85"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#14100c]/70"></div>
+        </div>
+
+        <div class="md:col-span-7 grid sm:grid-cols-3 gap-4 px-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full border border-[#d9b573]/30 bg-[#d9b573]/10 flex items-center justify-center text-[#f0d7a3] text-xs shrink-0">
+              ◈
+            </div>
+            <div>
+              <h4 class="text-xs font-semibold text-[#f5efe6]">Smart Training</h4>
+              <p class="text-[10px] text-[#a69b8d]">Data-driven progress</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full border border-[#d9b573]/30 bg-[#d9b573]/10 flex items-center justify-center text-[#f0d7a3] text-xs shrink-0">
+              ❖
+            </div>
+            <div>
+              <h4 class="text-xs font-semibold text-[#f5efe6]">Personalized Flow</h4>
+              <p class="text-[10px] text-[#a69b8d]">Your body, your program</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full border border-[#d9b573]/30 bg-[#d9b573]/10 flex items-center justify-center text-[#f0d7a3] text-xs shrink-0">
+              ◫
+            </div>
+            <div>
+              <h4 class="text-xs font-semibold text-[#f5efe6]">Visible Results</h4>
+              <p class="text-[10px] text-[#a69b8d]">Track your journey</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 flex md:justify-end">
+          <a href="#class-section" class="inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] text-[#f0d7a3] hover:text-white transition">
+            <span>Explore More</span>
+            <span class="w-7 h-7 rounded-full border border-[#d9b573]/40 flex items-center justify-center">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- PACKAGES WITH FLY-TO-CART & CHARACTER GOAL REVEAL -->
-    <section id="packages-section" class="space-y-7">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#d6b26e]/15 pb-5">
+    <!-- THE RELIEVE EXPERIENCE / STUDIO GALLERY -->
+    <section class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#d9b573]/15 pb-6">
         <div>
-          <p class="text-[#d6b26e] text-xs uppercase tracking-[0.25em]">Signature Collections</p>
-          <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f4efe6] mt-1">
+          <div class="inline-flex items-center gap-2 text-[#d9b573] text-[11px] uppercase tracking-[0.25em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d9b573]"></span>
+            <span>The Relieve Experience</span>
+          </div>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-normal text-[#f5efe6] uppercase tracking-wide mt-2">
+            Pilates <span class="italic gold-gradient-text">Reimagined</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3 hud-glass px-4 py-2.5 rounded-full">
+          <div class="flex -space-x-2">
+            <span class="w-7 h-7 rounded-full bg-[#2e251b] border border-[#d9b573]/50 flex items-center justify-center text-[10px] text-[#f0d7a3]">A</span>
+            <span class="w-7 h-7 rounded-full bg-[#3b2f22] border border-[#d9b573]/50 flex items-center justify-center text-[10px] text-[#f0d7a3]">R</span>
+            <span class="w-7 h-7 rounded-full bg-[#4a3b2a] border border-[#d9b573]/50 flex items-center justify-center text-[10px] text-[#f0d7a3]">S</span>
+          </div>
+          <div class="text-[11px] leading-tight">
+            <span class="text-[#f5efe6] font-semibold block">Trusted by 10k+</span>
+            <span class="text-[#a69b8d] text-[10px]">pilates enthusiasts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC STUDIO MEDIA SHOWCASE FROM SUPABASE -->
+      <div id="media-showcase" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- CLASS SECTION: PACKAGES WITH FLY-TO-CART & CHARACTER GOAL REVEAL -->
+    <section id="class-section" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#d9b573]/15 pb-5">
+        <div>
+          <p class="text-[#d9b573] text-xs uppercase tracking-[0.25em]">Signature Collections</p>
+          <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
             Class Packages &amp; Body Goal Unlock
           </h2>
         </div>
-        <p class="text-xs sm:text-sm text-[#a69c8e]">
-          Klik paket untuk mengirim ke keranjang &amp; membuka inspirasi target fisik.
+        <p class="text-xs sm:text-sm text-[#a69b8d]">
+          Pilih paket kelas untuk masuk ke keranjang &amp; membuka inspirasi target fisik.
         </p>
       </div>
 
@@ -213,9 +408,9 @@
 
     <!-- WEEKLY STUDIO SCHEDULE -->
     <section class="space-y-7">
-      <div class="border-b border-[#d6b26e]/15 pb-5">
-        <p class="text-[#d6b26e] text-xs uppercase tracking-[0.25em]">Weekly Timetable</p>
-        <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f4efe6] mt-1">
+      <div class="border-b border-[#d9b573]/15 pb-5">
+        <p class="text-[#d9b573] text-xs uppercase tracking-[0.25em]">Weekly Timetable</p>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
           Jadwal Mingguan Studio
         </h2>
       </div>
@@ -223,7 +418,7 @@
       <div class="luxury-surface rounded-2xl overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b border-[#d6b26e]/20 text-[#ebd29d] text-xs uppercase tracking-[0.16em]">
+            <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-xs uppercase tracking-[0.16em]">
               <th class="p-4 sm:p-5 font-medium">Hari</th>
               <th class="p-4 sm:p-5 font-medium">Jam</th>
               <th class="p-4 sm:p-5 font-medium">Nama Kelas</th>
@@ -231,7 +426,7 @@
               <th class="p-4 sm:p-5 font-medium">Level</th>
             </tr>
           </thead>
-          <tbody id="schedule-tbody" class="divide-y divide-[#d6b26e]/10">
+          <tbody id="schedule-tbody" class="divide-y divide-[#d9b573]/10">
             <!-- Populated dynamically -->
           </tbody>
         </table>
@@ -240,9 +435,9 @@
 
     <!-- INSTRUCTORS -->
     <section class="space-y-7">
-      <div class="border-b border-[#d6b26e]/15 pb-5">
-        <p class="text-[#d6b26e] text-xs uppercase tracking-[0.25em]">Private Mentors</p>
-        <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f4efe6] mt-1">
+      <div class="border-b border-[#d9b573]/15 pb-5">
+        <p class="text-[#d9b573] text-xs uppercase tracking-[0.25em]">Private Mentors</p>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
           Certified Instructors
         </h2>
       </div>
@@ -254,45 +449,41 @@
   </main>
 
   <!-- ==================== PAGE 2: ADVENTURE MODE (SOLO LEVELING SYSTEM) ==================== -->
-  <main id="page-adventure" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-8">
-
-    <!-- PLAYER STATUS HEADER -->
+  <main id="page-adventure" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
     <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 md:p-10">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 border-b border-[#d6b26e]/20 pb-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 border-b border-[#d9b573]/20 pb-6">
         <div>
-          <span class="text-xs uppercase tracking-[0.25em] text-[#d6b26e]">Player Status &amp; Evolution</span>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#d9b573]">Player Status &amp; Evolution</span>
           <div class="flex flex-wrap items-center gap-3 mt-1.5">
-            <h1 id="player-rank-title" class="font-luxury text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f4efe6]">
+            <h1 id="player-rank-title" class="font-luxury text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f5efe6]">
               E-RANK BEGINNER
             </h1>
-            <span id="player-level-badge" class="px-3.5 py-1 rounded-full border border-[#d6b26e]/50 bg-[#d6b26e]/12 text-[#ebd29d] text-xs font-semibold tracking-wider">
+            <span id="player-level-badge" class="px-3.5 py-1 rounded-full border border-[#d9b573]/50 bg-[#d9b573]/12 text-[#f0d7a3] text-xs font-semibold tracking-wider">
               LVL 1
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-[#a69c8e] mt-1.5">
+          <p class="text-xs sm:text-sm text-[#a69b8d] mt-1.5">
             Selesaikan sesi Pilates &amp; capai target berat badan untuk berevolusi ke S-Rank Monarch.
           </p>
         </div>
 
-        <div class="flex items-center gap-6 bg-[#0d0b09]/80 px-6 py-4 rounded-2xl border border-[#d6b26e]/25">
+        <div class="flex items-center gap-6 bg-[#0d0b09]/80 px-6 py-4 rounded-2xl border border-[#d9b573]/25">
           <div>
-            <span class="block text-[10px] text-[#a69c8e] uppercase tracking-[0.2em]">Sisa Paket Kelas</span>
-            <span id="adv-remaining-sessions" class="font-luxury text-2xl sm:text-3xl font-bold text-[#ebd29d]">0 Sesi</span>
+            <span class="block text-[10px] text-[#a69b8d] uppercase tracking-[0.2em]">Sisa Paket Kelas</span>
+            <span id="adv-remaining-sessions" class="font-luxury text-2xl sm:text-3xl font-bold text-[#f0d7a3]">0 Sesi</span>
           </div>
-          <div class="h-9 w-[1px] bg-[#d6b26e]/20"></div>
+          <div class="h-9 w-[1px] bg-[#d9b573]/20"></div>
           <div>
-            <span class="block text-[10px] text-[#a69c8e] uppercase tracking-[0.2em]">Progress Target</span>
-            <span id="adv-progress-pct" class="font-luxury text-2xl sm:text-3xl font-bold text-[#f4efe6]">0%</span>
+            <span class="block text-[10px] text-[#a69b8d] uppercase tracking-[0.2em]">Progress Target</span>
+            <span id="adv-progress-pct" class="font-luxury text-2xl sm:text-3xl font-bold text-[#f5efe6]">0%</span>
           </div>
         </div>
       </div>
 
-      <!-- AVATAR TRANSFORMER: SELFIE + EXISTING VS TARGET POSTURE -->
+      <!-- AVATAR TRANSFORMER -->
       <div class="grid lg:grid-cols-3 gap-8 pt-7">
-
-        <!-- CONTROLS & SELFIE CAPTURE -->
-        <div class="space-y-5 bg-[#0e0c0a]/75 p-6 rounded-2xl border border-[#d6b26e]/15">
-          <h3 class="font-luxury text-2xl font-semibold text-[#ebd29d]">1. Scan Wajah &amp; Data Tubuh</h3>
+        <div class="space-y-5 bg-[#0e0c0a]/75 p-6 rounded-2xl border border-[#d9b573]/15">
+          <h3 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">1. Scan Wajah &amp; Data Tubuh</h3>
 
           <div class="space-y-2">
             <label class="block text-xs text-[#c7bfb2]">Upload / Ambil Selfie Wajah:</label>
@@ -301,13 +492,13 @@
               accept="image/*"
               capture="user"
               onchange="handleSelfieUpload(event)"
-              class="block w-full text-xs text-[#a69c8e] file:mr-3 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:bg-[#d6b26e] file:text-[#120f0b] file:font-semibold cursor-pointer"
+              class="block w-full text-xs text-[#a69b8d] file:mr-3 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:bg-[#d9b573] file:text-[#14100b] file:font-semibold cursor-pointer"
             />
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs text-[#a69c8e] mb-1.5">Tinggi Badan (cm)</label>
+              <label class="block text-xs text-[#a69b8d] mb-1.5">Tinggi Badan (cm)</label>
               <input
                 type="number"
                 id="input-height"
@@ -315,11 +506,11 @@
                 min="130"
                 max="210"
                 oninput="updateBodySimulation()"
-                class="w-full bg-[#171411] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-[#f4efe6] text-sm focus:outline-none focus:border-[#d6b26e]"
+                class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#d9b573]"
               />
             </div>
             <div>
-              <label class="block text-xs text-[#a69c8e] mb-1.5">Berat Sekarang (kg)</label>
+              <label class="block text-xs text-[#a69b8d] mb-1.5">Berat Sekarang (kg)</label>
               <input
                 type="number"
                 id="input-current-weight"
@@ -327,13 +518,13 @@
                 min="35"
                 max="180"
                 oninput="updateBodySimulation()"
-                class="w-full bg-[#171411] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-[#f4efe6] text-sm focus:outline-none focus:border-[#d6b26e]"
+                class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#d9b573]"
               />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs text-[#ebd29d] mb-1.5">Target Berat Badan Impian (kg)</label>
+            <label class="block text-xs text-[#f0d7a3] mb-1.5">Target Berat Badan Impian (kg)</label>
             <input
               type="number"
               id="input-target-weight"
@@ -341,7 +532,7 @@
               min="35"
               max="150"
               oninput="updateBodySimulation()"
-              class="w-full bg-[#171411] border border-[#d6b26e]/40 rounded-xl px-3.5 py-2.5 text-[#f4efe6] text-sm focus:outline-none focus:border-[#ebd29d]"
+              class="w-full bg-[#171411] border border-[#d9b573]/40 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#f0d7a3]"
             />
           </div>
 
@@ -350,15 +541,13 @@
           </button>
         </div>
 
-        <!-- VISUAL COMPARISON: EXISTING VS TARGET POSTURE -->
         <div class="lg:col-span-2 grid sm:grid-cols-2 gap-5">
-          <!-- CURRENT FORM -->
-          <div class="bg-[#0e0c0a]/75 border border-[#d6b26e]/15 rounded-2xl p-5 flex flex-col items-center justify-between">
-            <span class="text-xs uppercase tracking-[0.2em] text-[#a69c8e]">
+          <div class="bg-[#0e0c0a]/75 border border-[#d9b573]/15 rounded-2xl p-5 flex flex-col items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#a69b8d]">
               Existing Form (<span id="lbl-curr-bmi">BMI 25.0</span>)
             </span>
             <div class="relative my-4 flex flex-col items-center">
-              <div class="w-16 h-16 rounded-full border border-[#a69c8e]/60 overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full border border-[#a69b8d]/60 overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
                 <img id="face-preview-curr" src="" class="hidden w-full h-full object-cover" />
                 <span id="face-placeholder-curr" class="text-2xl">🧑</span>
               </div>
@@ -372,70 +561,127 @@
             <p id="lbl-curr-stats" class="text-xs text-[#c7bfb2] font-medium">165 cm / 68 kg</p>
           </div>
 
-          <!-- TARGET AWAKENED FORM -->
-          <div class="bg-gradient-to-b from-[#241d12]/70 to-[#110f0c]/90 border border-[#d6b26e]/45 rounded-2xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
-            <span class="text-xs uppercase tracking-[0.2em] text-[#ebd29d]">
+          <div class="bg-gradient-to-b from-[#241d12]/70 to-[#110f0c]/90 border border-[#d9b573]/45 rounded-2xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#f0d7a3]">
               Awakened Target (<span id="lbl-targ-bmi">BMI 19.8</span>)
             </span>
             <div class="relative my-4 flex flex-col items-center">
-              <div class="w-16 h-16 rounded-full border-2 border-[#ebd29d] shadow-[0_0_20px_rgba(214,178,110,0.35)] overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full border-2 border-[#f0d7a3] shadow-[0_0_20px_rgba(217,181,115,0.35)] overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
                 <img id="face-preview-targ" src="" class="hidden w-full h-full object-cover" />
                 <span id="face-placeholder-targ" class="text-2xl">✦</span>
               </div>
               <svg id="svg-targ-body" width="160" height="210" viewBox="0 0 160 210" class="-mt-2 transition-all duration-300">
                 <defs>
                   <linearGradient id="luxuryGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f4efe6" />
-                    <stop offset="50%" stop-color="#d6b26e" />
+                    <stop offset="0%" stop-color="#f5efe6" />
+                    <stop offset="50%" stop-color="#d9b573" />
                     <stop offset="100%" stop-color="#9e7b3e" />
                   </linearGradient>
                 </defs>
                 <ellipse id="targ-shoulders" cx="80" cy="32" rx="34" ry="12" fill="url(#luxuryGoldGrad)" />
                 <path id="targ-torso" d="M52,32 Q58,78 56,115 L104,115 Q102,78 108,32 Z" fill="url(#luxuryGoldGrad)" />
-                <rect id="targ-leg-l" x="58" y="112" width="15" height="90" rx="7.5" fill="#d6b26e" />
-                <rect id="targ-leg-r" x="87" y="112" width="15" height="90" rx="7.5" fill="#d6b26e" />
+                <rect id="targ-leg-l" x="58" y="112" width="15" height="90" rx="7.5" fill="#d9b573" />
+                <rect id="targ-leg-r" x="87" y="112" width="15" height="90" rx="7.5" fill="#d9b573" />
               </svg>
             </div>
-            <p id="lbl-targ-stats" class="text-xs text-[#ebd29d] font-medium">165 cm / 54 kg (Target Ideal)</p>
+            <p id="lbl-targ-stats" class="text-xs text-[#f0d7a3] font-medium">165 cm / 54 kg (Target Ideal)</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- MEMBER QR BARCODE & NUTRITION HOMEWORK (PR POLA MAKAN) -->
+    <!-- MEMBER QR BARCODE & NUTRITION HOMEWORK -->
     <div class="grid md:grid-cols-2 gap-6">
       <div class="luxury-card rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
-        <div id="member-qrcode" class="bg-[#f4efe6] p-3 rounded-xl shrink-0"></div>
+        <div id="member-qrcode" class="bg-[#f5efe6] p-3 rounded-xl shrink-0"></div>
         <div class="space-y-2">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d6b26e]">Studio Access Pass</span>
-          <h3 class="font-luxury text-2xl font-semibold text-[#f4efe6]">QR Barcode Absensi</h3>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Studio Access Pass</span>
+          <h3 class="font-luxury text-2xl font-semibold text-[#f5efe6]">QR Barcode Absensi</h3>
           <p class="text-xs text-[#c7bfb2] leading-relaxed">
-            Tunjukkan QR ini ke resepsionis atau instruktur sebelum kelas dimulai. Setiap scan otomatis mengurangi 1 kuota sesi &amp; membuka PR Pola Makan baru.
+            Tunjukkan QR ini ke resepsionis sebelum kelas dimulai. Setiap scan otomatis mengurangi 1 kuota sesi &amp; membuka PR Pola Makan baru.
           </p>
-          <p class="text-xs font-mono text-[#ebd29d]" id="member-code-text">ID: RLV-HUNTER-8821</p>
+          <p class="text-xs font-mono text-[#f0d7a3]" id="member-code-text">ID: RLV-HUNTER-8821</p>
         </div>
       </div>
 
       <div class="luxury-card rounded-2xl p-6 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d6b26e]">Post-Class Quest</span>
-          <span class="text-[11px] bg-[#d6b26e]/15 border border-[#d6b26e]/35 text-[#ebd29d] px-2.5 py-0.5 rounded-full">Active Quest</span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Post-Class Quest</span>
+          <span class="text-[11px] bg-[#d9b573]/15 border border-[#d9b573]/35 text-[#f0d7a3] px-2.5 py-0.5 rounded-full">Active Quest</span>
         </div>
-        <h3 class="font-luxury text-2xl font-semibold text-[#f4efe6]">Misi Nutrisi Hari Ini</h3>
-        <div id="nutrition-homework-box" class="p-4 rounded-xl bg-[#0e0c0a]/80 border border-[#d6b26e]/20 text-sm text-[#e5dec9] leading-relaxed">
+        <h3 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Misi Nutrisi Hari Ini</h3>
+        <div id="nutrition-homework-box" class="p-4 rounded-xl bg-[#0e0c0a]/80 border border-[#d9b573]/20 text-sm text-[#e5dec9] leading-relaxed">
           Selesaikan sesi pertama Anda atau scan QR kehadiran di studio untuk menerima PR Pola Makan personal dari instruktur.
         </div>
       </div>
     </div>
   </main>
 
-  <!-- ==================== PAGE 3: ADMIN CMS & QR SCANNER ==================== -->
-  <main id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-8">
+  <!-- ==================== PAGE 3: CONTACT US ==================== -->
+  <main id="page-contact" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
+    <div class="luxury-surface rounded-[2rem] p-7 sm:p-10 md:p-12 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 text-[#d9b573] text-[11px] uppercase tracking-[0.25em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#d9b573]"></span>
+          <span>Private Concierge</span>
+        </div>
+        <h1 class="font-luxury text-4xl sm:text-5xl font-normal text-[#f5efe6] uppercase leading-tight">
+          Begin Your <span class="italic gold-gradient-text">Awakening</span>
+        </h1>
+        <p class="text-sm text-[#c7bfb2] font-light leading-relaxed">
+          Hubungi tim concierge Relieve Pilates untuk konsultasi pemilihan paket kelas, sesi private Reformer &amp; Cadillac, atau tur fasilitas studio kami.
+        </p>
+
+        <div class="space-y-4 pt-2 border-t border-[#d9b573]/15 text-xs">
+          <div>
+            <span class="block uppercase tracking-[0.2em] text-[#d9b573] mb-1">Atelier Location</span>
+            <p class="text-[#e5dec9]">Jl. Baruk Utara AA-14 (Jl. Dr. Ir. H. Soekarno), Kedung Baruk, Kec. Rungkut, Surabaya, Jawa Timur 60298</p>
+          </div>
+          <div>
+            <span class="block uppercase tracking-[0.2em] text-[#d9b573] mb-1">Studio Hours</span>
+            <p class="text-[#e5dec9]">Senin – Minggu · 07.00 – 21.00 WIB</p>
+          </div>
+          <div>
+            <span class="block uppercase tracking-[0.2em] text-[#d9b573] mb-1">Direct Concierge</span>
+            <p class="text-[#e5dec9]">WhatsApp: +62 812-3456-7890 · concierge@relievepilates.id</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#0e0c0a]/80 border border-[#d9b573]/20 rounded-2xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-luxury text-2xl sm:text-3xl text-[#f0d7a3]">Reservasi &amp; Konsultasi Privat</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Nama Lengkap</label>
+            <input id="contact-name" type="text" placeholder="Nama Anda" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Nomor WhatsApp</label>
+            <input id="contact-phone" type="tel" placeholder="0812xxxxxxxx" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Topik Konsultasi / Kelas Diminati</label>
+          <input id="contact-subject" type="text" placeholder="Contoh: Private Reformer / Trial Class" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Pesan Tambahan</label>
+          <textarea id="contact-message" rows="3" placeholder="Ceritakan target postur atau jadwal yang Anda inginkan..." class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]"></textarea>
+        </div>
+        <button onclick="submitContactForm()" class="w-full py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.2em]">
+          Kirim Pesan ke Concierge →
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 4: ADMIN CMS & QR SCANNER ==================== -->
+  <main id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
     <div class="luxury-surface rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <span class="text-[11px] uppercase tracking-[0.24em] text-[#d6b26e]">Management Console</span>
-        <h1 class="font-luxury text-3xl font-semibold text-[#f4efe6] mt-0.5">Admin Command Center</h1>
-        <p class="text-xs text-[#a69c8e]">Kelola paket, inspirasi target karakter, jadwal mingguan, instruktur, media, &amp; scan absensi member.</p>
+        <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Management Console</span>
+        <h1 class="font-luxury text-3xl font-semibold text-[#f5efe6] mt-0.5">Admin Command Center</h1>
+        <p class="text-xs text-[#a69b8d]">Kelola paket, inspirasi target karakter, jadwal mingguan, instruktur, media, &amp; scan absensi member.</p>
       </div>
       <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-full border border-amber-500/35 text-amber-200/85 text-xs hover:bg-amber-500/10 transition">
         Panduan Reset Data
@@ -443,27 +689,25 @@
     </div>
 
     <div class="grid lg:grid-cols-2 gap-6">
-      <!-- 1. STUDIO CHECK-IN SCANNER & PR POLA MAKAN -->
       <div class="luxury-surface rounded-2xl p-6 space-y-4">
-        <h2 class="font-luxury text-2xl font-semibold text-[#ebd29d]">Studio QR Check-In &amp; Input PR Makan</h2>
-        <p class="text-xs text-[#a69c8e]">Simulasi scan barcode member saat datang ke kelas (otomatis potong kuota kelas &amp; kirim PR pola makan ke halaman Adventure member):</p>
+        <h2 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">Studio QR Check-In &amp; Input PR Makan</h2>
+        <p class="text-xs text-[#a69b8d]">Simulasi scan barcode member saat datang ke kelas:</p>
         <div>
           <label class="block text-xs text-[#c7bfb2] mb-1.5">PR Pola Makan Setelah Kelas Ini:</label>
-          <textarea id="admin-pr-input" rows="2" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl p-3 text-xs text-[#f4efe6] focus:outline-none focus:border-[#d6b26e]">Minum 2.5L air mineral, konsumsi protein tinggi (dada ayam/telur/tempe) 30 menit setelah latihan, dan hindari gula tambahan hingga kelas berikutnya.</textarea>
+          <textarea id="admin-pr-input" rows="2" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl p-3 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]">Minum 2.5L air mineral, konsumsi protein tinggi (dada ayam/telur/tempe) 30 menit setelah latihan, dan hindari gula tambahan hingga kelas berikutnya.</textarea>
         </div>
         <button onclick="adminScanMemberAttendance()" class="w-full py-3 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
           Scan QR Member Sekarang (-1 Sesi &amp; Kirim PR)
         </button>
       </div>
 
-      <!-- 2. EDIT GENERAL STUDIO & MEDIA -->
       <div class="luxury-card rounded-2xl p-6 space-y-4">
-        <h2 class="font-luxury text-2xl font-semibold text-[#ebd29d]">Edit Studio Info &amp; Galeri</h2>
-        <input id="admin-studio-title" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Judul Hero Studio" />
-        <textarea id="admin-studio-desc" rows="2" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Deskripsi Studio"></textarea>
+        <h2 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">Edit Studio Info &amp; Galeri</h2>
+        <input id="admin-studio-title" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Judul Hero Studio" />
+        <textarea id="admin-studio-desc" rows="2" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Deskripsi Studio"></textarea>
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="admin-media-url" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="URL Foto/Video Studio" />
-          <input id="admin-media-caption" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Caption Studio" />
+          <input id="admin-media-url" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="URL Foto/Video Studio" />
+          <input id="admin-media-caption" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Caption Studio" />
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button onclick="adminSaveStudioInfo()" class="px-4 py-2.5 rounded-full btn-gold text-xs font-semibold">Simpan Info Studio</button>
@@ -471,46 +715,43 @@
         </div>
       </div>
 
-      <!-- 3. TAMBAH / EDIT PAKET + KARAKTER GOAL -->
       <div class="luxury-card rounded-2xl p-6 space-y-4">
-        <h2 class="font-luxury text-2xl font-semibold text-[#ebd29d]">Tambah Paket Kelas &amp; Karakter Body Goal</h2>
+        <h2 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">Tambah Paket Kelas &amp; Karakter Body Goal</h2>
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="pkg-name" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Nama Paket (mis: 24 Sessions)" />
-          <input id="pkg-sessions" type="number" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Jumlah Sesi (mis: 24)" />
-          <input id="pkg-price" type="number" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Harga Rp (mis: 4800000)" />
-          <input id="pkg-celebs" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Karakter Goal (mis: Jennie / Gal Gadot)" />
+          <input id="pkg-name" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Nama Paket (mis: 24 Sessions)" />
+          <input id="pkg-sessions" type="number" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Jumlah Sesi (mis: 24)" />
+          <input id="pkg-price" type="number" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Harga Rp (mis: 4800000)" />
+          <input id="pkg-celebs" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Karakter Goal (mis: Jennie / Gal Gadot)" />
         </div>
-        <input id="pkg-celeb-img" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="URL Foto/Animasi Karakter Target" />
-        <textarea id="pkg-goal-desc" rows="2" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Detail penjelasan body goal yang didapat dari paket ini..."></textarea>
+        <input id="pkg-celeb-img" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="URL Foto/Animasi Karakter Target" />
+        <textarea id="pkg-goal-desc" rows="2" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Detail penjelasan body goal yang didapat dari paket ini..."></textarea>
         <button onclick="adminAddPackage()" class="w-full py-3 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">+ Simpan Paket &amp; Karakter Goal</button>
       </div>
 
-      <!-- 4. TAMBAH JADWAL MINGGUAN & INSTRUKTUR -->
       <div class="luxury-card rounded-2xl p-6 space-y-4">
-        <h2 class="font-luxury text-2xl font-semibold text-[#ebd29d]">Update Jadwal Mingguan &amp; Instruktur</h2>
+        <h2 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">Update Jadwal Mingguan &amp; Instruktur</h2>
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="sch-day" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Hari (mis: Senin)" />
-          <input id="sch-time" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Jam (mis: 09:00 - 10:00)" />
-          <input id="sch-class" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Kelas (mis: Reformer Core)" />
-          <input id="sch-inst" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Nama Instruktur" />
+          <input id="sch-day" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Hari (mis: Senin)" />
+          <input id="sch-time" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Jam (mis: 09:00 - 10:00)" />
+          <input id="sch-class" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Kelas (mis: Reformer Core)" />
+          <input id="sch-inst" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Nama Instruktur" />
         </div>
         <button onclick="adminAddSchedule()" class="w-full py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.15em]">+ Tambah ke Jadwal Mingguan</button>
 
-        <hr class="border-[#d6b26e]/15" />
+        <hr class="border-[#d9b573]/15" />
 
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="inst-name" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Nama Instruktur Baru" />
-          <input id="inst-photo" class="bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="URL Foto Instruktur" />
+          <input id="inst-name" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Nama Instruktur Baru" />
+          <input id="inst-photo" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="URL Foto Instruktur" />
         </div>
-        <input id="inst-bio" class="w-full bg-[#15120f] border border-[#d6b26e]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f4efe6]" placeholder="Biography & Sertifikasi Instruktur" />
+        <input id="inst-bio" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" placeholder="Biography & Sertifikasi Instruktur" />
         <button onclick="adminAddInstructor()" class="w-full py-2.5 rounded-full btn-outline-gold font-medium text-xs uppercase tracking-[0.15em]">+ Tambah Instruktur</button>
       </div>
     </div>
 
-    <!-- TRANSACTION LOGS (EXPORTABLE TO CSV/EXCEL) -->
     <div class="luxury-surface rounded-2xl p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-luxury text-2xl font-semibold text-[#f4efe6]">Database Checkout &amp; Transaksi</h2>
+        <h2 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Database Checkout &amp; Transaksi</h2>
         <button onclick="exportTransactionsCSV()" class="px-4 py-2 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.14em]">
           Download Excel (.CSV)
         </button>
@@ -518,7 +759,7 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b border-[#d6b26e]/20 text-[#a69c8e] uppercase tracking-wider">
+            <tr class="border-b border-[#d9b573]/20 text-[#a69b8d] uppercase tracking-wider">
               <th class="p-3">Order ID</th>
               <th class="p-3">Tanggal</th>
               <th class="p-3">Paket</th>
@@ -526,26 +767,34 @@
               <th class="p-3">Status Midtrans</th>
             </tr>
           </thead>
-          <tbody id="admin-tx-tbody" class="divide-y divide-[#d6b26e]/10"></tbody>
+          <tbody id="admin-tx-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
         </table>
       </div>
     </div>
   </main>
 
+  <!-- ==================== FOOTER WITH SUBTLE ADMIN ACCESS ==================== -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-8 mt-20 pt-8 border-t border-[#d9b573]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a69b8d]">
+    <p>© 2026 RELIEVE PILATES — Private Reformer &amp; Awakening Atelier.</p>
+    <button onclick="navigateTo('admin')" class="text-[11px] uppercase tracking-[0.2em] text-[#a69b8d]/75 hover:text-[#f0d7a3] transition">
+      Admin CMS Portal
+    </button>
+  </footer>
+
   <!-- ==================== CHARACTER BODY GOAL POPUP MODAL ==================== -->
   <div id="goal-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="luxury-surface max-w-lg w-full rounded-[2rem] p-6 sm:p-7 space-y-5 relative">
-      <button onclick="closeGoalModal()" class="absolute top-5 right-5 text-[#a69c8e] hover:text-[#f4efe6] text-lg">✕</button>
-      <div class="text-[11px] uppercase tracking-[0.24em] text-[#d6b26e]">Body Goal Archetype Unlocked</div>
+      <button onclick="closeGoalModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6] text-lg">✕</button>
+      <div class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Body Goal Archetype Unlocked</div>
       <div class="flex items-center gap-4">
-        <img id="modal-celeb-img" src="" class="w-24 h-24 rounded-2xl object-cover border border-[#d6b26e]/60 shadow-[0_0_24px_rgba(214,178,110,0.22)]" />
+        <img id="modal-celeb-img" src="" class="w-24 h-24 rounded-2xl object-cover border border-[#d9b573]/60 shadow-[0_0_24px_rgba(217,181,115,0.22)]" />
         <div>
-          <span class="text-[11px] text-[#a69c8e] uppercase tracking-[0.18em]">Inspirasi Target Fisik</span>
-          <h3 id="modal-celeb-name" class="font-luxury text-2xl font-semibold text-[#f4efe6] mt-0.5"></h3>
-          <p id="modal-pkg-title" class="text-xs text-[#ebd29d] mt-1"></p>
+          <span class="text-[11px] text-[#a69b8d] uppercase tracking-[0.18em]">Inspirasi Target Fisik</span>
+          <h3 id="modal-celeb-name" class="font-luxury text-2xl font-semibold text-[#f5efe6] mt-0.5"></h3>
+          <p id="modal-pkg-title" class="text-xs text-[#f0d7a3] mt-1"></p>
         </div>
       </div>
-      <div class="bg-[#0e0c0a]/85 p-4 rounded-2xl border border-[#d6b26e]/20 text-sm text-[#e5dec9] leading-relaxed" id="modal-goal-desc"></div>
+      <div class="bg-[#0e0c0a]/85 p-4 rounded-2xl border border-[#d9b573]/20 text-sm text-[#e5dec9] leading-relaxed" id="modal-goal-desc"></div>
       <button onclick="closeGoalModal()" class="w-full py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
         Lanjutkan &amp; Lihat Keranjang
       </button>
@@ -555,14 +804,14 @@
   <!-- ==================== FLOATING CENTER-BOTTOM GAMIFIED CART DOCK ==================== -->
   <div id="bottom-cart-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl luxury-surface cart-dock rounded-full px-5 py-3 flex items-center justify-between gap-4">
     <div class="flex items-center gap-3.5">
-      <div id="cart-icon-target" class="w-11 h-11 rounded-full bg-gradient-to-br from-[#e2c282] to-[#9b7638] flex items-center justify-center text-[#120f0b] font-semibold text-base shadow-md">
+      <div id="cart-icon-target" class="w-11 h-11 rounded-full bg-gradient-to-br from-[#e5c484] to-[#9b7638] flex items-center justify-center text-[#14100b] font-semibold text-base shadow-md">
         ✦
       </div>
       <div>
-        <div class="text-[10px] uppercase tracking-[0.22em] text-[#a69c8e]">
-          Quest Inventory (<span id="cart-count" class="text-[#ebd29d] font-semibold">0</span> Item)
+        <div class="text-[10px] uppercase tracking-[0.22em] text-[#a69b8d]">
+          Quest Inventory (<span id="cart-count" class="text-[#f0d7a3] font-semibold">0</span> Item)
         </div>
-        <div id="cart-total" class="font-luxury text-lg sm:text-xl font-bold text-[#f4efe6]">Rp 0</div>
+        <div id="cart-total" class="font-luxury text-lg sm:text-xl font-bold text-[#f5efe6]">Rp 0</div>
       </div>
     </div>
     <button onclick="checkoutWithMidtrans()" class="px-5 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em] shrink-0">
@@ -579,8 +828,8 @@
 
     // ==================== STATE AWAL ====================
     const defaultData = {
-      studioTitle: "TRANSFORM YOUR POSTURE. LEVEL UP YOUR BODY.",
-      studioDesc: "Relieve Pilates Studio memadukan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi.",
+      studioTitle: "TRANSFORM YOUR POSTURE.",
+      studioDesc: "Relieve Pilates Studio memadukan presisi Reformer & Cadillac Pilates modern dengan sistem progres berbasis gamifikasi untuk membentuk postur ideal, kekuatan core, dan fleksibilitas maksimal.",
       media: [],
       packages: [],
       schedule: [],
@@ -682,15 +931,59 @@
       }
     }
 
-    // ==================== NAVIGASI ====================
-    function switchPage(page) {
-      ["studio", "adventure", "admin"].forEach(p => {
-        document.getElementById(`page-${p}`).classList.add("hidden");
-        document.getElementById(`nav-${p}`).classList.remove("tab-active");
+    // ==================== NAVIGASI SUBMENU ====================
+    function navigateTo(target) {
+      ["studio", "class", "adventure", "contact"].forEach(nav => {
+        const el = document.getElementById(`nav-${nav}`);
+        if (el) {
+          el.classList.remove("nav-link-active", "text-[#f5efe6]");
+          el.classList.add("text-[#a69b8d]");
+        }
       });
-      document.getElementById(`page-${page}`).classList.remove("hidden");
-      document.getElementById(`nav-${page}`).classList.add("tab-active");
-      if (page === "adventure") updateBodySimulation();
+
+      const activeNav = document.getElementById(`nav-${target}`);
+      if (activeNav) {
+        activeNav.classList.add("nav-link-active", "text-[#f5efe6]");
+        activeNav.classList.remove("text-[#a69b8d]");
+      }
+
+      ["page-studio", "page-adventure", "page-contact", "page-admin"].forEach(pageId => {
+        document.getElementById(pageId).classList.add("hidden");
+      });
+
+      if (target === "studio") {
+        document.getElementById("page-studio").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "class") {
+        document.getElementById("page-studio").classList.remove("hidden");
+        setTimeout(() => {
+          document.getElementById("class-section").scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      } else if (target === "adventure") {
+        document.getElementById("page-adventure").classList.remove("hidden");
+        updateBodySimulation();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "contact") {
+        document.getElementById("page-contact").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "admin") {
+        document.getElementById("page-admin").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function submitContactForm() {
+      const name = document.getElementById("contact-name").value.trim();
+      const phone = document.getElementById("contact-phone").value.trim();
+      if (!name || !phone) {
+        alert("Mohon isi Nama Lengkap dan Nomor WhatsApp Anda.");
+        return;
+      }
+      alert(`Terima kasih ${name}! Tim Concierge Relieve Pilates akan segera menghubungi Anda melalui WhatsApp (${phone}).`);
+      document.getElementById("contact-name").value = "";
+      document.getElementById("contact-phone").value = "";
+      document.getElementById("contact-subject").value = "";
+      document.getElementById("contact-message").value = "";
     }
 
     // ==================== FLY TO CART + GOAL MODAL ====================
@@ -763,7 +1056,7 @@
         state.cart = [];
         await loadFromSupabase();
         alert(`Pembayaran Berhasil! +${totalSessions} Sesi telah tersimpan di database Supabase.`);
-        switchPage("adventure");
+        navigateTo("adventure");
       }
     }
 
@@ -818,7 +1111,7 @@
       alert("Status tubuh & level karakter berhasil disimpan ke Supabase!");
     }
 
-    // ==================== ADMIN FUNCTIONS (TERHUBUNG SUPABASE) ====================
+    // ==================== ADMIN FUNCTIONS ====================
     async function adminScanMemberAttendance() {
       if (state.member.remainingSessions <= 0) {
         alert("Kuota kelas member 0! Member perlu checkout paket terlebih dahulu.");
@@ -940,16 +1233,30 @@
 
     // ==================== RENDER UI ====================
     function renderAll() {
-      document.getElementById("studio-title").textContent = state.studioTitle;
+      const rawTitle = state.studioTitle || "TRANSFORM YOUR POSTURE. LEVEL UP YOUR BODY.";
+      const parts = rawTitle.split(".");
+      if (parts.length > 1 && parts[1].trim().length > 0) {
+        document.getElementById("studio-title").innerHTML = `
+          ${parts[0].trim()}.
+          <span class="block italic font-normal gold-gradient-text mt-1">${parts.slice(1).join(".").trim()}</span>
+        `;
+      } else {
+        document.getElementById("studio-title").textContent = rawTitle;
+      }
+
       document.getElementById("studio-desc").textContent = state.studioDesc;
       document.getElementById("admin-studio-title").value = state.studioTitle;
       document.getElementById("admin-studio-desc").value = state.studioDesc;
 
+      if (state.media.length > 0 && state.media[0].url) {
+        document.getElementById("hero-main-image").src = state.media[0].url;
+      }
+
       document.getElementById("media-showcase").innerHTML = state.media.slice(0, 4).map(m => `
-        <div class="relative rounded-2xl overflow-hidden border border-[#d6b26e]/25 group h-44 sm:h-48">
+        <div class="relative rounded-2xl overflow-hidden border border-[#d9b573]/25 group h-52">
           <img src="${m.url}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0b0a09] via-[#0b0a09]/25 to-transparent flex items-end p-3.5">
-            <span class="text-[10px] uppercase tracking-[0.2em] text-[#ebd29d] font-medium">${m.caption}</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0d0b09] via-[#0d0b09]/25 to-transparent flex items-end p-4">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#f0d7a3] font-medium">${m.caption}</span>
           </div>
         </div>
       `).join("");
@@ -957,13 +1264,13 @@
       document.getElementById("packages-grid").innerHTML = state.packages.map(pkg => `
         <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
           <div class="space-y-3.5">
-            <div class="flex justify-between items-center border-b border-[#d6b26e]/15 pb-3">
-              <span class="px-3 py-1 rounded-full bg-[#d6b26e]/12 text-[#ebd29d] text-[11px] uppercase tracking-[0.18em] font-medium">${pkg.sessions} Sessions</span>
-              <span class="text-[11px] text-[#a69c8e] tracking-wide">✦ Goal Unlock</span>
+            <div class="flex justify-between items-center border-b border-[#d9b573]/15 pb-3">
+              <span class="px-3 py-1 rounded-full bg-[#d9b573]/12 text-[#f0d7a3] text-[11px] uppercase tracking-[0.18em] font-medium">${pkg.sessions} Sessions</span>
+              <span class="text-[11px] text-[#a69b8d] tracking-wide">✦ Goal Unlock</span>
             </div>
-            <h3 class="font-luxury text-2xl font-semibold text-[#f4efe6]">${pkg.name}</h3>
-            <div class="font-luxury text-3xl font-bold text-[#ebd29d]">Rp ${Number(pkg.price).toLocaleString("id-ID")}</div>
-            <p class="text-xs text-[#a69c8e] leading-relaxed line-clamp-3">${pkg.goalDesc}</p>
+            <h3 class="font-luxury text-2xl font-semibold text-[#f5efe6]">${pkg.name}</h3>
+            <div class="font-luxury text-3xl font-bold text-[#f0d7a3]">Rp ${Number(pkg.price).toLocaleString("id-ID")}</div>
+            <p class="text-xs text-[#a69b8d] leading-relaxed line-clamp-3">${pkg.goalDesc}</p>
           </div>
           <button onclick="addToCartWithAnimation('${pkg.id}', event)" class="mt-6 w-full py-3 rounded-full btn-outline-gold font-medium text-xs uppercase tracking-[0.16em]">
             + Ambil Paket &amp; Lihat Goal
@@ -972,21 +1279,21 @@
       `).join("");
 
       document.getElementById("schedule-tbody").innerHTML = state.schedule.map(s => `
-        <tr class="hover:bg-[#d6b26e]/5 transition">
-          <td class="p-4 sm:p-5 font-medium text-[#f4efe6]">${s.day}</td>
-          <td class="p-4 sm:p-5 font-mono text-xs text-[#ebd29d]">${s.time}</td>
+        <tr class="hover:bg-[#d9b573]/5 transition">
+          <td class="p-4 sm:p-5 font-medium text-[#f5efe6]">${s.day}</td>
+          <td class="p-4 sm:p-5 font-mono text-xs text-[#f0d7a3]">${s.time}</td>
           <td class="p-4 sm:p-5 text-[#e5dec9] font-medium">${s.className}</td>
           <td class="p-4 sm:p-5 text-[#c7bfb2]">${s.instructor}</td>
-          <td class="p-4 sm:p-5"><span class="px-3 py-1 rounded-full border border-[#d6b26e]/25 bg-[#d6b26e]/10 text-[#ebd29d] text-xs">${s.level}</span></td>
+          <td class="p-4 sm:p-5"><span class="px-3 py-1 rounded-full border border-[#d9b573]/25 bg-[#d9b573]/10 text-[#f0d7a3] text-xs">${s.level}</span></td>
         </tr>
       `).join("");
 
       document.getElementById("instructors-grid").innerHTML = state.instructors.map(inst => `
         <div class="luxury-card rounded-2xl p-5 flex items-center gap-4">
-          <img src="${inst.photo}" class="w-20 h-20 rounded-2xl object-cover border border-[#d6b26e]/40 shrink-0" />
+          <img src="${inst.photo}" class="w-20 h-20 rounded-2xl object-cover border border-[#d9b573]/40 shrink-0" />
           <div>
-            <h3 class="font-luxury text-xl font-semibold text-[#f4efe6]">${inst.name}</h3>
-            <p class="text-xs text-[#a69c8e] mt-1 leading-relaxed">${inst.bio}</p>
+            <h3 class="font-luxury text-xl font-semibold text-[#f5efe6]">${inst.name}</h3>
+            <p class="text-xs text-[#a69b8d] mt-1 leading-relaxed">${inst.bio}</p>
           </div>
         </div>
       `).join("");
@@ -1026,14 +1333,14 @@
       document.getElementById("admin-tx-tbody").innerHTML = state.transactions.length
         ? state.transactions.map(t => `
             <tr>
-              <td class="p-3 font-mono text-[#ebd29d]">${t.orderId}</td>
+              <td class="p-3 font-mono text-[#f0d7a3]">${t.orderId}</td>
               <td class="p-3 text-[#c7bfb2]">${t.date}</td>
-              <td class="p-3 text-[#f4efe6]">${t.packages}</td>
-              <td class="p-3 font-semibold text-[#ebd29d]">Rp ${Number(t.total).toLocaleString("id-ID")}</td>
+              <td class="p-3 text-[#f5efe6]">${t.packages}</td>
+              <td class="p-3 font-semibold text-[#f0d7a3]">Rp ${Number(t.total).toLocaleString("id-ID")}</td>
               <td class="p-3 text-emerald-300 font-medium">${t.status}</td>
             </tr>
           `).join("")
-        : `<tr><td colspan="5" class="p-4 text-center text-[#a69c8e]">Belum ada transaksi checkout.</td></tr>`;
+        : `<tr><td colspan="5" class="p-4 text-center text-[#a69b8d]">Belum ada transaksi checkout.</td></tr>`;
     }
 
     new QRCode(document.getElementById("member-qrcode"), {
