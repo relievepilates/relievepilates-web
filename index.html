@@ -252,22 +252,29 @@
           </div>
         </div>
 
-        <!-- RIGHT EDITORIAL REFORMER VISUAL + FLOATING GLASS HUD CARDS -->
-        <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[430px] flex items-center justify-center">
-          <!-- Main Studio Image Frame -->
-          <div class="relative w-full h-[360px] sm:h-[430px] rounded-[1.75rem] overflow-hidden border border-[#f0d7a3]/25 shadow-2xl">
+        <!-- RIGHT EDITORIAL REFORMER VISUAL (BORDERLESS & SEAMLESS GRADIENT INTEGRATION) -->
+        <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[460px] flex items-center justify-end">
+          <!-- Glowing Background Halo Behind Subjek -->
+          <div class="absolute -right-12 top-1/2 -translate-y-1/2 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(217,181,115,0.18)_0%,transparent_70%)] blur-[40px] pointer-events-none z-0"></div>
+        
+          <!-- Foto Subjek - Menyatu Tanpa Bingkai dengan Masking/Gradasi (FADE OUT TO BLACK) -->
+          <div class="relative w-full h-[360px] sm:h-[460px] z-10 select-none overflow-visible">
+            <!-- Gambar Subjek (image_7.png) -->
             <img
               id="hero-main-image"
-              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1100&q=85"
-              alt="Relieve Pilates Reformer Atelier"
-              class="w-full h-full object-cover object-center brightness-95 contrast-105"
+              src="image_7.png" 
+              alt="Relieve Pilates Awakening"
+              class="w-full h-full object-contain object-right brightness-95 contrast-105 pointer-events-none"
+              style="mask-image: radial-gradient(circle at 65% 50%, black 30%, rgba(0,0,0,0.8) 55%, transparent 95%); -webkit-mask-image: radial-gradient(circle at 65% 50%, black 30%, rgba(0,0,0,0.8) 55%, transparent 95%);"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0d0b09]/80 via-transparent to-[#1c1610]/25"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#14100c]/55 via-transparent to-transparent"></div>
+        
+            <!-- Overlay Gradasi Gelap Penyatu (Vignette) di Sebelah Kiri & Bawah -->
+            <div class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#120f0c] to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#1c1610] to-transparent pointer-events-none"></div>
           </div>
-
-          <!-- FLOATING HUD 1: FLEXIBILITY +32% -->
-          <div class="hud-glass rounded-2xl px-4 py-3 flex items-center gap-3 absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20">
+        
+          <!-- FLOATING HUD 1: FLEXIBILITY +32% (Tanpa frame kaku, melayang estetik) -->
+          <div class="hud-glass rounded-2xl px-4 py-3 flex items-center gap-3 absolute left-0 sm:-left-4 top-1/2 -translate-y-1/2 z-20">
             <div class="w-9 h-9 rounded-xl bg-[#d9b573]/15 border border-[#d9b573]/35 flex items-center justify-center text-[#f0d7a3] text-sm">
               ↗
             </div>
@@ -276,10 +283,10 @@
               <span class="font-luxury text-xl font-semibold text-[#f5efe6] leading-none">+32%</span>
             </div>
           </div>
-
-          <!-- FLOATING HUD 2: POSTURE SCORE 96 -->
-          <div class="hud-glass rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 absolute right-3 sm:-right-3 top-6 z-20">
-            <div class="w-10 h-14 rounded-xl bg-[#0d0b09]/70 border border-[#d9b573]/25 flex items-center justify-center text-[#e5c484] text-lg">
+        
+          <!-- FLOATING HUD 2: POSTURE SCORE 96 (Sangat Tipis / Glassy) -->
+          <div class="hud-glass rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 absolute right-0 sm:right-2 top-4 sm:top-8 z-20">
+            <div class="w-10 h-14 rounded-xl bg-[#0d0b09]/70 border border-[#d9b573]/25 flex items-center justify-center text-[#e5c484] text-lg shrink-0">
               ✦
             </div>
             <div>
@@ -288,17 +295,17 @@
                 <span class="font-luxury text-2xl sm:text-3xl font-semibold text-[#f5efe6] leading-none">96</span>
                 <span class="text-[10px] text-emerald-300 font-medium">+12%</span>
               </div>
-              <div class="w-16 h-1.5 mt-2 rounded-full bg-[#d9b573]/20 overflow-hidden">
+              <div class="w-16 h-1 mt-2 rounded-full bg-[#d9b573]/20 overflow-hidden">
                 <div class="w-4/5 h-full bg-gradient-to-r from-[#d9b573] to-[#f0d7a3]"></div>
               </div>
             </div>
           </div>
-
+        
           <!-- FLOATING HUD 3: REAL-TIME FORM CORRECTION -->
-          <div class="hud-glass rounded-xl px-3.5 py-2.5 absolute right-4 bottom-6 z-20">
+          <div class="hud-glass rounded-xl px-3.5 py-2.5 absolute right-2 bottom-12 z-20">
             <span class="block text-[10px] text-[#f5efe6] font-medium">Real-time</span>
             <span class="block text-[10px] text-[#c8bfb2]">Form Correction</span>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e5c484] mt-1"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e5c484] mt-1 shadow-[0_0_8px_#e5c484]"></span>
           </div>
         </div>
       </div>
