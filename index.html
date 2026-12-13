@@ -434,6 +434,44 @@
       </div>
     </section>
 
+<!-- ==================== CLASS SCHEDULE (ENGLISH) ==================== -->
+    <section id="schedule-section" class="space-y-7 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d9b573]/15 pb-5">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[#d9b573] text-[11px] uppercase tracking-[0.25em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d9b573]"></span>
+            <span>Studio Timetable</span>
+          </div>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-normal text-[#f5efe6] uppercase tracking-wide mt-1.5">
+            Class <span class="italic gold-gradient-text">Schedule</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#a69b8d]">
+          Select your preferred session and reserve your reformer slot.
+        </p>
+      </div>
+
+      <div class="luxury-surface rounded-2xl overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm min-w-[820px]">
+          <thead>
+            <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-[11px] uppercase tracking-[0.18em]">
+              <th class="p-4 sm:p-5 font-medium">Day &amp; Date</th>
+              <th class="p-4 sm:p-5 font-medium">Time</th>
+              <th class="p-4 sm:p-5 font-medium">Duration</th>
+              <th class="p-4 sm:p-5 font-medium">Class Name</th>
+              <th class="p-4 sm:p-5 font-medium">Instructor</th>
+              <th class="p-4 sm:p-5 font-medium">Focus</th>
+              <th class="p-4 sm:p-5 font-medium">Slots</th>
+              <th class="p-4 sm:p-5 font-medium text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="class-schedule-tbody" class="divide-y divide-[#d9b573]/10">
+            <!-- Populated dynamically from Supabase -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
     <!-- INSTRUCTORS -->
     <section class="space-y-7">
       <div class="border-b border-[#d9b573]/15 pb-5">
@@ -676,6 +714,87 @@
     </div>
   </main>
 
+<!-- ==================== HIDDEN ADMIN SCHEDULE PAGE (admin) ==================== -->
+  <main id="page-admin-schedule" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 space-y-8">
+    <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.25em] text-[#d9b573]">Restricted Studio Operations</span>
+        <h1 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
+          Class Schedule Admin
+        </h1>
+        <p class="text-xs text-[#a69b8d] mt-1">
+          Create, update, or remove class sessions synced directly with Supabase.
+        </p>
+      </div>
+      <button onclick="navigateTo('studio')" class="px-5 py-2.5 rounded-full btn-outline-gold text-xs uppercase tracking-[0.16em]">
+        ← Back to Studio
+      </button>
+    </div>
+
+    <!-- FORM INPUT JADWAL BARU -->
+    <div class="luxury-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <h2 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">Add New Class Session</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Date</label>
+          <input id="sched-date" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Time (e.g. 09:00 AM)</label>
+          <input id="sched-time" type="text" placeholder="09:00 AM" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Duration (Minutes)</label>
+          <input id="sched-duration" type="number" value="55" min="15" max="180" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Class Name</label>
+          <input id="sched-name" type="text" placeholder="Reformer Core Sculpt" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Instructor</label>
+          <input id="sched-instructor" type="text" placeholder="Coach Clarissa" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Focus</label>
+          <input id="sched-focus" type="text" placeholder="Core, Posture & Glutes" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Total Slots</label>
+          <input id="sched-total-slots" type="number" value="12" min="1" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div class="flex items-end">
+          <button onclick="adminCreateClassSchedule()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+            + Save Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAFTAR JADWAL AKTIF DI ADMIN -->
+    <div class="luxury-surface rounded-2xl p-6 space-y-4">
+      <h2 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Scheduled Sessions</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[780px]">
+          <thead>
+            <tr class="border-b border-[#d9b573]/20 text-[#a69b8d] uppercase tracking-wider">
+              <th class="p-3">Day &amp; Date</th>
+              <th class="p-3">Time</th>
+              <th class="p-3">Duration</th>
+              <th class="p-3">Class Name</th>
+              <th class="p-3">Instructor</th>
+              <th class="p-3">Focus</th>
+              <th class="p-3">Slots</th>
+              <th class="p-3 text-right">Manage</th>
+            </tr>
+          </thead>
+          <tbody id="admin-schedule-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  
   <!-- ==================== PAGE 4: ADMIN CMS & QR SCANNER ==================== -->
   <main id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
     <div class="luxury-surface rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
@@ -821,12 +940,225 @@
   </div>
 
   <script>
+    
     // ==================== KONFIGURASI SUPABASE ====================
-    const SUPABASE_URL = "https://vqnqbvswfgrmdoqkchbr.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_gdwgGiDjYrIWYFGwSx5Efg_Ue3U3TVf";
+    const SUPABASE_URL = "https://jzkmrdexcjvbkocqpiej.supabase.co"
+    const SUPABASE_ANON_KEY = "sb_publishable_gqpMcyOOiyvL45yw3d0HMg_z8Uz0U-U";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const MEMBER_CODE = "RLV-HUNTER-8821";
 
+    let classSchedulesList = [];
+
+    function formatDayAndDateEN(isoDateStr) {
+      if (!isoDateStr) return "-";
+      const [y, m, d] = isoDateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    async function loadClassSchedules() {
+      const { data, error } = await sb
+        .from("class_schedules")
+        .select("*")
+        .order("session_date", { ascending: true })
+        .order("start_time", { ascending: true });
+
+      if (error) {
+        console.error("Failed to load class_schedules:", error);
+        return;
+      }
+
+      classSchedulesList = data || [];
+      renderClassSchedules();
+    }
+
+    function renderClassSchedules() {
+      const customerTbody = document.getElementById("class-schedule-tbody");
+      const adminTbody = document.getElementById("admin-schedule-tbody");
+
+      if (customerTbody) {
+        if (!classSchedulesList.length) {
+          customerTbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="p-6 text-center text-[#a69b8d] text-xs">
+                No class sessions scheduled yet.
+              </td>
+            </tr>
+          `;
+        } else {
+          customerTbody.innerHTML = classSchedulesList.map(item => {
+            const total = Number(item.total_slots || 0);
+            const booked = Number(item.booked_slots || 0);
+            const available = Math.max(0, total - booked);
+            const isFull = available <= 0;
+
+            return `
+              <tr class="hover:bg-[#d9b573]/5 transition">
+                <td class="p-4 sm:p-5 font-medium text-[#f5efe6] whitespace-nowrap">
+                  ${formatDayAndDateEN(item.session_date)}
+                </td>
+                <td class="p-4 sm:p-5 font-mono text-xs text-[#f0d7a3] whitespace-nowrap">
+                  ${item.start_time}
+                </td>
+                <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">
+                  ${item.duration_mins} mins
+                </td>
+                <td class="p-4 sm:p-5 font-medium text-[#f5efe6]">
+                  ${item.class_name}
+                </td>
+                <td class="p-4 sm:p-5 text-[#c7bfb2]">
+                  ${item.instructor}
+                </td>
+                <td class="p-4 sm:p-5 text-[#c7bfb2]">
+                  ${item.focus_area}
+                </td>
+                <td class="p-4 sm:p-5 whitespace-nowrap">
+                  <span class="px-3 py-1 rounded-full text-xs border ${
+                    isFull
+                      ? "border-rose-400/30 bg-rose-500/10 text-rose-300"
+                      : "border-[#d9b573]/30 bg-[#d9b573]/10 text-[#f0d7a3]"
+                  }">
+                    ${isFull ? "Full" : `${available} / ${total} left`}
+                  </span>
+                </td>
+                <td class="p-4 sm:p-5 text-right whitespace-nowrap">
+                  <button
+                    onclick="handleBookSlotClick('${item.id}')"
+                    ${isFull ? "disabled" : ""}
+                    class="px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold transition ${
+                      isFull
+                        ? "border border-white/10 text-[#a69b8d]/50 cursor-not-allowed"
+                        : "btn-outline-gold"
+                    }"
+                  >
+                    ${isFull ? "Sold Out" : "Book Slot"}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+
+      if (adminTbody) {
+        if (!classSchedulesList.length) {
+          adminTbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="p-5 text-center text-[#a69b8d]">No sessions in database.</td>
+            </tr>
+          `;
+        } else {
+          adminTbody.innerHTML = classSchedulesList.map(item => {
+            const total = Number(item.total_slots || 0);
+            const booked = Number(item.booked_slots || 0);
+            const available = Math.max(0, total - booked);
+
+            return `
+              <tr class="hover:bg-[#d9b573]/5">
+                <td class="p-3 text-[#f5efe6] whitespace-nowrap">${formatDayAndDateEN(item.session_date)}</td>
+                <td class="p-3 font-mono text-[#f0d7a3] whitespace-nowrap">${item.start_time}</td>
+                <td class="p-3 text-[#c7bfb2] whitespace-nowrap">${item.duration_mins} mins</td>
+                <td class="p-3 font-medium text-[#f5efe6]">${item.class_name}</td>
+                <td class="p-3 text-[#c7bfb2]">${item.instructor}</td>
+                <td class="p-3 text-[#c7bfb2]">${item.focus_area}</td>
+                <td class="p-3 text-[#f0d7a3] whitespace-nowrap">${available} / ${total}</td>
+                <td class="p-3 text-right whitespace-nowrap">
+                  <button onclick="adminDeleteClassSchedule('${item.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 hover:bg-rose-500/10 text-[11px]">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    // Placeholder untuk integrasi Book Slot di tahap berikutnya
+    function handleBookSlotClick(scheduleId) {
+      const selected = classSchedulesList.find(s => s.id === scheduleId);
+      if (!selected) return;
+      alert(`Selected: ${selected.class_name} (${formatDayAndDateEN(selected.session_date)} · ${selected.start_time}). Booking integration will be connected in the next step.`);
+    }
+
+    async function adminCreateClassSchedule() {
+      const session_date = document.getElementById("sched-date").value;
+      const start_time = document.getElementById("sched-time").value.trim();
+      const duration_mins = Number(document.getElementById("sched-duration").value) || 60;
+      const class_name = document.getElementById("sched-name").value.trim();
+      const instructor = document.getElementById("sched-instructor").value.trim();
+      const focus_area = document.getElementById("sched-focus").value.trim();
+      const total_slots = Number(document.getElementById("sched-total-slots").value) || 12;
+
+      if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
+        alert("Please fill in Date, Time, Class Name, Instructor, and Focus.");
+        return;
+      }
+
+      const { error } = await sb.from("class_schedules").insert({
+        session_date,
+        start_time,
+        duration_mins,
+        class_name,
+        instructor,
+        focus_area,
+        total_slots,
+        booked_slots: 0
+      });
+
+      if (error) {
+        console.error("Error inserting schedule:", error);
+        alert("Failed to save schedule. Check console or Supabase policy.");
+        return;
+      }
+
+      document.getElementById("sched-time").value = "";
+      document.getElementById("sched-name").value = "";
+      document.getElementById("sched-instructor").value = "";
+      document.getElementById("sched-focus").value = "";
+
+      await loadClassSchedules();
+      alert("Class session saved to Supabase!");
+    }
+
+    async function adminDeleteClassSchedule(id) {
+      if (!confirm("Delete this class session?")) return;
+      const { error } = await sb.from("class_schedules").delete().eq("id", id);
+      if (!error) await loadClassSchedules();
+    }
+
+    // Perbarui navigateTo agar mendukung halaman terpisah 'admin-schedule'
+    const _baseNavigateTo = typeof navigateTo === "function" ? navigateTo : null;
+    navigateTo = function(target) {
+      if (_baseNavigateTo) _baseNavigateTo(target);
+      if (target === "admin-schedule") {
+        ["page-studio", "page-adventure", "page-contact", "page-admin"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+        document.getElementById("page-admin-schedule").classList.remove("hidden");
+        window.location.hash = "admin-schedule";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    function handleHashRoute() {
+      if (window.location.hash === "admin") {
+        navigateTo("admin-schedule");
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashRoute);
+    document.addEventListener("DOMContentLoaded", () => {
+      loadClassSchedules();
+      handleHashRoute();
+    });
+    
     // ==================== STATE AWAL ====================
     const defaultData = {
       studioTitle: "TRANSFORM YOUR POSTURE.",
