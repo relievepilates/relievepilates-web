@@ -407,33 +407,6 @@
       </div>
     </section>
 
-    <!-- WEEKLY STUDIO SCHEDULE -->
-    <section class="space-y-7">
-      <div class="border-b border-[#d9b573]/15 pb-5">
-        <p class="text-[#d9b573] text-xs uppercase tracking-[0.25em]">Weekly Timetable</p>
-        <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
-          Jadwal Mingguan Studio
-        </h2>
-      </div>
-
-      <div class="luxury-surface rounded-2xl overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-xs uppercase tracking-[0.16em]">
-              <th class="p-4 sm:p-5 font-medium">Hari</th>
-              <th class="p-4 sm:p-5 font-medium">Jam</th>
-              <th class="p-4 sm:p-5 font-medium">Nama Kelas</th>
-              <th class="p-4 sm:p-5 font-medium">Instruktur</th>
-              <th class="p-4 sm:p-5 font-medium">Level</th>
-            </tr>
-          </thead>
-          <tbody id="schedule-tbody" class="divide-y divide-[#d9b573]/10">
-            <!-- Populated dynamically -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
 <!-- ==================== CLASS SCHEDULE (ENGLISH) ==================== -->
     <section id="schedule-section" class="space-y-7 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d9b573]/15 pb-5">
@@ -715,7 +688,6 @@
   </main>
 
 <!-- ==================== HIDDEN ADMIN SCHEDULE PAGE (admin) ==================== -->
-  <main id="page-admin-schedule" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 space-y-8">
     <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
       <div>
         <span class="text-[11px] uppercase tracking-[0.25em] text-[#d9b573]">Restricted Studio Operations</span>
@@ -796,7 +768,6 @@
   </main>
   
   <!-- ==================== PAGE 4: ADMIN CMS & QR SCANNER ==================== -->
-  <main id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
     <div class="luxury-surface rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div>
         <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Management Console</span>
@@ -896,9 +867,6 @@
   <!-- ==================== FOOTER WITH SUBTLE ADMIN ACCESS ==================== -->
   <footer class="max-w-7xl mx-auto px-4 sm:px-8 mt-20 pt-8 border-t border-[#d9b573]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a69b8d]">
     <p>© 2026 RELIEVE PILATES — Private Reformer &amp; Awakening Atelier.</p>
-    <button onclick="navigateTo('admin')" class="text-[11px] uppercase tracking-[0.2em] text-[#a69b8d]/75 hover:text-[#f0d7a3] transition">
-      Admin CMS Portal
-    </button>
   </footer>
 
   <!-- ==================== CHARACTER BODY GOAL POPUP MODAL ==================== -->
@@ -1265,45 +1233,43 @@
     }
 
     // ==================== NAVIGASI SUBMENU ====================
-    function navigateTo(target) {
-      ["studio", "class", "adventure", "contact"].forEach(nav => {
-        const el = document.getElementById(`nav-${nav}`);
-        if (el) {
-          el.classList.remove("nav-link-active", "text-[#f5efe6]");
-          el.classList.add("text-[#a69b8d]");
-        }
-      });
-
-      const activeNav = document.getElementById(`nav-${target}`);
-      if (activeNav) {
-        activeNav.classList.add("nav-link-active", "text-[#f5efe6]");
-        activeNav.classList.remove("text-[#a69b8d]");
-      }
-
-      ["page-studio", "page-adventure", "page-contact", "page-admin"].forEach(pageId => {
-        document.getElementById(pageId).classList.add("hidden");
-      });
-
-      if (target === "studio") {
-        document.getElementById("page-studio").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (target === "class") {
-        document.getElementById("page-studio").classList.remove("hidden");
-        setTimeout(() => {
-          document.getElementById("class-section").scrollIntoView({ behavior: "smooth" });
-        }, 60);
-      } else if (target === "adventure") {
-        document.getElementById("page-adventure").classList.remove("hidden");
-        updateBodySimulation();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (target === "contact") {
-        document.getElementById("page-contact").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (target === "admin") {
-        document.getElementById("page-admin").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+function navigateTo(target) {
+  ["studio", "class", "adventure", "contact"].forEach(nav => {
+    const el = document.getElementById(`nav-${nav}`);
+    if (el) {
+      el.classList.remove("nav-link-active", "text-[#f5efe6]");
+      el.classList.add("text-[#a69b8d]");
     }
+  });
+
+  const activeNav = document.getElementById(`nav-${target}`);
+  if (activeNav) {
+    activeNav.classList.add("nav-link-active", "text-[#f5efe6]");
+    activeNav.classList.remove("text-[#a69b8d]");
+  }
+
+  ["page-studio", "page-adventure", "page-contact"].forEach(pageId => {
+    const el = document.getElementById(pageId);
+    if (el) el.classList.add("hidden");
+  });
+
+  if (target === "studio") {
+    document.getElementById("page-studio").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (target === "class") {
+    document.getElementById("page-studio").classList.remove("hidden");
+    setTimeout(() => {
+      document.getElementById("class-section")?.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  } else if (target === "adventure") {
+    document.getElementById("page-adventure").classList.remove("hidden");
+    updateBodySimulation();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (target === "contact") {
+    document.getElementById("page-contact").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
 
     function submitContactForm() {
       const name = document.getElementById("contact-name").value.trim();
@@ -1683,6 +1649,7 @@
     });
 
     loadFromSupabase();
+    loadClassSchedules();
   </script>
 </body>
 </html>
