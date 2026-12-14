@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RELIEVE PILATES — Studio Admin Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0d0b09;
+      --gold-primary: #d9b573;
+      --gold-bright: #f0d7a3;
+      --ivory: #f5efe6;
+      --sand-muted: #a69b8d;
+      --border-hairline: rgba(217, 181, 115, 0.22);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 75% 12%, rgba(235, 198, 132, 0.14), transparent 42%),
+        radial-gradient(circle at 15% 15%, rgba(168, 130, 76, 0.08), transparent 40%),
+        var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .luxury-surface {
+      background: linear-gradient(165deg, rgba(28, 23, 18, 0.86), rgba(15, 12, 10, 0.94));
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(240, 215, 163, 0.12);
+    }
+
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(29, 24, 19, 0.8) 0%, rgba(15, 13, 10, 0.95) 100%);
+      border: 1px solid rgba(217, 181, 115, 0.18);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c484 0%, #c4984e 100%);
+      color: #14100b;
+      transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 10px 26px rgba(217, 181, 115, 0.28);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(217, 181, 115, 0.42);
+      color: #f0d7a3;
+      background: rgba(217, 181, 115, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(217, 181, 115, 0.14);
+      border-color: #f0d7a3;
+    }
+
+    .tab-btn-active {
+      background: rgba(217, 181, 115, 0.16);
+      border-color: rgba(217, 181, 115, 0.55);
+      color: #f0d7a3;
+    }
+
+    input, textarea, select {
+      color-scheme: dark;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20 selection:bg-[#d9b573]/30 selection:text-[#f5efe6]">
+
+  <!-- TOP ADMIN HEADER -->
+  <header class="sticky top-0 z-40 border-b border-[#d9b573]/15 bg-[#0d0b09]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-full border border-[#d9b573]/50 bg-[#1a1510] flex items-center justify-center font-luxury font-bold text-lg text-[#f0d7a3]">
+          R
+        </div>
+        <div>
+          <span class="font-luxury text-xl tracking-[0.14em] text-[#f5efe6] uppercase font-semibold">
+            RELIEVE <span class="text-[#d9b573]">ADMIN</span>
+          </span>
+          <span class="block text-[10px] uppercase tracking-[0.24em] text-[#a69b8d]">
+            Operations &amp; Content Console
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="db-status-pill" class="px-3 py-1 rounded-full text-[11px] border border-[#d9b573]/25 bg-[#17130e] text-[#a69b8d]">
+          Connecting Supabase...
+        </span>
+        <a href="/" class="px-4 py-2 rounded-full btn-outline-gold text-xs uppercase tracking-[0.16em]">
+          View Live Website ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 space-y-8">
+
+    <!-- MODULAR ADMIN TABS (SIAP DITAMBAH UNTUK FITUR BERIKUTNYA) -->
+    <div class="flex flex-wrap items-center gap-2.5 border-b border-[#d9b573]/15 pb-4">
+      <button onclick="switchAdminTab('schedule')" id="tab-schedule" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] tab-btn-active transition">
+        1. Class Schedule
+      </button>
+      <button onclick="switchAdminTab('packages')" id="tab-packages" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
+        2. Packages &amp; Instructors (Next)
+      </button>
+      <button onclick="switchAdminTab('settings')" id="tab-settings" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
+        3. Studio Content (Next)
+      </button>
+    </div>
+
+    <!-- ==================== PANEL 1: CLASS SCHEDULE MANAGER ==================== -->
+    <section id="panel-schedule" class="space-y-8">
+      <!-- FORM INPUT JADWAL BARU -->
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-[#d9b573]/15 pb-4">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Timetable Management</span>
+          <h1 class="font-luxury text-3xl font-semibold text-[#f5efe6] mt-0.5">
+            Add New Class Session
+          </h1>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Day &amp; Date</label>
+            <input id="sched-date" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Time (e.g. 09:00 AM)</label>
+            <input id="sched-time" type="text" placeholder="09:00 AM" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Duration (Minutes)</label>
+            <input id="sched-duration" type="number" value="55" min="15" max="180" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Class Name</label>
+            <input id="sched-name" type="text" placeholder="Reformer Foundation" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Instructor</label>
+            <input id="sched-instructor" type="text" placeholder="Coach Clarissa" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Focus</label>
+            <input id="sched-focus" type="text" placeholder="Core Control & Posture" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Total Slots</label>
+            <input id="sched-total-slots" type="number" value="12" min="1" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div class="flex items-end">
+            <button onclick="createClassSchedule()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+              + Publish Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL JADWAL AKTIF -->
+      <div class="luxury-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Active Class Schedule</h2>
+          <button onclick="loadClassSchedules()" class="px-3.5 py-1.5 rounded-full btn-outline-gold text-[11px] uppercase tracking-wider">
+            Refresh
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[820px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                <th class="p-3.5">Day &amp; Date</th>
+                <th class="p-3.5">Time</th>
+                <th class="p-3.5">Duration</th>
+                <th class="p-3.5">Class Name</th>
+                <th class="p-3.5">Instructor</th>
+                <th class="p-3.5">Focus</th>
+                <th class="p-3.5">Slots (Avail / Total)</th>
+                <th class="p-3.5 text-right">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="admin-schedule-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: PLACEHOLDER FOR NEXT STEP ==================== -->
+    <section id="panel-packages" class="hidden luxury-surface rounded-2xl p-8 text-center space-y-2">
+      <h2 class="font-luxury text-2xl text-[#f0d7a3]">Packages &amp; Instructors Manager</h2>
+      <p class="text-xs text-[#a69b8d] max-w-md mx-auto">
+        This tab is reserved for the next step so you can manage class packages, body goal archetypes, and instructor profiles from one place.
+      </p>
+    </section>
+
+    <!-- ==================== PANEL 3: PLACEHOLDER FOR NEXT STEP ==================== -->
+    <section id="panel-settings" class="hidden luxury-surface rounded-2xl p-8 text-center space-y-2">
+      <h2 class="font-luxury text-2xl text-[#f0d7a3]">Studio Content &amp; Gallery Manager</h2>
+      <p class="text-xs text-[#a69b8d] max-w-md mx-auto">
+        This tab is reserved for updating hero headlines, studio gallery photos, and contact details on the main website.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== KONFIGURASI SUPABASE ====================
+    const SUPABASE_URL = "https://jzkmrdexcjvbkocqpiej.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_gqpMcyOOiyvL45yw3d0HMg_z8Uz0U-U";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function switchAdminTab(tab) {
+      ["schedule", "packages", "settings"].forEach(name => {
+        document.getElementById(`panel-${name}`).classList.add("hidden");
+        const btn = document.getElementById(`tab-${name}`);
+        btn.classList.remove("tab-btn-active");
+        btn.classList.add("text-[#a69b8d]");
+      });
+      document.getElementById(`panel-${tab}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      activeBtn.classList.add("tab-btn-active");
+      activeBtn.classList.remove("text-[#a69b8d]");
+    }
+
+    function formatDayAndDateEN(isoDateStr) {
+      if (!isoDateStr) return "-";
+      const [y, m, d] = isoDateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    async function loadClassSchedules() {
+      const statusPill = document.getElementById("db-status-pill");
+      const tbody = document.getElementById("admin-schedule-tbody");
+
+      const { data, error } = await sb
+        .from("class_schedules")
+        .select("*")
+        .order("session_date", { ascending: true })
+        .order("start_time", { ascending: true });
+
+      if (error) {
+        console.error("Supabase error:", error);
+        statusPill.textContent = "DB Error — Check Table";
+        statusPill.className = "px-3 py-1 rounded-full text-[11px] border border-rose-400/40 bg-rose-500/10 text-rose-300";
+        tbody.innerHTML = `<tr><td colspan="8" class="p-5 text-center text-rose-300">Failed to load table <code>class_schedules</code>: ${error.message}</td></tr>`;
+        return;
+      }
+
+      statusPill.textContent = "Supabase Connected";
+      statusPill.className = "px-3 py-1 rounded-full text-[11px] border border-emerald-400/35 bg-emerald-500/10 text-emerald-300";
+
+      if (!data || data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-[#a69b8d]">No sessions scheduled yet. Add one above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.map(item => {
+        const total = Number(item.total_slots || 0);
+        const booked = Number(item.booked_slots || 0);
+        const available = Math.max(0, total - booked);
+
+        return `
+          <tr class="hover:bg-[#d9b573]/5 transition">
+            <td class="p-3.5 font-medium text-[#f5efe6] whitespace-nowrap">${formatDayAndDateEN(item.session_date)}</td>
+            <td class="p-3.5 font-mono text-[#f0d7a3] whitespace-nowrap">${item.start_time}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${item.duration_mins} mins</td>
+            <td class="p-3.5 font-medium text-[#f5efe6]">${item.class_name}</td>
+            <td class="p-3.5 text-[#c7bfb2]">${item.instructor}</td>
+            <td class="p-3.5 text-[#c7bfb2]">${item.focus_area}</td>
+            <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${available} / ${total}</td>
+            <td class="p-3.5 text-right whitespace-nowrap">
+              <button onclick="deleteClassSchedule('${item.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 hover:bg-rose-500/10 text-[11px]">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function createClassSchedule() {
+      const session_date = document.getElementById("sched-date").value;
+      const start_time = document.getElementById("sched-time").value.trim();
+      const duration_mins = Number(document.getElementById("sched-duration").value) || 55;
+      const class_name = document.getElementById("sched-name").value.trim();
+      const instructor = document.getElementById("sched-instructor").value.trim();
+      const focus_area = document.getElementById("sched-focus").value.trim();
+      const total_slots = Number(document.getElementById("sched-total-slots").value) || 12;
+
+      if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
+        alert("Please complete Date, Time, Class Name, Instructor, and Focus.");
+        return;
+      }
+
+      const { error } = await sb.from("class_schedules").insert({
+        session_date,
+        start_time,
+        duration_mins,
+        class_name,
+        instructor,
+        focus_area,
+        total_slots,
+        booked_slots: 0
+      });
+
+      if (error) {
+        alert("Error saving schedule: " + error.message);
+        return;
+      }
+
+      document.getElementById("sched-time").value = "";
+      document.getElementById("sched-name").value = "";
+      document.getElementById("sched-instructor").value = "";
+      document.getElementById("sched-focus").value = "";
+
+      await loadClassSchedules();
+      alert("Class session published! It is now live on the main website.");
+    }
+
+    async function deleteClassSchedule(id) {
+      if (!confirm("Remove this session from the schedule?")) return;
+      const { error } = await sb.from("class_schedules").delete().eq("id", id);
+      if (error) {
+        alert("Failed to delete: " + error.message);
+        return;
+      }
+      await loadClassSchedules();
+    }
+
+    loadClassSchedules();
+  </script>
+</body>
+</html>
