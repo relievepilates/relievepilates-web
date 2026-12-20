@@ -380,20 +380,6 @@
       <div id="media-showcase" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- CLASS SECTION: PACKAGES WITH FLY-TO-CART & CHARACTER GOAL REVEAL -->
-    <section id="class-section" class="space-y-8 scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#d9b573]/15 pb-5">
-        <div>
-          <p class="text-[#d9b573] text-xs uppercase tracking-[0.25em]">Signature Collections</p>
-          <h2 class="font-luxury text-3xl sm:text-4xl font-semibold text-[#f5efe6] mt-1">
-            Class Packages &amp; Body Goal Unlock
-          </h2>
-        </div>
-        <p class="text-xs sm:text-sm text-[#a69b8d]">
-          Pilih paket kelas untuk masuk ke keranjang &amp; membuka inspirasi target fisik.
-        </p>
-      </div>
-
 <!-- CLASS SECTION: PACKAGES TABLE (FORMAL YET RELAXED ENGLISH) -->
     <section id="class-section" class="space-y-7 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d9b573]/15 pb-5">
@@ -1049,12 +1035,14 @@
       document.getElementById("goal-modal").classList.remove("hidden");
     }
 
-function formatIDR(amount) {
+let classPackagesList = [];
+
+    function formatIDR(amount) {
       return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
     }
 
     async function loadClassPackages() {
-      const tbody = document.getElementById("admin-packages-tbody");
+      const tbody = document.getElementById("class-packages-tbody");
       if (!tbody) return;
 
       const { data, error } = await sb
@@ -1063,36 +1051,43 @@ function formatIDR(amount) {
         .order("sessions", { ascending: true });
 
       if (error) {
-        console.error("Supabase packages error:", error);
-        tbody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-rose-300">Failed to load <code>class_packages</code>: ${error.message}</td></tr>`;
+        console.error("Failed to load class_packages:", error);
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-300 text-xs">Failed to load class packages.</td></tr>`;
         return;
       }
 
-      adminPackagesList = data || [];
-      if (!adminPackagesList.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
+      classPackagesList = data || [];
+      renderClassPackages();
+    }
+
+    function renderClassPackages() {
+      const tbody = document.getElementById("class-packages-tbody");
+      if (!tbody) return;
+
+      if (!classPackagesList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d] text-xs">No class packages available right now.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = adminPackagesList.map(pkg => {
+      tbody.innerHTML = classPackagesList.map(pkg => {
         const sessions = Math.max(1, Number(pkg.sessions || 1));
         const pax = Math.max(1, Number(pkg.pax_per_session || 1));
         const totalPrice = Number(pkg.total_price || 0);
-        const perSession = Math.round(totalPrice / sessions);
+        const pricePerSession = Math.round(totalPrice / sessions);
 
         return `
           <tr class="hover:bg-[#d9b573]/5 transition">
-            <td class="p-3.5 font-medium text-[#f5efe6]">${pkg.package_name}</td>
-            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${sessions}</td>
-            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${pax}</td>
-            <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
-            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(perSession)}</td>
-            <td class="p-3.5 text-right whitespace-nowrap space-x-2">
-              <button onclick="openEditPackageModal('${pkg.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
-                Edit
-              </button>
-              <button onclick="deleteClassPackage('${pkg.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 hover:bg-rose-500/10 text-[11px]">
-                Delete
+            <td class="p-4 sm:p-5 font-medium text-[#f5efe6]">
+              <div>${pkg.package_name}</div>
+              ${pkg.description ? `<div class="text-xs text-[#a69b8d] font-normal mt-0.5">${pkg.description}</div>` : ""}
+            </td>
+            <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${sessions} sessions</td>
+            <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${pax} pax</td>
+            <td class="p-4 sm:p-5 font-medium text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
+            <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(pricePerSession)}</td>
+            <td class="p-4 sm:p-5 text-right whitespace-nowrap">
+              <button onclick="addPackageToCart('${pkg.id}', event)" class="px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold btn-outline-gold">
+                Select Package
               </button>
             </td>
           </tr>
@@ -1100,93 +1095,33 @@ function formatIDR(amount) {
       }).join("");
     }
 
-    async function createClassPackage() {
-      const package_name = document.getElementById("pkg-name").value.trim();
-      const sessions = Math.max(1, Number(document.getElementById("pkg-sessions").value) || 1);
-      const pax_per_session = Math.max(1, Number(document.getElementById("pkg-pax").value) || 1);
-      const total_price = Math.max(0, Number(document.getElementById("pkg-total-price").value) || 0);
-      const description = document.getElementById("pkg-desc").value.trim();
-
-      if (!package_name || total_price <= 0) {
-        alert("Please fill in Package Name and a valid Total Price.");
-        return;
-      }
-
-      const { error } = await sb.from("class_packages").insert({
-        package_name,
-        sessions,
-        pax_per_session,
-        total_price,
-        description
-      });
-
-      if (error) {
-        alert("Failed to add package: " + error.message);
-        return;
-      }
-
-      document.getElementById("pkg-name").value = "";
-      document.getElementById("pkg-total-price").value = "";
-      document.getElementById("pkg-desc").value = "";
-
-      await loadClassPackages();
-      alert("Package added and live on the main site.");
-    }
-
-    function openEditPackageModal(id) {
-      const pkg = adminPackagesList.find(row => String(row.id) === String(id));
+    function addPackageToCart(pkgId, event) {
+      const pkg = classPackagesList.find(p => String(p.id) === String(pkgId));
       if (!pkg) return;
 
-      document.getElementById("edit-pkg-id").value = pkg.id;
-      document.getElementById("edit-pkg-name").value = pkg.package_name || "";
-      document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
-      document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
-      document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
-      document.getElementById("edit-pkg-desc").value = pkg.description || "";
+      const btnRect = event.currentTarget.getBoundingClientRect();
+      const cartRect = document.getElementById("cart-icon-target").getBoundingClientRect();
+      const orb = document.createElement("div");
+      orb.className = "flying-orb";
+      orb.style.left = `${btnRect.left + btnRect.width / 2}px`;
+      orb.style.top = `${btnRect.top + btnRect.height / 2}px`;
+      document.body.appendChild(orb);
 
-      document.getElementById("edit-package-modal").classList.remove("hidden");
-    }
+      requestAnimationFrame(() => {
+        orb.style.left = `${cartRect.left + cartRect.width / 2}px`;
+        orb.style.top = `${cartRect.top + cartRect.height / 2}px`;
+        orb.style.transform = "scale(0.3)";
+        orb.style.opacity = "0.2";
+      });
+      setTimeout(() => orb.remove(), 760);
 
-    function closeEditPackageModal() {
-      document.getElementById("edit-package-modal").classList.add("hidden");
-    }
-
-    async function saveClassPackageEdit() {
-      const id = document.getElementById("edit-pkg-id").value;
-      const package_name = document.getElementById("edit-pkg-name").value.trim();
-      const sessions = Math.max(1, Number(document.getElementById("edit-pkg-sessions").value) || 1);
-      const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
-      const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
-      const description = document.getElementById("edit-pkg-desc").value.trim();
-
-      if (!package_name || total_price <= 0) {
-        alert("Please fill in Package Name and a valid Total Price.");
-        return;
-      }
-
-      const { error } = await sb
-        .from("class_packages")
-        .update({ package_name, sessions, pax_per_session, total_price, description })
-        .eq("id", id);
-
-      if (error) {
-        alert("Failed to update package: " + error.message);
-        return;
-      }
-
-      closeEditPackageModal();
-      await loadClassPackages();
-      alert("Package updated.");
-    }
-
-    async function deleteClassPackage(id) {
-      if (!confirm("Delete this package?")) return;
-      const { error } = await sb.from("class_packages").delete().eq("id", id);
-      if (error) {
-        alert("Failed to delete package: " + error.message);
-        return;
-      }
-      await loadClassPackages();
+      state.cart.push({
+        id: pkg.id,
+        name: pkg.package_name,
+        sessions: Number(pkg.sessions || 1),
+        price: Number(pkg.total_price || 0)
+      });
+      renderAll();
     }
     
     function closeGoalModal() {
