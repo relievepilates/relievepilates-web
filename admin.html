@@ -121,6 +121,9 @@
       <button onclick="switchAdminTab('settings')" id="tab-settings" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
         3. Studio Content (Next)
       </button>
+      <button onclick="switchAdminTab('clients')" id="tab-clients" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
+        4. Clients
+      </button>
     </div>
 
     <!-- ==================== PANEL 1: CLASS SCHEDULE MANAGER ==================== -->
@@ -287,6 +290,89 @@
         </p>
       </div>
     </section>
+
+<!-- ==================== PANEL 4: CLIENT DATABASE ==================== -->
+    <section id="panel-clients" class="hidden space-y-8">
+      <!-- QR ATTENDANCE SCANNER -->
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d9b573]/15 pb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Studio Check-In</span>
+            <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6]">QR Attendance Scanner</h2>
+          </div>
+          <span class="text-xs text-[#a69b8d]">Each scan deducts 1 session from that specific package QR only.</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="qr-scan-input" type="text" placeholder="Paste or scan QR token (e.g. RLV-PKG-...)" class="flex-1 bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-xs text-[#f5efe6] font-mono focus:outline-none focus:border-[#d9b573]" />
+          <button onclick="scanClientQR()" class="px-6 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+            Check-In &amp; Deduct 1
+          </button>
+        </div>
+      </div>
+
+      <!-- MANUAL CLIENT + PACKAGE ENTRY (DIRECT BOOKING) -->
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-[#d9b573]/15 pb-3">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Direct Booking</span>
+          <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6]">Add Client / Assign Package Manually</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Full Name</label>
+            <input id="manual-client-name" type="text" placeholder="Jane Doe" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Phone Number</label>
+            <input id="manual-client-phone" type="tel" placeholder="081234567890" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Package</label>
+            <select id="manual-client-package" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Height (cm, opt)</label>
+            <input id="manual-client-height" type="number" placeholder="165" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="addManualClientPackage()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+              + Save &amp; Assign
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT LISTING + EXPORT EXCEL -->
+      <div class="luxury-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Client Directory &amp; Active QRs</h2>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="client-search" oninput="renderAdminClients()" type="text" placeholder="Search name / phone..." class="bg-[#15120f] border border-[#d9b573]/25 rounded-full px-4 py-1.5 text-xs text-[#f5efe6]" />
+            <button onclick="exportClientsExcel()" class="px-4 py-1.5 rounded-full btn-gold text-[11px] font-semibold uppercase tracking-wider">
+              Export Excel (.xls)
+            </button>
+            <button onclick="loadAdminClients()" class="px-3.5 py-1.5 rounded-full btn-outline-gold text-[11px] uppercase tracking-wider">
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[920px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                <th class="p-3.5">Full Name</th>
+                <th class="p-3.5">Phone</th>
+                <th class="p-3.5">Packages &amp; Remaining</th>
+                <th class="p-3.5">QR Tokens</th>
+                <th class="p-3.5 text-right">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="admin-clients-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
     
   </main>
 
@@ -299,7 +385,7 @@
     let adminPackagesList = [];
 
   function switchAdminTab(tab) {
-      ["schedule", "packages", "settings"].forEach(name => {
+      ["schedule", "packages", "settings", "clients"].forEach(name => {
         document.getElementById(`panel-${name}`)?.classList.add("hidden");
         const btn = document.getElementById(`tab-${name}`);
         btn?.classList.remove("tab-btn-active");
@@ -632,9 +718,217 @@
       }
       await loadClassPackages();
     }
+
+let adminClientsList = [];
+    let adminClientPackagesList = [];
+
+    function normalizePhone(raw) {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (d.startsWith("0")) d = "62" + d.slice(1);
+      return d;
+    }
+
+    function generateQrToken() {
+      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+      return `RLV-${Date.now().toString().slice(-5)}-${rand}`;
+    }
+
+    async function loadAdminClients() {
+      const pkgSelect = document.getElementById("manual-client-package");
+      if (pkgSelect && adminPackagesList.length) {
+        pkgSelect.innerHTML = adminPackagesList.map(p =>
+          `<option value="${p.id}">${p.package_name} (${p.sessions} sess)</option>`
+        ).join("");
+      }
+
+      const [{ data: clients }, { data: cp }] = await Promise.all([
+        sb.from("clients").select("*").order("created_at", { ascending: false }),
+        sb.from("client_packages").select("*").order("purchased_at", { ascending: false })
+      ]);
+      adminClientsList = clients || [];
+      adminClientPackagesList = cp || [];
+      renderAdminClients();
+    }
+
+    function renderAdminClients() {
+      const tbody = document.getElementById("admin-clients-tbody");
+      if (!tbody) return;
+      const q = (document.getElementById("client-search")?.value || "").toLowerCase().trim();
+      const filtered = adminClientsList.filter(c =>
+        !q || c.full_name.toLowerCase().includes(q) || c.phone_display.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-[#a69b8d]">No clients found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const pkgs = adminClientPackagesList.filter(p => p.client_id === c.id);
+        return `
+          <tr class="hover:bg-[#d9b573]/5">
+            <td class="p-3.5 font-medium text-[#f5efe6]">${c.full_name}</td>
+            <td class="p-3.5 font-mono text-[#f0d7a3]">${c.phone_display}</td>
+            <td class="p-3.5 space-y-1">
+              ${pkgs.length ? pkgs.map(p => `<div>${p.package_name}: <strong class="text-[#f0d7a3]">${p.remaining_sessions}/${p.total_sessions}</strong></div>`).join("") : '<span class="text-[#a69b8d]">No package</span>'}
+            </td>
+            <td class="p-3.5 font-mono text-[11px] space-y-1">
+              ${pkgs.map(p => `<div class="text-[#c7bfb2]">${p.qr_token}</div>`).join("")}
+            </td>
+            <td class="p-3.5 text-right whitespace-nowrap space-x-2">
+              <button onclick="openEditClientModal('${c.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">Edit</button>
+              <button onclick="deleteClient('${c.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 text-[11px]">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function upsertClientPackageWithReset(clientId, pkg) {
+      const { data: existing } = await sb
+        .from("client_packages")
+        .select("*")
+        .eq("client_id", clientId)
+        .eq("package_name", pkg.package_name)
+        .order("purchased_at", { ascending: false })
+        .limit(1);
+
+      const current = existing?.[0];
+      if (!current) {
+        const { data: inserted } = await sb.from("client_packages").insert({
+          client_id: clientId,
+          package_id: pkg.id || null,
+          package_name: pkg.package_name,
+          total_sessions: pkg.sessions,
+          remaining_sessions: pkg.sessions,
+          qr_token: generateQrToken(),
+          status: "active"
+        }).select().single();
+        return inserted;
+      }
+
+      if (current.remaining_sessions <= 0) {
+        const { data: resetRow } = await sb.from("client_packages").update({
+          total_sessions: pkg.sessions,
+          remaining_sessions: pkg.sessions,
+          qr_token: generateQrToken(),
+          status: "active",
+          reset_count: (current.reset_count || 0) + 1
+        }).eq("id", current.id).select().single();
+        return resetRow;
+      }
+
+      const { data: topupRow } = await sb.from("client_packages").update({
+        total_sessions: current.total_sessions + pkg.sessions,
+        remaining_sessions: current.remaining_sessions + pkg.sessions,
+        status: "active"
+      }).eq("id", current.id).select().single();
+      return topupRow;
+    }
+
+    async function addManualClientPackage() {
+      const full_name = document.getElementById("manual-client-name").value.trim();
+      const phoneRaw = document.getElementById("manual-client-phone").value.trim();
+      const phone_normalized = normalizePhone(phoneRaw);
+      const pkgId = document.getElementById("manual-client-package").value;
+      const pkg = adminPackagesList.find(p => String(p.id) === String(pkgId));
+      const height_cm = Number(document.getElementById("manual-client-height").value) || null;
+
+      if (!full_name || !phone_normalized || !pkg) {
+        alert("Please fill Full Name, Phone Number, and Package.");
+        return;
+      }
+
+      const { data: clientRow, error } = await sb.from("clients").upsert({
+        full_name,
+        phone_normalized,
+        phone_display: phoneRaw,
+        height_cm,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "phone_normalized" }).select().single();
+
+      if (error) return alert(error.message);
+
+      const cpRow = await upsertClientPackageWithReset(clientRow.id, pkg);
+      await sb.from("client_package_orders").insert({
+        client_id: clientRow.id,
+        client_package_id: cpRow.id,
+        order_code: "MAN-" + Date.now().toString().slice(-6),
+        package_name: pkg.package_name,
+        sessions: pkg.sessions,
+        pax_per_session: pkg.pax_per_session || 1,
+        amount_paid: pkg.total_price || 0,
+        source: "admin_manual"
+      });
+
+      document.getElementById("manual-client-name").value = "";
+      document.getElementById("manual-client-phone").value = "";
+      document.getElementById("manual-client-height").value = "";
+      await loadAdminClients();
+      alert("Client & package saved.");
+    }
+
+    function openEditClientModal(id) {
+      const c = adminClientsList.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("edit-client-id").value = c.id;
+      document.getElementById("edit-client-name").value = c.full_name;
+      document.getElementById("edit-client-phone").value = c.phone_display;
+      document.getElementById("edit-client-height").value = c.height_cm || "";
+      document.getElementById("edit-client-modal").classList.remove("hidden");
+    }
+
+    async function saveClientEdit() {
+      const id = document.getElementById("edit-client-id").value;
+      const full_name = document.getElementById("edit-client-name").value.trim();
+      const phoneRaw = document.getElementById("edit-client-phone").value.trim();
+      const height_cm = Number(document.getElementById("edit-client-height").value) || null;
+      await sb.from("clients").update({
+        full_name,
+        phone_display: phoneRaw,
+        phone_normalized: normalizePhone(phoneRaw),
+        height_cm,
+        updated_at: new Date().toISOString()
+      }).eq("id", id);
+      document.getElementById("edit-client-modal").classList.add("hidden");
+      await loadAdminClients();
+    }
+
+    async function deleteClient(id) {
+      if (!confirm("Delete this client and all package records?")) return;
+      await sb.from("clients").delete().eq("id", id);
+      await loadAdminClients();
+    }
+
+    async function scanClientQR() {
+      const token = document.getElementById("qr-scan-input").value.trim();
+      if (!token) return alert("Enter QR token first.");
+      const { data, error } = await sb.rpc("rpc_scan_qr_checkin", { p_qr_token: token });
+      if (error || !data?.ok) return alert(error?.message || data?.error || "Check-in failed.");
+      document.getElementById("qr-scan-input").value = "";
+      await loadAdminClients();
+      alert(`Checked in: ${data.client_name} · ${data.package_name} · Remaining: ${data.remaining_sessions}`);
+    }
+
+    function exportClientsExcel() {
+      const rows = adminClientsList.map(c => {
+        const pkgs = adminClientPackagesList.filter(p => p.client_id === c.id);
+        const pkgSummary = pkgs.map(p => `${p.package_name} (${p.remaining_sessions}/${p.total_sessions} | QR: ${p.qr_token})`).join("; ");
+        return `<tr><td>${c.full_name}</td><td>${c.phone_display}</td><td>${c.height_cm || ""}</td><td>${pkgSummary}</td></tr>`;
+      }).join("");
+      const html = `<table><tr><th>Full Name</th><th>Phone</th><th>Height (cm)</th><th>Packages & QRs</th></tr>${rows}</table>`;
+      const blob = new Blob([html], { type: "application/vnd.ms-excel" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `relieve-clients-${new Date().toISOString().slice(0,10)}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
     
     loadClassSchedules();
     loadClassPackages();
+    loadAdminClients();
   </script>
 
 <!-- ==================== EDIT CLASS SCHEDULE MODAL ==================== -->
@@ -735,6 +1029,32 @@
         <button onclick="saveClassPackageEdit()" class="px-6 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
           Save Changes
         </button>
+      </div>
+    </div>
+  </div>
+
+<div id="edit-client-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luxury-surface max-w-lg w-full rounded-[2rem] p-6 sm:p-8 space-y-5 relative">
+      <button onclick="document.getElementById('edit-client-modal').classList.add('hidden')" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6] text-lg">✕</button>
+      <h3 class="font-luxury text-3xl font-semibold text-[#f5efe6]">Edit Client</h3>
+      <input type="hidden" id="edit-client-id" />
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Full Name</label>
+          <input id="edit-client-name" type="text" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Phone Number</label>
+          <input id="edit-client-phone" type="tel" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Height (cm)</label>
+          <input id="edit-client-height" type="number" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="document.getElementById('edit-client-modal').classList.add('hidden')" class="px-4 py-2 rounded-full btn-outline-gold text-xs">Cancel</button>
+        <button onclick="saveClientEdit()" class="px-6 py-2 rounded-full btn-gold font-semibold text-xs">Save</button>
       </div>
     </div>
   </div>
