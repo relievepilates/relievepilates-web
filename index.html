@@ -902,22 +902,14 @@
           }));
         }
         if (inst) state.instructors = inst;
-        if (member) {
-          state.member = {
-            id: member.member_code,
-            remainingSessions: member.remaining_sessions,
-            completedSessions: member.completed_sessions,
-            height: Number(member.height),
-            startWeight: Number(member.start_weight),
-            currentWeight: Number(member.current_weight),
-            targetWeight: Number(member.target_weight),
-            selfie: member.selfie_url || "",
-            homework: member.homework
-          };
-          document.getElementById("input-height").value = state.member.height;
-          document.getElementById("input-current-weight").value = state.member.currentWeight;
-          document.getElementById("input-target-weight").value = state.member.targetWeight;
-        }
+document.getElementById("input-height")?.setAttribute("value", state.member.height);
+          const hEl = document.getElementById("input-height");
+          const cwEl = document.getElementById("input-current-weight");
+          const twEl = document.getElementById("input-target-weight");
+          if (hEl) hEl.value = state.member.height;
+          if (cwEl) cwEl.value = state.member.currentWeight;
+          if (twEl) twEl.value = state.member.targetWeight;
+        
         if (txs) {
           state.transactions = txs.map(t => ({
             orderId: t.order_id,
@@ -966,7 +958,7 @@
         }, 60);
       } else if (target === "adventure") {
         document.getElementById("page-adventure").classList.remove("hidden");
-        updateBodySimulation();
+        if (document.getElementById("input-height")) updateBodySimulation();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (target === "contact") {
         document.getElementById("page-contact").classList.remove("hidden");
@@ -1583,15 +1575,19 @@ let classPackagesList = [];
       }
     }
 
-    new QRCode(document.getElementById("member-qrcode"), {
-      text: MEMBER_CODE,
-      width: 110,
-      height: 110
-    });
+  const qrContainer = document.getElementById("member-qrcode");
+    if (qrContainer && window.QRCode) {
+      new QRCode(qrContainer, {
+        text: MEMBER_CODE,
+        width: 110,
+        height: 110
+      });
+    }
 
-    loadFromSupabase();
     loadClassSchedules();
     loadClassPackages();
+    loadFromSupabase();
+    restoreAdventureSession();
   </script>
 
 <div id="book-verify-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
