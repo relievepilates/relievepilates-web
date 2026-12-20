@@ -394,7 +394,38 @@
         </p>
       </div>
 
-      <div id="packages-grid" class="grid md:grid-cols-3 gap-6"></div>
+<!-- CLASS SECTION: PACKAGES TABLE (FORMAL YET RELAXED ENGLISH) -->
+    <section id="class-section" class="space-y-7 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d9b573]/15 pb-5">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[#d9b573] text-[11px] uppercase tracking-[0.25em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d9b573]"></span>
+            <span>Signature Collections</span>
+          </div>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-normal text-[#f5efe6] uppercase tracking-wide mt-1.5">
+            Class <span class="italic gold-gradient-text">Packages</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#a69b8d]">
+          Pick a bundle that fits your rhythm—clear per-session rates, zero guesswork.
+        </p>
+      </div>
+
+      <div class="luxury-surface rounded-2xl overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm min-w-[780px]">
+          <thead>
+            <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-[11px] uppercase tracking-[0.18em]">
+              <th class="p-4 sm:p-5 font-medium">Package Name</th>
+              <th class="p-4 sm:p-5 font-medium">Sessions</th>
+              <th class="p-4 sm:p-5 font-medium">Pax / Session</th>
+              <th class="p-4 sm:p-5 font-medium">Total Price</th>
+              <th class="p-4 sm:p-5 font-medium">Price / Session</th>
+              <th class="p-4 sm:p-5 font-medium text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="class-packages-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ==================== CLASS SCHEDULE (ENGLISH) ==================== -->
@@ -1018,6 +1049,146 @@
       document.getElementById("goal-modal").classList.remove("hidden");
     }
 
+function formatIDR(amount) {
+      return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
+    }
+
+    async function loadClassPackages() {
+      const tbody = document.getElementById("admin-packages-tbody");
+      if (!tbody) return;
+
+      const { data, error } = await sb
+        .from("class_packages")
+        .select("*")
+        .order("sessions", { ascending: true });
+
+      if (error) {
+        console.error("Supabase packages error:", error);
+        tbody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-rose-300">Failed to load <code>class_packages</code>: ${error.message}</td></tr>`;
+        return;
+      }
+
+      adminPackagesList = data || [];
+      if (!adminPackagesList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = adminPackagesList.map(pkg => {
+        const sessions = Math.max(1, Number(pkg.sessions || 1));
+        const pax = Math.max(1, Number(pkg.pax_per_session || 1));
+        const totalPrice = Number(pkg.total_price || 0);
+        const perSession = Math.round(totalPrice / sessions);
+
+        return `
+          <tr class="hover:bg-[#d9b573]/5 transition">
+            <td class="p-3.5 font-medium text-[#f5efe6]">${pkg.package_name}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${sessions}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${pax}</td>
+            <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(perSession)}</td>
+            <td class="p-3.5 text-right whitespace-nowrap space-x-2">
+              <button onclick="openEditPackageModal('${pkg.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
+                Edit
+              </button>
+              <button onclick="deleteClassPackage('${pkg.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 hover:bg-rose-500/10 text-[11px]">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function createClassPackage() {
+      const package_name = document.getElementById("pkg-name").value.trim();
+      const sessions = Math.max(1, Number(document.getElementById("pkg-sessions").value) || 1);
+      const pax_per_session = Math.max(1, Number(document.getElementById("pkg-pax").value) || 1);
+      const total_price = Math.max(0, Number(document.getElementById("pkg-total-price").value) || 0);
+      const description = document.getElementById("pkg-desc").value.trim();
+
+      if (!package_name || total_price <= 0) {
+        alert("Please fill in Package Name and a valid Total Price.");
+        return;
+      }
+
+      const { error } = await sb.from("class_packages").insert({
+        package_name,
+        sessions,
+        pax_per_session,
+        total_price,
+        description
+      });
+
+      if (error) {
+        alert("Failed to add package: " + error.message);
+        return;
+      }
+
+      document.getElementById("pkg-name").value = "";
+      document.getElementById("pkg-total-price").value = "";
+      document.getElementById("pkg-desc").value = "";
+
+      await loadClassPackages();
+      alert("Package added and live on the main site.");
+    }
+
+    function openEditPackageModal(id) {
+      const pkg = adminPackagesList.find(row => String(row.id) === String(id));
+      if (!pkg) return;
+
+      document.getElementById("edit-pkg-id").value = pkg.id;
+      document.getElementById("edit-pkg-name").value = pkg.package_name || "";
+      document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
+      document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
+      document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
+      document.getElementById("edit-pkg-desc").value = pkg.description || "";
+
+      document.getElementById("edit-package-modal").classList.remove("hidden");
+    }
+
+    function closeEditPackageModal() {
+      document.getElementById("edit-package-modal").classList.add("hidden");
+    }
+
+    async function saveClassPackageEdit() {
+      const id = document.getElementById("edit-pkg-id").value;
+      const package_name = document.getElementById("edit-pkg-name").value.trim();
+      const sessions = Math.max(1, Number(document.getElementById("edit-pkg-sessions").value) || 1);
+      const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
+      const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
+      const description = document.getElementById("edit-pkg-desc").value.trim();
+
+      if (!package_name || total_price <= 0) {
+        alert("Please fill in Package Name and a valid Total Price.");
+        return;
+      }
+
+      const { error } = await sb
+        .from("class_packages")
+        .update({ package_name, sessions, pax_per_session, total_price, description })
+        .eq("id", id);
+
+      if (error) {
+        alert("Failed to update package: " + error.message);
+        return;
+      }
+
+      closeEditPackageModal();
+      await loadClassPackages();
+      alert("Package updated.");
+    }
+
+    async function deleteClassPackage(id) {
+      if (!confirm("Delete this package?")) return;
+      const { error } = await sb.from("class_packages").delete().eq("id", id);
+      if (error) {
+        alert("Failed to delete package: " + error.message);
+        return;
+      }
+      await loadClassPackages();
+    }
+    
     function closeGoalModal() {
       document.getElementById("goal-modal").classList.add("hidden");
     }
@@ -1228,6 +1399,7 @@
 
     loadFromSupabase();
     loadClassSchedules();
+    loadClassPackages();
   </script>
 </body>
 </html>
