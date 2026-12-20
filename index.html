@@ -463,170 +463,109 @@
     </section>
   </main>
 
-  <!-- ==================== PAGE 2: ADVENTURE MODE (SOLO LEVELING SYSTEM) ==================== -->
+<!-- ==================== PAGE 2: ADVENTURE MODE (CLIENT PORTAL) ==================== -->
   <main id="page-adventure" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
-    <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 md:p-10">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 border-b border-[#d9b573]/20 pb-6">
-        <div>
-          <span class="text-xs uppercase tracking-[0.25em] text-[#d9b573]">Player Status &amp; Evolution</span>
-          <div class="flex flex-wrap items-center gap-3 mt-1.5">
-            <h1 id="player-rank-title" class="font-luxury text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f5efe6]">
-              E-RANK BEGINNER
-            </h1>
-            <span id="player-level-badge" class="px-3.5 py-1 rounded-full border border-[#d9b573]/50 bg-[#d9b573]/12 text-[#f0d7a3] text-xs font-semibold tracking-wider">
-              LVL 1
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-[#a69b8d] mt-1.5">
-            Selesaikan sesi Pilates &amp; capai target berat badan untuk berevolusi ke S-Rank Monarch.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-6 bg-[#0d0b09]/80 px-6 py-4 rounded-2xl border border-[#d9b573]/25">
-          <div>
-            <span class="block text-[10px] text-[#a69b8d] uppercase tracking-[0.2em]">Sisa Paket Kelas</span>
-            <span id="adv-remaining-sessions" class="font-luxury text-2xl sm:text-3xl font-bold text-[#f0d7a3]">0 Sesi</span>
-          </div>
-          <div class="h-9 w-[1px] bg-[#d9b573]/20"></div>
-          <div>
-            <span class="block text-[10px] text-[#a69b8d] uppercase tracking-[0.2em]">Progress Target</span>
-            <span id="adv-progress-pct" class="font-luxury text-2xl sm:text-3xl font-bold text-[#f5efe6]">0%</span>
-          </div>
-        </div>
+    <!-- LOGIN GATE (UNTUK CLIENT YANG SUDAH PUNYA PAKET) -->
+    <div id="adventure-login-gate" class="luxury-surface rounded-[2rem] p-7 sm:p-10 max-w-xl mx-auto space-y-6">
+      <div class="space-y-2 border-b border-[#d9b573]/15 pb-4">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-[#d9b573]">Member Access Only</span>
+        <h1 class="font-luxury text-4xl text-[#f5efe6]">Adventure Mode Login</h1>
+        <p class="text-xs sm:text-sm text-[#a69b8d] leading-relaxed">
+          Sign in using the full name and phone number registered when purchasing a class package.
+        </p>
       </div>
 
-      <!-- AVATAR TRANSFORMER -->
-      <div class="grid lg:grid-cols-3 gap-8 pt-7">
-        <div class="space-y-5 bg-[#0e0c0a]/75 p-6 rounded-2xl border border-[#d9b573]/15">
-          <h3 class="font-luxury text-2xl font-semibold text-[#f0d7a3]">1. Scan Wajah &amp; Data Tubuh</h3>
-
-          <div class="space-y-2">
-            <label class="block text-xs text-[#c7bfb2]">Upload / Ambil Selfie Wajah:</label>
-            <input
-              type="file"
-              accept="image/*"
-              capture="user"
-              onchange="handleSelfieUpload(event)"
-              class="block w-full text-xs text-[#a69b8d] file:mr-3 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:bg-[#d9b573] file:text-[#14100b] file:font-semibold cursor-pointer"
-            />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs text-[#a69b8d] mb-1.5">Tinggi Badan (cm)</label>
-              <input
-                type="number"
-                id="input-height"
-                value="165"
-                min="130"
-                max="210"
-                oninput="updateBodySimulation()"
-                class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#d9b573]"
-              />
-            </div>
-            <div>
-              <label class="block text-xs text-[#a69b8d] mb-1.5">Berat Sekarang (kg)</label>
-              <input
-                type="number"
-                id="input-current-weight"
-                value="68"
-                min="35"
-                max="180"
-                oninput="updateBodySimulation()"
-                class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#d9b573]"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-[#f0d7a3] mb-1.5">Target Berat Badan Impian (kg)</label>
-            <input
-              type="number"
-              id="input-target-weight"
-              value="54"
-              min="35"
-              max="150"
-              oninput="updateBodySimulation()"
-              class="w-full bg-[#171411] border border-[#d9b573]/40 rounded-xl px-3.5 py-2.5 text-[#f5efe6] text-sm focus:outline-none focus:border-[#f0d7a3]"
-            />
-          </div>
-
-          <button onclick="saveWeightProgress()" class="w-full py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
-            Update Progress &amp; Cek Level Up
-          </button>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Full Name</label>
+          <input id="adv-login-name" type="text" placeholder="Full Name" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
-
-        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-5">
-          <div class="bg-[#0e0c0a]/75 border border-[#d9b573]/15 rounded-2xl p-5 flex flex-col items-center justify-between">
-            <span class="text-xs uppercase tracking-[0.2em] text-[#a69b8d]">
-              Existing Form (<span id="lbl-curr-bmi">BMI 25.0</span>)
-            </span>
-            <div class="relative my-4 flex flex-col items-center">
-              <div class="w-16 h-16 rounded-full border border-[#a69b8d]/60 overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
-                <img id="face-preview-curr" src="" class="hidden w-full h-full object-cover" />
-                <span id="face-placeholder-curr" class="text-2xl">🧑</span>
-              </div>
-              <svg id="svg-curr-body" width="160" height="210" viewBox="0 0 160 210" class="-mt-2 transition-all duration-300">
-                <ellipse id="curr-shoulders" cx="80" cy="32" rx="38" ry="14" fill="#5c5346" />
-                <path id="curr-torso" d="M46,32 Q42,85 52,115 L108,115 Q118,85 114,32 Z" fill="#786c5c" />
-                <rect id="curr-leg-l" x="55" y="112" width="18" height="88" rx="9" fill="#5c5346" />
-                <rect id="curr-leg-r" x="87" y="112" width="18" height="88" rx="9" fill="#5c5346" />
-              </svg>
-            </div>
-            <p id="lbl-curr-stats" class="text-xs text-[#c7bfb2] font-medium">165 cm / 68 kg</p>
-          </div>
-
-          <div class="bg-gradient-to-b from-[#241d12]/70 to-[#110f0c]/90 border border-[#d9b573]/45 rounded-2xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
-            <span class="text-xs uppercase tracking-[0.2em] text-[#f0d7a3]">
-              Awakened Target (<span id="lbl-targ-bmi">BMI 19.8</span>)
-            </span>
-            <div class="relative my-4 flex flex-col items-center">
-              <div class="w-16 h-16 rounded-full border-2 border-[#f0d7a3] shadow-[0_0_20px_rgba(217,181,115,0.35)] overflow-hidden bg-[#1b1814] z-10 flex items-center justify-center">
-                <img id="face-preview-targ" src="" class="hidden w-full h-full object-cover" />
-                <span id="face-placeholder-targ" class="text-2xl">✦</span>
-              </div>
-              <svg id="svg-targ-body" width="160" height="210" viewBox="0 0 160 210" class="-mt-2 transition-all duration-300">
-                <defs>
-                  <linearGradient id="luxuryGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f5efe6" />
-                    <stop offset="50%" stop-color="#d9b573" />
-                    <stop offset="100%" stop-color="#9e7b3e" />
-                  </linearGradient>
-                </defs>
-                <ellipse id="targ-shoulders" cx="80" cy="32" rx="34" ry="12" fill="url(#luxuryGoldGrad)" />
-                <path id="targ-torso" d="M52,32 Q58,78 56,115 L104,115 Q102,78 108,32 Z" fill="url(#luxuryGoldGrad)" />
-                <rect id="targ-leg-l" x="58" y="112" width="15" height="90" rx="7.5" fill="#d9b573" />
-                <rect id="targ-leg-r" x="87" y="112" width="15" height="90" rx="7.5" fill="#d9b573" />
-              </svg>
-            </div>
-            <p id="lbl-targ-stats" class="text-xs text-[#f0d7a3] font-medium">165 cm / 54 kg (Target Ideal)</p>
-          </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Phone Number</label>
+          <input id="adv-login-phone" type="tel" placeholder="0812xxxxxxxx" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-3 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
+        <button onclick="loginAdventureClient()" class="w-full py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
+          Enter Adventure Mode →
+        </button>
       </div>
     </div>
 
-    <!-- MEMBER QR BARCODE & NUTRITION HOMEWORK -->
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="luxury-card rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
-        <div id="member-qrcode" class="bg-[#f5efe6] p-3 rounded-xl shrink-0"></div>
-        <div class="space-y-2">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Studio Access Pass</span>
-          <h3 class="font-luxury text-2xl font-semibold text-[#f5efe6]">QR Barcode Absensi</h3>
-          <p class="text-xs text-[#c7bfb2] leading-relaxed">
-            Tunjukkan QR ini ke resepsionis sebelum kelas dimulai. Setiap scan otomatis mengurangi 1 kuota sesi &amp; membuka PR Pola Makan baru.
-          </p>
-          <p class="text-xs font-mono text-[#f0d7a3]" id="member-code-text">ID: RLV-HUNTER-8821</p>
+    <!-- DASHBOARD CLIENT (SETELAH LOGIN) -->
+    <div id="adventure-dashboard" class="hidden space-y-8">
+      <!-- HEADER PROFIL -->
+      <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.25em] text-[#d9b573]">Verified Client Profile</span>
+          <h1 id="adv-client-name" class="font-luxury text-4xl text-[#f5efe6] mt-1">-</h1>
+          <p id="adv-client-phone" class="text-xs font-mono text-[#f0d7a3] mt-0.5">-</p>
+        </div>
+        <button onclick="logoutAdventureClient()" class="px-5 py-2.5 rounded-full btn-outline-gold text-xs uppercase tracking-[0.16em] self-start sm:self-auto">
+          Sign Out
+        </button>
+      </div>
+
+      <!-- MULTI-PACKAGE CARDS + QR CODE UNIK PER PAKET -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between border-b border-[#d9b573]/15 pb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Studio Access Passes</span>
+            <h2 class="font-luxury text-3xl text-[#f5efe6]">Active Packages &amp; QR Codes</h2>
+          </div>
+          <span class="text-xs text-[#a69b8d]">Each QR deducts from its own package only.</span>
+        </div>
+        <div id="adv-packages-grid" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- INPUT TINGGI & BERAT BADAN + HISTORI -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 luxury-surface rounded-2xl p-6 space-y-4 h-fit">
+          <h3 class="font-luxury text-2xl text-[#f0d7a3]">Log Height &amp; Weight</h3>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1">Height (cm)</label>
+            <input id="adv-height-input" type="number" step="0.1" min="100" max="230" placeholder="165" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-sm text-[#f5efe6]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1">Current Weight (kg)</label>
+            <input id="adv-weight-input" type="number" step="0.1" min="30" max="250" placeholder="60" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-sm text-[#f5efe6]" />
+          </div>
+          <button onclick="saveClientWeightLog()" class="w-full py-3 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+            Save Weight History
+          </button>
+        </div>
+
+        <div class="lg:col-span-8 luxury-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-luxury text-2xl text-[#f5efe6]">Weight History</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[460px]">
+              <thead>
+                <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                  <th class="p-3">Date (D/M/Y)</th>
+                  <th class="p-3">Height (cm)</th>
+                  <th class="p-3">Weight (kg)</th>
+                </tr>
+              </thead>
+              <tbody id="adv-weight-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="luxury-card rounded-2xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Post-Class Quest</span>
-          <span class="text-[11px] bg-[#d9b573]/15 border border-[#d9b573]/35 text-[#f0d7a3] px-2.5 py-0.5 rounded-full">Active Quest</span>
-        </div>
-        <h3 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Misi Nutrisi Hari Ini</h3>
-        <div id="nutrition-homework-box" class="p-4 rounded-xl bg-[#0e0c0a]/80 border border-[#d9b573]/20 text-sm text-[#e5dec9] leading-relaxed">
-          Selesaikan sesi pertama Anda atau scan QR kehadiran di studio untuk menerima PR Pola Makan personal dari instruktur.
+      <!-- RIWAYAT PEMBELIAN PAKET -->
+      <div class="luxury-card rounded-2xl p-6 space-y-4">
+        <h3 class="font-luxury text-2xl text-[#f5efe6]">Package Purchase History</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                <th class="p-3">Order Code</th>
+                <th class="p-3">Package</th>
+                <th class="p-3">Sessions</th>
+                <th class="p-3">Amount</th>
+                <th class="p-3">Date</th>
+              </tr>
+            </thead>
+            <tbody id="adv-orders-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -715,6 +654,36 @@
     </div>
   </div>
 
+<!-- ==================== CHECKOUT CLIENT DETAILS MODAL ==================== -->
+  <div id="checkout-client-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luxury-surface max-w-md w-full rounded-[2rem] p-6 sm:p-7 space-y-5 relative">
+      <button onclick="closeCheckoutClientModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6] text-lg">✕</button>
+      <div class="space-y-1.5">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Client Registration</span>
+        <h3 class="font-luxury text-3xl text-[#f5efe6]">Complete Your Details</h3>
+        <p class="text-xs text-[#c7bfb2] leading-relaxed">
+          Enter your full name and phone number before proceeding to payment. This saves your pass and unlocks slot booking &amp; Adventure Mode.
+        </p>
+      </div>
+
+      <div id="checkout-summary-box" class="p-3.5 rounded-xl bg-[#0e0c0a]/80 border border-[#d9b573]/20 text-xs text-[#f0d7a3] space-y-1"></div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1">Full Name</label>
+          <input id="checkout-full-name" type="text" placeholder="Your Full Name" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1">Phone Number</label>
+          <input id="checkout-phone" type="tel" placeholder="0812xxxxxxxx" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-sm text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <button onclick="saveClientAndCompleteCheckout()" class="w-full py-3.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
+          Save &amp; Continue to Payment →
+        </button>
+      </div>
+    </div>
+  </div>
+  
   <!-- ==================== FLOATING CENTER-BOTTOM GAMIFIED CART DOCK ==================== -->
   <div id="bottom-cart-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl luxury-surface cart-dock rounded-full px-5 py-3 flex items-center justify-between gap-4">
     <div class="flex items-center gap-3.5">
@@ -839,11 +808,28 @@
     }
 
     function handleBookSlotClick(scheduleId) {
-      const selected = classSchedulesList.find(s => s.id === scheduleId);
+      const selected = classSchedulesList.find(s => String(s.id) === String(scheduleId));
       if (!selected) return;
-      alert(`Selected: ${selected.class_name} (${formatDayAndDateEN(selected.session_date)} · ${selected.start_time}). Booking integration will be connected in the next step.`);
+      pendingBookingScheduleId = scheduleId;
+      document.getElementById("verify-choice-buttons").classList.remove("hidden");
+      document.getElementById("verify-form-box").classList.add("hidden");
+      document.getElementById("book-verify-modal").classList.remove("hidden");
     }
 
+    let pendingBookingScheduleId = null;
+    let activeClientSession = null;
+
+    function normalizePhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+      return digits;
+    }
+
+    function generateQrToken() {
+      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+      return `RLV-${Date.now().toString().slice(-5)}-${rand}`;
+    }
+    
     // ==================== STATE AWAL ====================
     const defaultData = {
       studioTitle: "TRANSFORM YOUR POSTURE.",
@@ -1119,6 +1105,7 @@ let classPackagesList = [];
         id: pkg.id,
         name: pkg.package_name,
         sessions: Number(pkg.sessions || 1),
+        pax_per_session: Number(pkg.pax_per_session || 1),
         price: Number(pkg.total_price || 0)
       });
       renderAll();
@@ -1129,40 +1116,310 @@ let classPackagesList = [];
     }
 
     // ==================== CHECKOUT (SIMPAN KE SUPABASE) ====================
-    async function checkoutWithMidtrans() {
-      if (state.cart.length === 0) {
-        alert("Keranjang masih kosong. Pilih paket kelas terlebih dahulu!");
+    function checkoutWithMidtrans() {
+      if (!state.cart.length) {
+        alert("Your cart is empty. Please select a class package first.");
         return;
       }
-      const totalAmount = state.cart.reduce((sum, item) => sum + Number(item.price), 0);
-      const totalSessions = state.cart.reduce((sum, item) => sum + Number(item.sessions), 0);
-      const pkgNames = state.cart.map(i => i.name).join(", ");
-      const orderId = "RLV-" + Date.now().toString().slice(-6);
+      const totalAmount = state.cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      const summaryLines = state.cart.map(i => `• ${i.name} (${i.sessions} sessions)`).join("<br>");
+      document.getElementById("checkout-summary-box").innerHTML =
+        `${summaryLines}<div class="pt-1 font-semibold text-[#f5efe6]">Total: ${formatIDR(totalAmount)}</div>`;
 
-      const confirmPay = confirm(
-        `[MIDTRANS SNAP PAYMENT GATEWAY]\n\nOrder ID: ${orderId}\nPaket: ${pkgNames}\nTotal Bayar: Rp ${totalAmount.toLocaleString("id-ID")}\n\nKlik OK untuk simulasi pembayaran berhasil.`
+      if (activeClientSession) {
+        document.getElementById("checkout-full-name").value = activeClientSession.full_name || "";
+        document.getElementById("checkout-phone").value = activeClientSession.phone_display || "";
+      }
+      document.getElementById("checkout-client-modal").classList.remove("hidden");
+    }
+
+    function closeBookVerifyModal() {
+      pendingBookingScheduleId = null;
+      document.getElementById("book-verify-modal").classList.add("hidden");
+    }
+
+    function showVerifyForm() {
+      document.getElementById("verify-choice-buttons").classList.add("hidden");
+      document.getElementById("verify-form-box").classList.remove("hidden");
+      if (activeClientSession) {
+        document.getElementById("verify-full-name").value = activeClientSession.full_name || "";
+        document.getElementById("verify-phone").value = activeClientSession.phone_display || "";
+      }
+    }
+
+    function goToPackagesFromBooking() {
+      closeBookVerifyModal();
+      navigateTo("class");
+    }
+
+    async function submitSlotVerification() {
+      const fullName = document.getElementById("verify-full-name").value.trim();
+      const phoneNorm = normalizePhone(document.getElementById("verify-phone").value.trim());
+      if (!fullName || !phoneNorm || !pendingBookingScheduleId) {
+        alert("Please enter your full name and phone number.");
+        return;
+      }
+
+      const { data, error } = await sb.rpc("rpc_book_class_slot", {
+        p_schedule_id: pendingBookingScheduleId,
+        p_full_name: fullName,
+        p_phone_norm: phoneNorm
+      });
+
+      if (error || !data?.ok) {
+        alert(error?.message || data?.error || "Verification failed. Please purchase a package first.");
+        return;
+      }
+
+      closeBookVerifyModal();
+      await loadClassSchedules();
+      if (activeClientSession && normalizePhone(activeClientSession.phone_display) === phoneNorm) {
+        await loadAdventurePortalData(activeClientSession.id);
+      }
+      alert(`Slot booked! Deducted 1 session from ${data.package_name} (Remaining: ${data.remaining_sessions}).`);
+    }
+
+    function closeCheckoutClientModal() {
+      document.getElementById("checkout-client-modal").classList.add("hidden");
+    }
+
+    async function upsertClientPackageWithReset(clientId, pkg) {
+      const { data: existing } = await sb
+        .from("client_packages")
+        .select("*")
+        .eq("client_id", clientId)
+        .eq("package_name", pkg.name)
+        .order("purchased_at", { ascending: false })
+        .limit(1);
+
+      const current = existing?.[0];
+      if (!current) {
+        const { data: inserted } = await sb.from("client_packages").insert({
+          client_id: clientId,
+          package_id: pkg.id || null,
+          package_name: pkg.name,
+          total_sessions: Number(pkg.sessions || 1),
+          remaining_sessions: Number(pkg.sessions || 1),
+          qr_token: generateQrToken(),
+          status: "active"
+        }).select().single();
+        return inserted;
+      }
+
+      if (Number(current.remaining_sessions) <= 0) {
+        const { data: resetRow } = await sb.from("client_packages").update({
+          total_sessions: Number(pkg.sessions || 1),
+          remaining_sessions: Number(pkg.sessions || 1),
+          qr_token: generateQrToken(),
+          status: "active",
+          reset_count: Number(current.reset_count || 0) + 1
+        }).eq("id", current.id).select().single();
+        return resetRow;
+      }
+
+      const { data: topupRow } = await sb.from("client_packages").update({
+        total_sessions: Number(current.total_sessions) + Number(pkg.sessions || 1),
+        remaining_sessions: Number(current.remaining_sessions) + Number(pkg.sessions || 1),
+        status: "active"
+      }).eq("id", current.id).select().single();
+      return topupRow;
+    }
+
+    async function saveClientAndCompleteCheckout() {
+      const fullName = document.getElementById("checkout-full-name").value.trim();
+      const phoneRaw = document.getElementById("checkout-phone").value.trim();
+      const phoneNorm = normalizePhone(phoneRaw);
+
+      if (!fullName || !phoneNorm) {
+        alert("Please enter your Full Name and Phone Number.");
+        return;
+      }
+
+      const totalAmount = state.cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      const orderCode = "RLV-" + Date.now().toString().slice(-6);
+
+      const okPay = confirm(
+        `[PAYMENT CONFIRMATION]\nOrder: ${orderCode}\nClient: ${fullName} (${phoneRaw})\nTotal: ${formatIDR(totalAmount)}\n\nClick OK to complete payment.`
+      );
+      if (!okPay) return;
+
+      const { data: clientRow, error: clientErr } = await sb
+        .from("clients")
+        .upsert({
+          full_name: fullName,
+          phone_normalized: phoneNorm,
+          phone_display: phoneRaw,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "phone_normalized" })
+        .select()
+        .single();
+
+      if (clientErr) {
+        alert("Failed to save client: " + clientErr.message);
+        return;
+      }
+
+      for (const item of state.cart) {
+        const cpRow = await upsertClientPackageWithReset(clientRow.id, item);
+        await sb.from("client_package_orders").insert({
+          client_id: clientRow.id,
+          client_package_id: cpRow?.id || null,
+          order_code: orderCode,
+          package_name: item.name,
+          sessions: Number(item.sessions || 1),
+          pax_per_session: Number(item.pax_per_session || 1),
+          amount_paid: Number(item.price || 0),
+          source: "checkout",
+          payment_status: "PAID"
+        });
+      }
+
+      state.cart = [];
+      renderAll();
+      closeCheckoutClientModal();
+
+      activeClientSession = clientRow;
+      localStorage.setItem("relieve_client_id", clientRow.id);
+      await loadAdventurePortalData(clientRow.id);
+      navigateTo("adventure");
+      alert("Payment successful! Your package pass & QR code are ready in Adventure Mode.");
+    }
+
+    async function loginAdventureClient() {
+      const fullName = document.getElementById("adv-login-name").value.trim();
+      const phoneNorm = normalizePhone(document.getElementById("adv-login-phone").value.trim());
+      if (!fullName || !phoneNorm) {
+        alert("Please enter Full Name and Phone Number.");
+        return;
+      }
+
+      const { data: clients, error } = await sb
+        .from("clients")
+        .select("*")
+        .eq("phone_normalized", phoneNorm);
+
+      const matched = (clients || []).find(
+        c => c.full_name.trim().toLowerCase() === fullName.toLowerCase()
       );
 
-      if (confirmPay) {
-        const newRemaining = state.member.remainingSessions + totalSessions;
-
-        await sb.from("transactions").insert({
-          order_id: orderId,
-          created_label: new Date().toLocaleString("id-ID"),
-          packages: pkgNames,
-          total: totalAmount,
-          status: "SETTLEMENT (PAID)"
-        });
-
-        await sb.from("member_profiles")
-          .update({ remaining_sessions: newRemaining, updated_at: new Date().toISOString() })
-          .eq("member_code", MEMBER_CODE);
-
-        state.cart = [];
-        await loadFromSupabase();
-        alert(`Pembayaran Berhasil! +${totalSessions} Sesi telah tersimpan di database Supabase.`);
-        navigateTo("adventure");
+      if (error || !matched) {
+        alert("No client record found. Please purchase a class package first.");
+        return;
       }
+
+      activeClientSession = matched;
+      localStorage.setItem("relieve_client_id", matched.id);
+      await loadAdventurePortalData(matched.id);
+    }
+
+    function logoutAdventureClient() {
+      activeClientSession = null;
+      localStorage.removeItem("relieve_client_id");
+      document.getElementById("adventure-dashboard").classList.add("hidden");
+      document.getElementById("adventure-login-gate").classList.remove("hidden");
+      document.getElementById("badge-sessions").textContent = "0";
+    }
+
+    async function restoreAdventureSession() {
+      const savedId = localStorage.getItem("relieve_client_id");
+      if (!savedId) return;
+      const { data: client } = await sb.from("clients").select("*").eq("id", savedId).single();
+      if (client) {
+        activeClientSession = client;
+        await loadAdventurePortalData(client.id);
+      }
+    }
+
+    async function loadAdventurePortalData(clientId) {
+      const [{ data: client }, { data: pkgs }, { data: logs }, { data: orders }] = await Promise.all([
+        sb.from("clients").select("*").eq("id", clientId).single(),
+        sb.from("client_packages").select("*").eq("client_id", clientId).order("purchased_at", { ascending: false }),
+        sb.from("client_weight_logs").select("*").eq("client_id", clientId).order("recorded_on", { ascending: false }).order("created_at", { ascending: false }),
+        sb.from("client_package_orders").select("*").eq("client_id", clientId).order("created_at", { ascending: false })
+      ]);
+
+      if (!client) {
+        logoutAdventureClient();
+        return;
+      }
+
+      activeClientSession = client;
+      document.getElementById("adventure-login-gate").classList.add("hidden");
+      document.getElementById("adventure-dashboard").classList.remove("hidden");
+
+      document.getElementById("adv-client-name").textContent = client.full_name;
+      document.getElementById("adv-client-phone").textContent = client.phone_display;
+      if (client.height_cm) document.getElementById("adv-height-input").value = client.height_cm;
+
+      const pkgList = pkgs || [];
+      const totalRemaining = pkgList.reduce((sum, p) => sum + Number(p.remaining_sessions || 0), 0);
+      document.getElementById("badge-sessions").textContent = totalRemaining;
+
+      const pkgGrid = document.getElementById("adv-packages-grid");
+      pkgGrid.innerHTML = pkgList.length ? pkgList.map(p => `
+        <div class="luxury-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#d9b573]">${p.status.toUpperCase()}</span>
+            <h4 class="font-luxury text-2xl text-[#f5efe6]">${p.package_name}</h4>
+            <p class="text-xs text-[#c7bfb2]">Remaining: <strong class="text-[#f0d7a3]">${p.remaining_sessions}</strong> / ${p.total_sessions} sessions</p>
+            <p class="text-[11px] font-mono text-[#a69b8d]">QR: ${p.qr_token}</p>
+          </div>
+          <div id="qr-box-${p.id}" class="bg-[#f5efe6] p-2.5 rounded-xl shrink-0"></div>
+        </div>
+      `).join("") : `<p class="text-xs text-[#a69b8d]">No packages found yet.</p>`;
+
+      pkgList.forEach(p => {
+        const el = document.getElementById(`qr-box-${p.id}`);
+        if (el && window.QRCode) {
+          el.innerHTML = "";
+          new QRCode(el, { text: p.qr_token, width: 96, height: 96 });
+        }
+      });
+
+      const weightTbody = document.getElementById("adv-weight-tbody");
+      weightTbody.innerHTML = (logs || []).length ? logs.map(l => {
+        const [y, m, d] = String(l.recorded_on).split("-");
+        return `
+          <tr>
+            <td class="p-3 font-mono text-[#f0d7a3]">${d}/${m}/${y}</td>
+            <td class="p-3 text-[#c7bfb2]">${l.height_cm} cm</td>
+            <td class="p-3 font-medium text-[#f5efe6]">${l.weight_kg} kg</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="3" class="p-4 text-center text-[#a69b8d]">No weight logs yet.</td></tr>`;
+
+      const ordersTbody = document.getElementById("adv-orders-tbody");
+      ordersTbody.innerHTML = (orders || []).length ? orders.map(o => `
+        <tr>
+          <td class="p-3 font-mono text-[#f0d7a3]">${o.order_code}</td>
+          <td class="p-3 text-[#f5efe6]">${o.package_name}</td>
+          <td class="p-3 text-[#c7bfb2]">${o.sessions}</td>
+          <td class="p-3 text-[#f0d7a3]">${formatIDR(o.amount_paid)}</td>
+          <td class="p-3 text-[#a69b8d]">${new Date(o.created_at).toLocaleDateString("id-ID")}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" class="p-4 text-center text-[#a69b8d]">No purchases yet.</td></tr>`;
+    }
+
+    async function saveClientWeightLog() {
+      if (!activeClientSession) return;
+      const height_cm = Number(document.getElementById("adv-height-input").value);
+      const weight_kg = Number(document.getElementById("adv-weight-input").value);
+      if (!height_cm || !weight_kg) {
+        alert("Please enter both height and weight.");
+        return;
+      }
+
+      await sb.from("clients").update({ height_cm, updated_at: new Date().toISOString() }).eq("id", activeClientSession.id);
+      await sb.from("client_weight_logs").insert({
+        client_id: activeClientSession.id,
+        height_cm,
+        weight_kg,
+        recorded_on: new Date().toISOString().slice(0, 10)
+      });
+
+      document.getElementById("adv-weight-input").value = "";
+      await loadAdventurePortalData(activeClientSession.id);
+      alert("Weight history saved.");
     }
 
     // ==================== ADVENTURE MODE: SELFIE & POSTURE ENGINE ====================
@@ -1336,5 +1593,32 @@ let classPackagesList = [];
     loadClassSchedules();
     loadClassPackages();
   </script>
+
+<div id="book-verify-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luxury-surface max-w-md w-full rounded-[2rem] p-6 sm:p-7 space-y-5 relative">
+      <button onclick="closeBookVerifyModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6]">✕</button>
+      <div class="space-y-1.5">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-[#d9b573]">Slot Verification</span>
+        <h3 class="font-luxury text-3xl text-[#f5efe6]">Reserve Your Slot</h3>
+        <p class="text-xs text-[#c7bfb2] leading-relaxed">
+          Have you already purchased a class package? If yes, enter your full name and phone number to verify. If not, please select a class package first.
+        </p>
+      </div>
+
+      <div id="verify-choice-buttons" class="grid grid-cols-2 gap-3">
+        <button onclick="showVerifyForm()" class="py-3 px-4 rounded-full btn-gold font-semibold text-xs">I Have a Package</button>
+        <button onclick="goToPackagesFromBooking()" class="py-3 px-4 rounded-full btn-outline-gold font-semibold text-xs">No Package Yet</button>
+      </div>
+
+      <div id="verify-form-box" class="hidden space-y-3 pt-2 border-t border-[#d9b573]/15">
+        <input id="verify-full-name" type="text" placeholder="Full Name" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-sm text-[#f5efe6]" />
+        <input id="verify-phone" type="tel" placeholder="Phone Number (e.g. 0812...)" class="w-full bg-[#171411] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-sm text-[#f5efe6]" />
+        <button onclick="submitSlotVerification()" class="w-full py-3 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+          Verify &amp; Book Slot
+        </button>
+      </div>
+    </div>
+  </div>
+  
 </body>
 </html>
