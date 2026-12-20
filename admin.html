@@ -276,7 +276,18 @@
         </div>
       </div>
     </section>
-
+    
+<!-- ==================== PANEL 3: STUDIO CONTENT (PLACEHOLDER) ==================== -->
+    <section id="panel-settings" class="hidden space-y-6">
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-2">
+        <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Coming Soon</span>
+        <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6]">Studio Content Manager</h2>
+        <p class="text-xs sm:text-sm text-[#a69b8d]">
+          Hero, media showcase, and instructor management will be connected here in the next step.
+        </p>
+      </div>
+    </section>
+    
   </main>
 
   <script>
@@ -287,19 +298,19 @@
     let adminSchedulesList = [];
     let adminPackagesList = [];
 
-    function switchAdminTab(tab) {
+  function switchAdminTab(tab) {
       ["schedule", "packages", "settings"].forEach(name => {
-        document.getElementById(`panel-${name}`).classList.add("hidden");
+        document.getElementById(`panel-${name}`)?.classList.add("hidden");
         const btn = document.getElementById(`tab-${name}`);
-        btn.classList.remove("tab-btn-active");
-        btn.classList.add("text-[#a69b8d]");
+        btn?.classList.remove("tab-btn-active");
+        btn?.classList.add("text-[#a69b8d]");
       });
-      document.getElementById(`panel-${tab}`).classList.remove("hidden");
+      document.getElementById(`panel-${tab}`)?.classList.remove("hidden");
       const activeBtn = document.getElementById(`tab-${tab}`);
-      activeBtn.classList.add("tab-btn-active");
-      activeBtn.classList.remove("text-[#a69b8d]");
+      activeBtn?.classList.add("tab-btn-active");
+      activeBtn?.classList.remove("text-[#a69b8d]");
     }
-
+    
     function formatDayAndDateEN(isoDateStr) {
       if (!isoDateStr) return "-";
       const [y, m, d] = isoDateStr.split("-").map(Number);
