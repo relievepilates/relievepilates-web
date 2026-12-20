@@ -116,7 +116,7 @@
         1. Class Schedule
       </button>
       <button onclick="switchAdminTab('packages')" id="tab-packages" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
-        2. Packages &amp; Instructors (Next)
+        2. Class Packages
       </button>
       <button onclick="switchAdminTab('settings')" id="tab-settings" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
         3. Studio Content (Next)
@@ -207,20 +207,74 @@
       </div>
     </section>
 
-    <!-- ==================== PANEL 2: PLACEHOLDER FOR NEXT STEP ==================== -->
-    <section id="panel-packages" class="hidden luxury-surface rounded-2xl p-8 text-center space-y-2">
-      <h2 class="font-luxury text-2xl text-[#f0d7a3]">Packages &amp; Instructors Manager</h2>
-      <p class="text-xs text-[#a69b8d] max-w-md mx-auto">
-        This tab is reserved for the next step so you can manage class packages, body goal archetypes, and instructor profiles from one place.
-      </p>
-    </section>
+<!-- ==================== PANEL 2: CLASS PACKAGES MANAGER ==================== -->
+    <section id="panel-packages" class="hidden space-y-8">
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-[#d9b573]/15 pb-4">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Package Catalog</span>
+          <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6] mt-0.5">
+            Add Class Package
+          </h2>
+        </div>
 
-    <!-- ==================== PANEL 3: PLACEHOLDER FOR NEXT STEP ==================== -->
-    <section id="panel-settings" class="hidden luxury-surface rounded-2xl p-8 text-center space-y-2">
-      <h2 class="font-luxury text-2xl text-[#f0d7a3]">Studio Content &amp; Gallery Manager</h2>
-      <p class="text-xs text-[#a69b8d] max-w-md mx-auto">
-        This tab is reserved for updating hero headlines, studio gallery photos, and contact details on the main website.
-      </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div class="lg:col-span-2">
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Package Name</label>
+            <input id="pkg-name" type="text" placeholder="Reformer Starter Pack" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Sessions</label>
+            <input id="pkg-sessions" type="number" value="4" min="1" max="200" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Pax / Session</label>
+            <input id="pkg-pax" type="number" value="1" min="1" max="20" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Total Price (IDR)</label>
+            <input id="pkg-total-price" type="number" placeholder="1200000" min="0" step="1000" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+
+          <div class="flex items-end">
+            <button onclick="createClassPackage()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+              + Add Package
+            </button>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-6">
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Short Note (Optional)</label>
+            <input id="pkg-desc" type="text" placeholder="Great for building consistency without pressure." class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-luxury text-2xl font-semibold text-[#f5efe6]">Active Class Packages</h2>
+          <button onclick="loadClassPackages()" class="px-3.5 py-1.5 rounded-full btn-outline-gold text-[11px] uppercase tracking-wider">
+            Refresh
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[780px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                <th class="p-3.5">Package Name</th>
+                <th class="p-3.5">Sessions</th>
+                <th class="p-3.5">Pax / Session</th>
+                <th class="p-3.5">Total Price</th>
+                <th class="p-3.5">Price / Session</th>
+                <th class="p-3.5 text-right">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="admin-packages-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -231,6 +285,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_gqpMcyOOiyvL45yw3d0HMg_z8Uz0U-U";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let adminSchedulesList = [];
+    let adminPackagesList = [];
 
     function switchAdminTab(tab) {
       ["schedule", "packages", "settings"].forEach(name => {
@@ -426,8 +481,149 @@
       await loadClassSchedules();
       alert("Class session updated!");
     }
+
+    function formatIDR(amount) {
+      return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
+    }
+
+    async function loadClassPackages() {
+      const tbody = document.getElementById("admin-packages-tbody");
+      if (!tbody) return;
+
+      const { data, error } = await sb
+        .from("class_packages")
+        .select("*")
+        .order("sessions", { ascending: true });
+
+      if (error) {
+        console.error("Supabase packages error:", error);
+        tbody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-rose-300">Failed to load <code>class_packages</code>: ${error.message}</td></tr>`;
+        return;
+      }
+
+      adminPackagesList = data || [];
+      if (!adminPackagesList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = adminPackagesList.map(pkg => {
+        const sessions = Math.max(1, Number(pkg.sessions || 1));
+        const pax = Math.max(1, Number(pkg.pax_per_session || 1));
+        const totalPrice = Number(pkg.total_price || 0);
+        const perSession = Math.round(totalPrice / sessions);
+
+        return `
+          <tr class="hover:bg-[#d9b573]/5 transition">
+            <td class="p-3.5 font-medium text-[#f5efe6]">${pkg.package_name}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${sessions}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${pax}</td>
+            <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(perSession)}</td>
+            <td class="p-3.5 text-right whitespace-nowrap space-x-2">
+              <button onclick="openEditPackageModal('${pkg.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
+                Edit
+              </button>
+              <button onclick="deleteClassPackage('${pkg.id}')" class="px-3 py-1 rounded-full border border-rose-400/35 text-rose-300 hover:bg-rose-500/10 text-[11px]">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function createClassPackage() {
+      const package_name = document.getElementById("pkg-name").value.trim();
+      const sessions = Math.max(1, Number(document.getElementById("pkg-sessions").value) || 1);
+      const pax_per_session = Math.max(1, Number(document.getElementById("pkg-pax").value) || 1);
+      const total_price = Math.max(0, Number(document.getElementById("pkg-total-price").value) || 0);
+      const description = document.getElementById("pkg-desc").value.trim();
+
+      if (!package_name || total_price <= 0) {
+        alert("Please fill in Package Name and a valid Total Price.");
+        return;
+      }
+
+      const { error } = await sb.from("class_packages").insert({
+        package_name,
+        sessions,
+        pax_per_session,
+        total_price,
+        description
+      });
+
+      if (error) {
+        alert("Failed to add package: " + error.message);
+        return;
+      }
+
+      document.getElementById("pkg-name").value = "";
+      document.getElementById("pkg-total-price").value = "";
+      document.getElementById("pkg-desc").value = "";
+
+      await loadClassPackages();
+      alert("Package added and live on the main site.");
+    }
+
+    function openEditPackageModal(id) {
+      const pkg = adminPackagesList.find(row => String(row.id) === String(id));
+      if (!pkg) return;
+
+      document.getElementById("edit-pkg-id").value = pkg.id;
+      document.getElementById("edit-pkg-name").value = pkg.package_name || "";
+      document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
+      document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
+      document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
+      document.getElementById("edit-pkg-desc").value = pkg.description || "";
+
+      document.getElementById("edit-package-modal").classList.remove("hidden");
+    }
+
+    function closeEditPackageModal() {
+      document.getElementById("edit-package-modal").classList.add("hidden");
+    }
+
+    async function saveClassPackageEdit() {
+      const id = document.getElementById("edit-pkg-id").value;
+      const package_name = document.getElementById("edit-pkg-name").value.trim();
+      const sessions = Math.max(1, Number(document.getElementById("edit-pkg-sessions").value) || 1);
+      const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
+      const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
+      const description = document.getElementById("edit-pkg-desc").value.trim();
+
+      if (!package_name || total_price <= 0) {
+        alert("Please fill in Package Name and a valid Total Price.");
+        return;
+      }
+
+      const { error } = await sb
+        .from("class_packages")
+        .update({ package_name, sessions, pax_per_session, total_price, description })
+        .eq("id", id);
+
+      if (error) {
+        alert("Failed to update package: " + error.message);
+        return;
+      }
+
+      closeEditPackageModal();
+      await loadClassPackages();
+      alert("Package updated.");
+    }
+
+    async function deleteClassPackage(id) {
+      if (!confirm("Delete this package?")) return;
+      const { error } = await sb.from("class_packages").delete().eq("id", id);
+      if (error) {
+        alert("Failed to delete package: " + error.message);
+        return;
+      }
+      await loadClassPackages();
+    }
     
     loadClassSchedules();
+    loadClassPackages();
   </script>
 
 <!-- ==================== EDIT CLASS SCHEDULE MODAL ==================== -->
@@ -487,5 +683,50 @@
     </div>
   </div>
 
+<!-- ==================== EDIT CLASS PACKAGE MODAL ==================== -->
+  <div id="edit-package-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luxury-surface max-w-xl w-full rounded-[2rem] p-6 sm:p-8 space-y-5 relative">
+      <button onclick="closeEditPackageModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6] text-lg">✕</button>
+      <div class="border-b border-[#d9b573]/15 pb-3">
+        <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Package Catalog</span>
+        <h3 class="font-luxury text-3xl font-semibold text-[#f5efe6] mt-0.5">Edit Class Package</h3>
+      </div>
+
+      <input type="hidden" id="edit-pkg-id" />
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Package Name</label>
+          <input id="edit-pkg-name" type="text" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Sessions</label>
+          <input id="edit-pkg-sessions" type="number" min="1" max="200" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Pax / Session</label>
+          <input id="edit-pkg-pax" type="number" min="1" max="20" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Total Price (IDR)</label>
+          <input id="edit-pkg-total-price" type="number" min="0" step="1000" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Short Note (Optional)</label>
+          <input id="edit-pkg-desc" type="text" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeEditPackageModal()" class="px-4 py-2.5 rounded-full btn-outline-gold text-xs uppercase tracking-[0.16em]">
+          Cancel
+        </button>
+        <button onclick="saveClassPackageEdit()" class="px-6 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+  
 </body>
 </html>
