@@ -395,7 +395,10 @@
       const activeBtn = document.getElementById(`tab-${tab}`);
       activeBtn?.classList.add("tab-btn-active");
       activeBtn?.classList.remove("text-[#a69b8d]");
-    }
+      if (tab === "clients") {
+        loadAdminClients();
+      }  
+  }
     
     function formatDayAndDateEN(isoDateStr) {
       if (!isoDateStr) return "-";
