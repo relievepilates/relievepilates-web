@@ -361,6 +361,72 @@
       await loadClassSchedules();
     }
 
+    function openEditScheduleModal(id) {
+      const item = adminSchedulesList.find(row => String(row.id) === String(id));
+      if (!item) return;
+
+      document.getElementById("edit-sched-id").value = item.id;
+      document.getElementById("edit-sched-date").value = item.session_date || "";
+      document.getElementById("edit-sched-time").value = item.start_time || "";
+      document.getElementById("edit-sched-duration").value = item.duration_mins ?? 55;
+      document.getElementById("edit-sched-name").value = item.class_name || "";
+      document.getElementById("edit-sched-instructor").value = item.instructor || "";
+      document.getElementById("edit-sched-focus").value = item.focus_area || "";
+      document.getElementById("edit-sched-total-slots").value = item.total_slots ?? 12;
+      document.getElementById("edit-sched-booked-slots").value = item.booked_slots ?? 0;
+
+      document.getElementById("edit-schedule-modal").classList.remove("hidden");
+    }
+
+    function closeEditScheduleModal() {
+      document.getElementById("edit-schedule-modal").classList.add("hidden");
+    }
+
+    async function saveClassScheduleEdit() {
+      const id = document.getElementById("edit-sched-id").value;
+      const session_date = document.getElementById("edit-sched-date").value;
+      const start_time = document.getElementById("edit-sched-time").value.trim();
+      const duration_mins = Number(document.getElementById("edit-sched-duration").value) || 55;
+      const class_name = document.getElementById("edit-sched-name").value.trim();
+      const instructor = document.getElementById("edit-sched-instructor").value.trim();
+      const focus_area = document.getElementById("edit-sched-focus").value.trim();
+      const total_slots = Number(document.getElementById("edit-sched-total-slots").value) || 1;
+      const booked_slots = Math.max(0, Number(document.getElementById("edit-sched-booked-slots").value) || 0);
+
+      if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
+        alert("Please complete Date, Time, Class Name, Instructor, and Difficulty/Level.");
+        return;
+      }
+
+      if (booked_slots > total_slots) {
+        alert("Booked Slots cannot exceed Total Slots.");
+        return;
+      }
+
+      const { error } = await sb
+        .from("class_schedules")
+        .update({
+          session_date,
+          start_time,
+          duration_mins,
+          class_name,
+          instructor,
+          focus_area,
+          total_slots,
+          booked_slots
+        })
+        .eq("id", id);
+
+      if (error) {
+        alert("Failed to update schedule: " + error.message);
+        return;
+      }
+
+      closeEditScheduleModal();
+      await loadClassSchedules();
+      alert("Class session updated!");
+    }
+    
     loadClassSchedules();
   </script>
 
