@@ -241,6 +241,11 @@
             <input id="pkg-total-price" type="number" placeholder="1200000" min="0" step="1000" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
           </div>
 
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until</label>
+            <input id="pkg-valid-until" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+          </div>
+          
           <div class="flex items-end">
             <button onclick="createClassPackage()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
               + Add Package
@@ -271,6 +276,7 @@
                 <th class="p-3.5">Pax / Session</th>
                 <th class="p-3.5">Total Price</th>
                 <th class="p-3.5">Price / Session</th>
+                <th class="p-3.5">Valid Until</th>
                 <th class="p-3.5 text-right">Manage</th>
               </tr>
             </thead>
@@ -281,13 +287,32 @@
     </section>
     
 <!-- ==================== PANEL 3: STUDIO CONTENT (PLACEHOLDER) ==================== -->
-    <section id="panel-settings" class="hidden space-y-6">
-      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-2">
-        <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Coming Soon</span>
-        <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6]">Studio Content Manager</h2>
-        <p class="text-xs sm:text-sm text-[#a69b8d]">
-          Hero, media showcase, and instructor management will be connected here in the next step.
-        </p>
+<section id="panel-settings" class="hidden space-y-6">
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[#d9b573]/15 pb-4">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Studio Content &amp; Rewards</span>
+          <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6] mt-0.5">Loyalty Card Milestone Rewards</h2>
+          <p class="text-xs sm:text-sm text-[#a69b8d] mt-1">
+            Set the reward labels shown on the 5th and 10th stamp circles in Adventure Mode.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">5th Stamp Reward</label>
+            <input id="loyalty-reward-5" type="text" placeholder="Free Grip Socks / Wellness Shot" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">10th Stamp Reward</label>
+            <input id="loyalty-reward-10" type="text" placeholder="1 Complimentary Reformer Class" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveLoyaltySettings()" class="px-6 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+            Save Loyalty Rewards
+          </button>
+        </div>
       </div>
     </section>
 
@@ -397,8 +422,48 @@
       activeBtn?.classList.remove("text-[#a69b8d]");
       if (tab === "clients") {
         loadAdminClients();
+        loadLoyaltySettings();
       }  
   }
+
+    async function loadLoyaltySettings() {
+      const { data, error } = await sb
+        .from("loyalty_settings")
+        .select("reward_5_title, reward_10_title")
+        .eq("id", 1)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Failed to load loyalty_settings:", error);
+        return;
+      }
+
+      const r5 = document.getElementById("loyalty-reward-5");
+      const r10 = document.getElementById("loyalty-reward-10");
+      if (r5) r5.value = data?.reward_5_title || "Free Grip Socks / Wellness Shot";
+      if (r10) r10.value = data?.reward_10_title || "1 Complimentary Reformer Class";
+    }
+
+    async function saveLoyaltySettings() {
+      const reward_5_title = document.getElementById("loyalty-reward-5").value.trim() || "Free Grip Socks / Wellness Shot";
+      const reward_10_title = document.getElementById("loyalty-reward-10").value.trim() || "1 Complimentary Reformer Class";
+
+      const { error } = await sb
+        .from("loyalty_settings")
+        .upsert({
+          id: 1,
+          reward_5_title,
+          reward_10_title,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "id" });
+
+      if (error) {
+        alert("Failed to save loyalty rewards: " + error.message);
+        return;
+      }
+
+      alert("Loyalty card rewards saved.");
+    }
     
     function formatDayAndDateEN(isoDateStr) {
       if (!isoDateStr) return "-";
@@ -597,13 +662,13 @@
 
       if (error) {
         console.error("Supabase packages error:", error);
-        tbody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-rose-300">Failed to load <code>class_packages</code>: ${error.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-5 text-center text-rose-300">Failed to load <code>class_packages</code>: ${error.message}</td></tr>`;
         return;
       }
 
       adminPackagesList = data || [];
       if (!adminPackagesList.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
         return;
       }
 
@@ -612,6 +677,7 @@
         const pax = Math.max(1, Number(pkg.pax_per_session || 1));
         const totalPrice = Number(pkg.total_price || 0);
         const perSession = Math.round(totalPrice / sessions);
+        const validUntilLabel = pkg.valid_until ? formatDayAndDateEN(pkg.valid_until) : "No expiry";
 
         return `
           <tr class="hover:bg-[#d9b573]/5 transition">
@@ -620,6 +686,7 @@
             <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${pax}</td>
             <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
             <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(perSession)}</td>
+            <td class="p-3.5 text-[#c7bfb2] whitespace-nowrap">${validUntilLabel}</td>
             <td class="p-3.5 text-right whitespace-nowrap space-x-2">
               <button onclick="openEditPackageModal('${pkg.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
                 Edit
@@ -639,6 +706,7 @@
       const pax_per_session = Math.max(1, Number(document.getElementById("pkg-pax").value) || 1);
       const total_price = Math.max(0, Number(document.getElementById("pkg-total-price").value) || 0);
       const description = document.getElementById("pkg-desc").value.trim();
+      const valid_until = document.getElementById("pkg-valid-until").value || null;
 
       if (!package_name || total_price <= 0) {
         alert("Please fill in Package Name and a valid Total Price.");
@@ -650,6 +718,7 @@
         sessions,
         pax_per_session,
         total_price,
+        valid_until,
         description
       });
 
@@ -661,6 +730,7 @@
       document.getElementById("pkg-name").value = "";
       document.getElementById("pkg-total-price").value = "";
       document.getElementById("pkg-desc").value = "";
+      document.getElementById("pkg-valid-until").value = "";
 
       await loadClassPackages();
       alert("Package added and live on the main site.");
@@ -675,6 +745,7 @@
       document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
       document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
       document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
+      document.getElementById("edit-pkg-valid-until").value = pkg.valid_until || "";
       document.getElementById("edit-pkg-desc").value = pkg.description || "";
 
       document.getElementById("edit-package-modal").classList.remove("hidden");
@@ -690,6 +761,7 @@
       const sessions = Math.max(1, Number(document.getElementById("edit-pkg-sessions").value) || 1);
       const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
       const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
+      const valid_until = document.getElementById("edit-pkg-valid-until").value || null;
       const description = document.getElementById("edit-pkg-desc").value.trim();
 
       if (!package_name || total_price <= 0) {
@@ -699,7 +771,7 @@
 
       const { error } = await sb
         .from("class_packages")
-        .update({ package_name, sessions, pax_per_session, total_price, description })
+        .update({ package_name, sessions, pax_per_session, total_price, valid_until, description })
         .eq("id", id);
 
       if (error) {
@@ -770,7 +842,10 @@ let adminClientsList = [];
         const pkgs = adminClientPackagesList.filter(p => p.client_id === c.id);
         return `
           <tr class="hover:bg-[#d9b573]/5">
-            <td class="p-3.5 font-medium text-[#f5efe6]">${c.full_name}</td>
+            <td class="p-3.5 font-medium text-[#f5efe6]">
+              <div>${c.full_name}</div>
+              <div class="text-[11px] text-[#d9b573] mt-0.5">Stamps: ${Number(c.loyalty_stamps || 0)} / 10</div>
+            </td>
             <td class="p-3.5 font-mono text-[#f0d7a3]">${c.phone_display}</td>
             <td class="p-3.5 space-y-1">
               ${pkgs.length ? pkgs.map(p => `<div>${p.package_name}: <strong class="text-[#f0d7a3]">${p.remaining_sessions}/${p.total_sessions}</strong></div>`).join("") : '<span class="text-[#a69b8d]">No package</span>'}
@@ -932,6 +1007,7 @@ let adminClientsList = [];
     loadClassSchedules();
     loadClassPackages();
     loadAdminClients();
+    loadLoyaltySettings();
   </script>
 
 <!-- ==================== EDIT CLASS SCHEDULE MODAL ==================== -->
@@ -1020,8 +1096,8 @@ let adminClientsList = [];
           <input id="edit-pkg-total-price" type="number" min="0" step="1000" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs text-[#a69b8d] mb-1.5">Short Note (Optional)</label>
-          <input id="edit-pkg-desc" type="text" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until</label>
+          <input id="edit-pkg-valid-until" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
       </div>
 
