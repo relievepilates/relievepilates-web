@@ -141,7 +141,10 @@
       writing-mode: vertical-rl;
       transform: rotate(180deg);
     }
-
+    .relieve-stamp-mark {
+      filter: drop-shadow(0 0 8px rgba(217, 181, 115, 0.45)) contrast(1.25);
+      transform: rotate(-12deg) scale(1.08);
+    }
     input, textarea {
       color-scheme: dark;
     }
@@ -150,40 +153,40 @@
 <body class="min-h-screen pb-28 selection:bg-[#d9b573]/30 selection:text-[#f5efe6]">
 
   <!-- ==================== TOP NAVIGATION (EDITORIAL LUXURY) ==================== -->
-  <nav class="sticky top-0 z-40 border-b border-[#d9b573]/15 bg-[#0d0b09]/80 backdrop-blur-xl">
+<nav class="sticky top-0 z-40 border-b border-[#d9b573]/15 bg-[#0d0b09]/80 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-3">
 
       <!-- BRAND LOGO -->
-      <button onclick="navigateTo('studio')" class="flex items-center text-left group focus:outline-none py-0.5 mr-3 sm:mr-6">
-        <div class="h-11 sm:h-12 w-28 sm:w-36 flex items-center justify-start overflow-visible">
+      <button type="button" onclick="navigateTo('studio')" class="relative z-0 flex items-center text-left group focus:outline-none py-0.5 mr-3 sm:mr-6 shrink-0">
+        <div class="h-11 sm:h-12 w-24 sm:w-32 flex items-center justify-start overflow-hidden">
           <img
             src="LOGO White no BG.png"
             alt="Relieve Pilates"
-            class="h-full w-auto max-w-none object-contain origin-left scale-[2.7] sm:scale-[3.1] translate-x-0 translate-y-3.2 mix-blend-screen brightness-110 contrast-110 group-hover:brightness-125 transition duration-300"
+            class="pointer-events-none h-full w-auto max-w-none object-contain origin-left scale-[2.5] sm:scale-[3.0] translate-x-0 translate-y-2 mix-blend-screen brightness-110 contrast-110 group-hover:brightness-125 transition duration-300"
           />
         </div>
       </button>
 
       <!-- CENTER SUBMENU: STUDIO, CLASS, ADVENTURE MODE, CONTACT US -->
-      <div class="flex items-center gap-4 sm:gap-6 text-[10px] sm:text-[11px] font-medium tracking-[0.18em] uppercase">
-        <button onclick="navigateTo('studio')" id="nav-studio" class="nav-link-active text-[#f5efe6] hover:text-[#f0d7a3] transition py-0.5">
+      <div class="relative z-20 touch-manipulation flex items-center gap-4 sm:gap-6 text-[10px] sm:text-[11px] font-medium tracking-[0.18em] uppercase">
+        <button type="button" onclick="navigateTo('studio')" id="nav-studio" class="nav-link-active text-[#f5efe6] hover:text-[#f0d7a3] transition py-1">
           STUDIO
         </button>
-        <button onclick="navigateTo('class')" id="nav-class" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-0.5">
+        <button type="button" onclick="navigateTo('class')" id="nav-class" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1">
           CLASS
         </button>
-        <button onclick="navigateTo('adventure')" id="nav-adventure" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-0.5 flex items-center gap-1.5">
+        <button type="button" onclick="navigateTo('adventure')" id="nav-adventure" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1 flex items-center gap-1.5">
           <span>ADVENTURE MODE</span>
           <span id="badge-sessions" class="bg-[#d9b573] text-[#14100b] text-[9px] font-bold px-1.5 py-0.5 rounded-full tracking-normal leading-none">0</span>
         </button>
-        <button onclick="navigateTo('contact')" id="nav-contact" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-0.5">
+        <button type="button" onclick="navigateTo('contact')" id="nav-contact" class="text-[#a69b8d] hover:text-[#f0d7a3] transition py-1">
           CONTACT US
         </button>
       </div>
 
       <!-- RIGHT CTA PILL -->
       <div class="hidden md:flex items-center gap-3">
-        <button onclick="navigateTo('class')" class="pl-3.5 pr-1 py-1 rounded-full border border-[#d9b573]/40 bg-[#1a1510]/80 hover:border-[#f0d7a3] transition flex items-center gap-2.5 text-[10px] uppercase tracking-[0.16em] text-[#f5efe6]">
+        <button type="button" onclick="navigateTo('class')" class="pl-3.5 pr-1 py-1 rounded-full border border-[#d9b573]/40 bg-[#1a1510]/80 hover:border-[#f0d7a3] transition flex items-center gap-2.5 text-[10px] uppercase tracking-[0.16em] text-[#f5efe6]">
           <span>Book a Session</span>
           <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#e5c484] to-[#b88b44] text-[#14100b] flex items-center justify-center font-bold text-[11px]">
             ›
@@ -397,20 +400,29 @@
         </p>
       </div>
 
-      <div class="luxury-surface rounded-2xl overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm min-w-[780px]">
-          <thead>
-            <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-[11px] uppercase tracking-[0.18em]">
-              <th class="p-4 sm:p-5 font-medium">Package Name</th>
-              <th class="p-4 sm:p-5 font-medium">Sessions</th>
-              <th class="p-4 sm:p-5 font-medium">Pax / Session</th>
-              <th class="p-4 sm:p-5 font-medium">Total Price</th>
-              <th class="p-4 sm:p-5 font-medium">Price / Session</th>
-              <th class="p-4 sm:p-5 font-medium text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody id="class-packages-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
-        </table>
+    <div class="md:hidden text-[11px] text-[#f0d7a3]/90 flex items-center justify-between px-1">
+        <span>Swipe horizontally to view price &amp; validity</span>
+        <span>→</span>
+      </div>
+
+      <div class="relative">
+        <div class="luxury-surface rounded-2xl overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm min-w-[880px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] text-[11px] uppercase tracking-[0.18em]">
+                <th class="p-4 sm:p-5 font-medium">Package Name</th>
+                <th class="p-4 sm:p-5 font-medium">Sessions</th>
+                <th class="p-4 sm:p-5 font-medium">Pax / Session</th>
+                <th class="p-4 sm:p-5 font-medium">Total Price</th>
+                <th class="p-4 sm:p-5 font-medium">Price / Session</th>
+                <th class="p-4 sm:p-5 font-medium">Valid Until</th>
+                <th class="p-4 sm:p-5 font-medium text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="class-packages-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
+        </div>
+        <div class="pointer-events-none md:hidden absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#110e0b] to-transparent rounded-r-2xl"></div>
       </div>
     </section>
 
@@ -431,6 +443,11 @@
         </p>
       </div>
 
+      <div class="md:hidden text-[11px] text-[#f0d7a3]/90 flex items-center justify-between px-1">
+        <span>Swipe horizontally to view detail &amp; validity</span>
+        <span>→</span>
+      </div>
+      
       <div class="luxury-surface rounded-2xl overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm min-w-[820px]">
           <thead>
@@ -516,6 +533,44 @@
         <div id="adv-packages-grid" class="grid md:grid-cols-2 gap-6"></div>
       </div>
 
+<!-- BOOKED CLASS SLOTS -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#d9b573]/15 pb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Upcoming Reservations</span>
+            <h2 class="font-luxury text-3xl text-[#f5efe6]">Booked Class Slots</h2>
+          </div>
+          <span class="text-xs text-[#a69b8d]">Free cancellation up to 12 hours before class start time.</span>
+        </div>
+        <div id="adv-bookings-list" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- LOYALTY CARD (10 STAMPS) -->
+      <div class="luxury-surface rounded-[2rem] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#d9b573]/15 pb-5">
+          <div class="space-y-1.5">
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Relieve Rewards</span>
+            <h2 class="font-luxury text-3xl sm:text-4xl text-[#f5efe6]">Loyalty Stamp Card</h2>
+            <p class="text-xs sm:text-sm text-[#c7bfb2] max-w-2xl leading-relaxed">
+              Every <strong>1 completed session</strong> earns <strong>1 stamp</strong>. Stamps are stamped automatically by the system after any package QR code is scanned at the studio.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span id="loyalty-stamp-counter" class="px-4 py-2 rounded-full border border-[#d9b573]/35 bg-[#d9b573]/10 text-xs font-mono text-[#f0d7a3]">
+              0 / 10 Stamps
+            </span>
+            <button id="btn-claim-loyalty" onclick="openLoyaltyClaimModal()" class="hidden px-5 py-2.5 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
+              Claim Reward
+            </button>
+            <button id="btn-reset-loyalty" onclick="resetLoyaltyCard()" class="hidden px-5 py-2.5 rounded-full btn-outline-gold font-semibold text-xs uppercase tracking-[0.16em]">
+              Reset Loyalty Card
+            </button>
+          </div>
+        </div>
+
+        <div id="loyalty-circles-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-4"></div>
+      </div>
+      
       <!-- INPUT TINGGI & BERAT BADAN + HISTORI -->
       <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 luxury-surface rounded-2xl p-6 space-y-4 h-fit">
@@ -1030,7 +1085,7 @@ let classPackagesList = [];
 
       if (error) {
         console.error("Failed to load class_packages:", error);
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-300 text-xs">Failed to load class packages.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-rose-300 text-xs">Failed to load class packages.</td></tr>`;
         return;
       }
 
@@ -1043,7 +1098,7 @@ let classPackagesList = [];
       if (!tbody) return;
 
       if (!classPackagesList.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#a69b8d] text-xs">No class packages available right now.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-[#a69b8d] text-xs">No class packages available right now.</td></tr>`;
         return;
       }
 
@@ -1052,6 +1107,7 @@ let classPackagesList = [];
         const pax = Math.max(1, Number(pkg.pax_per_session || 1));
         const totalPrice = Number(pkg.total_price || 0);
         const pricePerSession = Math.round(totalPrice / sessions);
+        const validLabel = pkg.valid_until ? formatDayAndDateEN(pkg.valid_until) : "No expiry";
 
         return `
           <tr class="hover:bg-[#d9b573]/5 transition">
@@ -1063,6 +1119,7 @@ let classPackagesList = [];
             <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${pax} pax</td>
             <td class="p-4 sm:p-5 font-medium text-[#f0d7a3] whitespace-nowrap">${formatIDR(totalPrice)}</td>
             <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${formatIDR(pricePerSession)}</td>
+            <td class="p-4 sm:p-5 text-[#c7bfb2] whitespace-nowrap">${validLabel}</td>
             <td class="p-4 sm:p-5 text-right whitespace-nowrap">
               <button onclick="addPackageToCart('${pkg.id}', event)" class="px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold btn-outline-gold">
                 Select Package
@@ -1099,6 +1156,7 @@ let classPackagesList = [];
         sessions: Number(pkg.sessions || 1),
         pax_per_session: Number(pkg.pax_per_session || 1),
         price: Number(pkg.total_price || 0)
+        valid_until: pkg.valid_until || null
       });
       renderAll();
     }
@@ -1148,7 +1206,7 @@ let classPackagesList = [];
       const fullName = document.getElementById("verify-full-name").value.trim();
       const phoneNorm = normalizePhone(document.getElementById("verify-phone").value.trim());
       if (!fullName || !phoneNorm || !pendingBookingScheduleId) {
-        alert("Please enter your full name and phone number.");
+          alert(`Slot booked for ${data.package_name}! Remaining sessions will be deducted when your QR code is scanned at the studio.`);
         return;
       }
 
@@ -1193,6 +1251,7 @@ let classPackagesList = [];
           total_sessions: Number(pkg.sessions || 1),
           remaining_sessions: Number(pkg.sessions || 1),
           qr_token: generateQrToken(),
+          valid_until: pkg.valid_until || null,
           status: "active"
         }).select().single();
         return inserted;
@@ -1322,12 +1381,25 @@ let classPackagesList = [];
       }
     }
 
-    async function loadAdventurePortalData(clientId) {
-      const [{ data: client }, { data: pkgs }, { data: logs }, { data: orders }] = await Promise.all([
+async function loadAdventurePortalData(clientId) {
+      const [
+        { data: client },
+        { data: pkgs },
+        { data: logs },
+        { data: orders },
+        { data: bookings },
+        { data: loyaltyRow }
+      ] = await Promise.all([
         sb.from("clients").select("*").eq("id", clientId).single(),
         sb.from("client_packages").select("*").eq("client_id", clientId).order("purchased_at", { ascending: false }),
         sb.from("client_weight_logs").select("*").eq("client_id", clientId).order("recorded_on", { ascending: false }).order("created_at", { ascending: false }),
-        sb.from("client_package_orders").select("*").eq("client_id", clientId).order("created_at", { ascending: false })
+        sb.from("client_package_orders").select("*").eq("client_id", clientId).order("created_at", { ascending: false }),
+        sb.from("class_bookings")
+          .select("id, schedule_id, status, booked_at, class_schedules(id, session_date, start_time, duration_mins, class_name, instructor)")
+          .eq("client_id", clientId)
+          .eq("status", "booked")
+          .order("booked_at", { ascending: false }),
+        sb.from("loyalty_settings").select("reward_5_title, reward_10_title").eq("id", 1).maybeSingle()
       ]);
 
       if (!client) {
@@ -1343,22 +1415,27 @@ let classPackagesList = [];
       document.getElementById("adv-client-phone").textContent = client.phone_display;
       if (client.height_cm) document.getElementById("adv-height-input").value = client.height_cm;
 
+      // 1. Active Packages + QR + Valid Until
       const pkgList = pkgs || [];
       const totalRemaining = pkgList.reduce((sum, p) => sum + Number(p.remaining_sessions || 0), 0);
       document.getElementById("badge-sessions").textContent = totalRemaining;
 
       const pkgGrid = document.getElementById("adv-packages-grid");
-      pkgGrid.innerHTML = pkgList.length ? pkgList.map(p => `
-        <div class="luxury-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div class="space-y-1.5">
-            <span class="text-[10px] uppercase tracking-[0.2em] text-[#d9b573]">${p.status.toUpperCase()}</span>
-            <h4 class="font-luxury text-2xl text-[#f5efe6]">${p.package_name}</h4>
-            <p class="text-xs text-[#c7bfb2]">Remaining: <strong class="text-[#f0d7a3]">${p.remaining_sessions}</strong> / ${p.total_sessions} sessions</p>
-            <p class="text-[11px] font-mono text-[#a69b8d]">QR: ${p.qr_token}</p>
+      pkgGrid.innerHTML = pkgList.length ? pkgList.map(p => {
+        const validLabel = p.valid_until ? formatDayAndDateEN(p.valid_until) : "No expiry";
+        return `
+          <div class="luxury-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="space-y-1.5">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-[#d9b573]">${p.status.toUpperCase()}</span>
+              <h4 class="font-luxury text-2xl text-[#f5efe6]">${p.package_name}</h4>
+              <p class="text-xs text-[#c7bfb2]">Remaining: <strong class="text-[#f0d7a3]">${p.remaining_sessions}</strong> / ${p.total_sessions} sessions</p>
+              <p class="text-xs text-[#f0d7a3]/90">Valid until: <strong>${validLabel}</strong></p>
+              <p class="text-[11px] font-mono text-[#a69b8d]">QR: ${p.qr_token}</p>
+            </div>
+            <div id="qr-box-${p.id}" class="bg-[#f5efe6] p-2.5 rounded-xl shrink-0"></div>
           </div>
-          <div id="qr-box-${p.id}" class="bg-[#f5efe6] p-2.5 rounded-xl shrink-0"></div>
-        </div>
-      `).join("") : `<p class="text-xs text-[#a69b8d]">No packages found yet.</p>`;
+        `;
+      }).join("") : `<p class="text-xs text-[#a69b8d]">No packages found yet.</p>`;
 
       pkgList.forEach(p => {
         const el = document.getElementById(`qr-box-${p.id}`);
@@ -1368,6 +1445,48 @@ let classPackagesList = [];
         }
       });
 
+      // 2. Booked Class Slots + Cancel >= 12 Hours
+      const bookingsBox = document.getElementById("adv-bookings-list");
+      const bookingList = bookings || [];
+      if (bookingsBox) {
+        bookingsBox.innerHTML = bookingList.length ? bookingList.map(b => {
+          const sched = b.class_schedules || {};
+          const dt = parseSessionDateTime(sched.session_date, sched.start_time);
+          const hoursLeft = dt ? (dt.getTime() - Date.now()) / (1000 * 60 * 60) : 0;
+          const canCancel = hoursLeft >= 12;
+
+          return `
+            <div class="luxury-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-[#d9b573]">Booked Slot</span>
+                <h4 class="font-luxury text-2xl text-[#f5efe6]">${sched.class_name || "Pilates Class"}</h4>
+                <p class="text-xs text-[#f0d7a3] font-mono">
+                  ${formatDayAndDateEN(sched.session_date)} · ${sched.start_time || "-"} (${sched.duration_mins || 60} mins)
+                </p>
+                <p class="text-xs text-[#a69b8d]">Instructor: ${sched.instructor || "-"}</p>
+              </div>
+              <button
+                type="button"
+                ${canCancel ? `onclick="cancelBookedSlot('${b.id}', '${b.schedule_id}')"` : "disabled"}
+                class="px-4 py-2.5 rounded-full text-[11px] uppercase tracking-[0.15em] font-semibold shrink-0 ${
+                  canCancel
+                    ? "btn-outline-gold"
+                    : "border border-white/15 bg-white/5 text-[#a69b8d]/50 cursor-not-allowed opacity-50"
+                }"
+              >
+                ${canCancel ? "Cancel Booking" : "Locked (<12h)"}
+              </button>
+            </div>
+          `;
+        }).join("") : `<div class="luxury-card rounded-2xl p-5 text-xs text-[#a69b8d]">No upcoming booked slots.</div>`;
+      }
+
+      // 3. Loyalty Card (10 Stamps)
+      if (typeof renderLoyaltyCard === "function") {
+        renderLoyaltyCard(client, loyaltyRow);
+      }
+
+      // 4. Weight History
       const weightTbody = document.getElementById("adv-weight-tbody");
       weightTbody.innerHTML = (logs || []).length ? logs.map(l => {
         const [y, m, d] = String(l.recorded_on).split("-");
@@ -1380,6 +1499,7 @@ let classPackagesList = [];
         `;
       }).join("") : `<tr><td colspan="3" class="p-4 text-center text-[#a69b8d]">No weight logs yet.</td></tr>`;
 
+      // 5. Purchase History
       const ordersTbody = document.getElementById("adv-orders-tbody");
       ordersTbody.innerHTML = (orders || []).length ? orders.map(o => `
         <tr>
@@ -1391,6 +1511,134 @@ let classPackagesList = [];
         </tr>
       `).join("") : `<tr><td colspan="5" class="p-4 text-center text-[#a69b8d]">No purchases yet.</td></tr>`;
     }
+
+  function parseSessionDateTime(sessionDate, startTime) {
+  if (!sessionDate) return null;
+  const [y, m, d] = String(sessionDate).split("-").map(Number);
+  let hours = 0, minutes = 0;
+  const raw = String(startTime || "").trim();
+  const ampmMatch = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  const hmMatch = raw.match(/^(\d{1,2}):(\d{2})$/);
+  if (ampmMatch) {
+    hours = Number(ampmMatch[1]) % 12;
+    minutes = Number(ampmMatch[2]);
+    if (ampmMatch[3].toUpperCase() === "PM") hours += 12;
+  } else if (hmMatch) {
+    hours = Number(hmMatch[1]);
+    minutes = Number(hmMatch[2]);
+  }
+  return new Date(y, (m || 1) - 1, d || 1, hours, minutes, 0, 0);
+}
+
+async function cancelBookedSlot(bookingId, scheduleId) {
+  if (!activeClientSession) return;
+  if (!confirm("Cancel this class booking? This slot will be released back to the schedule.")) return;
+
+  const { data: booking } = await sb
+    .from("class_bookings")
+    .select("id, status, class_schedules(session_date, start_time)")
+    .eq("id", bookingId)
+    .single();
+
+  const dt = parseSessionDateTime(booking?.class_schedules?.session_date, booking?.class_schedules?.start_time);
+  if (dt) {
+    const hoursLeft = (dt.getTime() - Date.now()) / (1000 * 60 * 60);
+    if (hoursLeft < 12) {
+      alert("Cancellation is locked within 12 hours of class start time.");
+      return;
+    }
+  }
+
+  const { error: updErr } = await sb
+    .from("class_bookings")
+    .update({ status: "cancelled", cancelled_at: new Date().toISOString() })
+    .eq("id", bookingId)
+    .eq("status", "booked");
+
+  if (updErr) {
+    alert("Failed to cancel booking: " + updErr.message);
+    return;
+  }
+
+  const { data: sched } = await sb.from("class_schedules").select("booked_slots").eq("id", scheduleId).single();
+  if (sched) {
+    await sb.from("class_schedules")
+      .update({ booked_slots: Math.max(0, Number(sched.booked_slots || 0) - 1) })
+      .eq("id", scheduleId);
+  }
+
+  await loadClassSchedules();
+  await loadAdventurePortalData(activeClientSession.id);
+  alert("Booking cancelled.");
+}
+
+function renderLoyaltyCard(client, settings) {
+  const stamps = Math.max(0, Math.min(10, Number(client.loyalty_stamps || 0)));
+  const reward5 = settings?.reward_5_title || "Free Grip Socks / Wellness Shot";
+  const reward10 = settings?.reward_10_title || "1 Complimentary Reformer Class";
+
+  document.getElementById("loyalty-stamp-counter").textContent = `${stamps} / 10 Stamps`;
+  const claimBtn = document.getElementById("btn-claim-loyalty");
+  const resetBtn = document.getElementById("btn-reset-loyalty");
+  claimBtn.classList.toggle("hidden", stamps < 5);
+  resetBtn.classList.toggle("hidden", stamps < 10);
+
+  const grid = document.getElementById("loyalty-circles-grid");
+  grid.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+    const num = idx + 1;
+    const stamped = num <= stamps;
+    const isMilestone = num === 5 || num === 10;
+    const rewardText = num === 5 ? reward5 : num === 10 ? reward10 : "";
+
+    return `
+      <div class="rounded-2xl p-4 border flex flex-col items-center justify-center gap-2 text-center ${
+        stamped
+          ? "border-[#d9b573]/70 bg-[#d9b573]/10"
+          : isMilestone
+            ? "border-dashed border-[#f0d7a3]/60 bg-[#17130e]"
+            : "border-[#d9b573]/20 bg-[#120f0c]"
+      }">
+        <div class="w-14 h-14 rounded-full border-2 ${
+          stamped ? "border-dashed border-[#f0d7a3] bg-[#0d0b09]/70" : "border-[#d9b573]/30 bg-[#1b1611]"
+        } flex items-center justify-center overflow-hidden">
+          ${
+            stamped
+              ? `<img src="LOGO White no BG.png" alt="Stamp ${num}" class="w-10 h-10 object-contain relieve-stamp-mark" />`
+              : `<span class="font-luxury text-lg text-[#a69b8d]">${num}</span>`
+          }
+        </div>
+        <span class="text-[10px] uppercase tracking-[0.18em] ${stamped ? "text-[#f0d7a3] font-semibold" : "text-[#a69b8d]"}">
+          ${stamped ? `Stamped #${num}` : `Stamp ${num}`}
+        </span>
+        ${isMilestone ? `<span class="text-[10px] text-[#f5efe6] bg-[#d9b573]/15 border border-[#d9b573]/30 rounded-full px-2.5 py-0.5 leading-tight">${rewardText}</span>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function openLoyaltyClaimModal() {
+  const stamps = Number(activeClientSession?.loyalty_stamps || 0);
+  const tier = stamps >= 10 ? "10-Stamp Milestone" : "5-Stamp Milestone";
+  document.getElementById("loyalty-claim-detail").textContent = `Current stamps: ${stamps}/10 (${tier}).`;
+  document.getElementById("loyalty-claim-modal").classList.remove("hidden");
+}
+
+function closeLoyaltyClaimModal() {
+  document.getElementById("loyalty-claim-modal").classList.add("hidden");
+}
+
+async function resetLoyaltyCard() {
+  if (!activeClientSession) return;
+  if (!confirm("Reset loyalty card stamps back to 0/10?")) return;
+  await sb.from("clients").update({
+    loyalty_stamps: 0,
+    loyalty_reward_5_claimed: false,
+    loyalty_reward_10_claimed: false,
+    updated_at: new Date().toISOString()
+  }).eq("id", activeClientSession.id);
+  await loadAdventurePortalData(activeClientSession.id);
+  alert("Loyalty card reset to 0/10.");
+}
 
     async function saveClientWeightLog() {
       if (!activeClientSession) return;
@@ -1615,6 +1863,24 @@ let classPackagesList = [];
       </div>
     </div>
   </div>
+
+  <!-- ==================== LOYALTY CLAIM MODAL ==================== -->
+    <div id="loyalty-claim-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="luxury-surface max-w-md w-full rounded-[2rem] p-6 sm:p-7 space-y-5 text-center relative">
+        <button onclick="closeLoyaltyClaimModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6] text-lg">✕</button>
+        <div class="w-16 h-16 mx-auto rounded-full border-2 border-dashed border-[#d9b573] flex items-center justify-center bg-[#d9b573]/10">
+          <img src="LOGO White no BG.png" alt="Relieve Stamp" class="w-11 h-11 object-contain relieve-stamp-mark" />
+        </div>
+        <div class="space-y-1.5">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Reward Unlocked</span>
+          <h3 class="font-luxury text-3xl text-[#f5efe6]">Show this loyalty card to receptionist</h3>
+          <p id="loyalty-claim-detail" class="text-xs text-[#c7bfb2] leading-relaxed"></p>
+        </div>
+        <button onclick="closeLoyaltyClaimModal()" class="w-full py-3 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.18em]">
+          Done
+        </button>
+      </div>
+    </div>
   
 </body>
 </html>
