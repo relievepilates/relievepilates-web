@@ -422,8 +422,10 @@
       activeBtn?.classList.remove("text-[#a69b8d]");
       if (tab === "clients") {
         loadAdminClients();
+      }
+      if (tab === "settings") {
         loadLoyaltySettings();
-      }  
+      }
   }
 
     async function loadLoyaltySettings() {
