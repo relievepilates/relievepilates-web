@@ -1155,7 +1155,7 @@ let classPackagesList = [];
         name: pkg.package_name,
         sessions: Number(pkg.sessions || 1),
         pax_per_session: Number(pkg.pax_per_session || 1),
-        price: Number(pkg.total_price || 0)
+        price: Number(pkg.total_price || 0),
         valid_until: pkg.valid_until || null
       });
       renderAll();
@@ -1206,7 +1206,7 @@ let classPackagesList = [];
       const fullName = document.getElementById("verify-full-name").value.trim();
       const phoneNorm = normalizePhone(document.getElementById("verify-phone").value.trim());
       if (!fullName || !phoneNorm || !pendingBookingScheduleId) {
-          alert(`Slot booked for ${data.package_name}! Remaining sessions will be deducted when your QR code is scanned at the studio.`);
+        alert("Please enter your full name and phone number.");
         return;
       }
 
@@ -1226,7 +1226,7 @@ let classPackagesList = [];
       if (activeClientSession && normalizePhone(activeClientSession.phone_display) === phoneNorm) {
         await loadAdventurePortalData(activeClientSession.id);
       }
-      alert(`Slot booked! Deducted 1 session from ${data.package_name} (Remaining: ${data.remaining_sessions}).`);
+      alert(`Slot booked for ${data.package_name}! Remaining sessions will be deducted when your QR code is scanned at the studio.`);
     }
 
     function closeCheckoutClientModal() {
@@ -1790,18 +1790,26 @@ async function resetLoyaltyCard() {
         `).join("");
       }
 
-      const totalCart = state.cart.reduce((s, i) => s + Number(i.price), 0);
-      document.getElementById("cart-count").textContent = state.cart.length;
-      document.getElementById("cart-total").textContent = `Rp ${totalCart.toLocaleString("id-ID")}`;
+  const totalCart = state.cart.reduce((s, i) => s + Number(i.price), 0);
+      const cartCountEl = document.getElementById("cart-count");
+      const cartTotalEl = document.getElementById("cart-total");
+      if (cartCountEl) cartCountEl.textContent = state.cart.length;
+      if (cartTotalEl) cartTotalEl.textContent = `Rp ${totalCart.toLocaleString("id-ID")}`;
 
-      document.getElementById("badge-sessions").textContent = state.member.remainingSessions;
-      document.getElementById("adv-remaining-sessions").textContent = `${state.member.remainingSessions} Sesi`;
-      document.getElementById("nutrition-homework-box").textContent = state.member.homework;
+      if (!activeClientSession) {
+        const badgeEl = document.getElementById("badge-sessions");
+        if (badgeEl) badgeEl.textContent = state.member.remainingSessions;
+      }
+      const advRemEl = document.getElementById("adv-remaining-sessions");
+      if (advRemEl) advRemEl.textContent = `${state.member.remainingSessions} Sesi`;
+      const hwEl = document.getElementById("nutrition-homework-box");
+      if (hwEl) hwEl.textContent = state.member.homework;
 
       const totalDiff = Math.max(1, Math.abs(state.member.startWeight - state.member.targetWeight));
       const achievedDiff = Math.max(0, state.member.startWeight - state.member.currentWeight);
       const pct = Math.min(100, Math.round((achievedDiff / totalDiff) * 100));
-      document.getElementById("adv-progress-pct").textContent = `${pct}%`;
+      const pctEl = document.getElementById("adv-progress-pct");
+      if (pctEl) pctEl.textContent = `${pct}%`;
 
       const level = 1 + state.member.completedSessions + Math.floor(pct / 10);
       let rank = "E-RANK AWAKENED";
@@ -1810,15 +1818,20 @@ async function resetLoyaltyCard() {
       else if (level >= 8) rank = "B-RANK VANGUARD";
       else if (level >= 4) rank = "C-RANK STRIKER";
 
-      document.getElementById("player-level-badge").textContent = `LVL ${level}`;
-      document.getElementById("player-rank-title").textContent = rank;
+      const lvlEl = document.getElementById("player-level-badge");
+      const rankEl = document.getElementById("player-rank-title");
+      if (lvlEl) lvlEl.textContent = `LVL ${level}`;
+      if (rankEl) rankEl.textContent = rank;
 
       if (state.member.selfie) {
         ["curr", "targ"].forEach(k => {
           const img = document.getElementById(`face-preview-${k}`);
-          img.src = state.member.selfie;
-          img.classList.remove("hidden");
-          document.getElementById(`face-placeholder-${k}`).classList.add("hidden");
+          const ph = document.getElementById(`face-placeholder-${k}`);
+          if (img) {
+            img.src = state.member.selfie;
+            img.classList.remove("hidden");
+          }
+          if (ph) ph.classList.add("hidden");
         });
       }
     }
