@@ -753,8 +753,21 @@
       document.getElementById("edit-package-modal").classList.remove("hidden");
     }
 
-    function closeEditPackageModal() {
-      document.getElementById("edit-package-modal").classList.add("hidden");
+function openEditPackageModal(id) {
+      const pkg = adminPackagesList.find(row => String(row.id) === String(id));
+      if (!pkg) return;
+
+      document.getElementById("edit-pkg-id").value = pkg.id;
+      document.getElementById("edit-pkg-name").value = pkg.package_name || "";
+      document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
+      document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
+      document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
+      document.getElementById("edit-pkg-valid-until").value = pkg.valid_until || "";
+
+      const descInput = document.getElementById("edit-pkg-desc");
+      if (descInput) descInput.value = pkg.description || "";
+
+      document.getElementById("edit-package-modal").classList.remove("hidden");
     }
 
     async function saveClassPackageEdit() {
@@ -764,7 +777,7 @@
       const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
       const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
       const valid_until = document.getElementById("edit-pkg-valid-until").value || null;
-      const description = document.getElementById("edit-pkg-desc").value.trim();
+      const description = (document.getElementById("edit-pkg-desc")?.value || "").trim();
 
       if (!package_name || total_price <= 0) {
         alert("Please fill in Package Name and a valid Total Price.");
@@ -784,16 +797,6 @@
       closeEditPackageModal();
       await loadClassPackages();
       alert("Package updated.");
-    }
-
-    async function deleteClassPackage(id) {
-      if (!confirm("Delete this package?")) return;
-      const { error } = await sb.from("class_packages").delete().eq("id", id);
-      if (error) {
-        alert("Failed to delete package: " + error.message);
-        return;
-      }
-      await loadClassPackages();
     }
 
 let adminClientsList = [];
@@ -1100,6 +1103,10 @@ let adminClientsList = [];
         <div class="sm:col-span-2">
           <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until</label>
           <input id="edit-pkg-valid-until" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Short Note (Optional)</label>
+          <input id="edit-pkg-desc" type="text" placeholder="Great for building consistency without pressure." class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
       </div>
 
