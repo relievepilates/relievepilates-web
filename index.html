@@ -1424,7 +1424,7 @@ async function upsertClientPackageWithReset(clientId, pkg) {
       }
     }
 
-async function loadAdventurePortalData(clientId) {
+    async function loadAdventurePortalData(clientId) {
       const [
         { data: client },
         { data: pkgs },
@@ -1487,6 +1487,23 @@ async function loadAdventurePortalData(clientId) {
           </div>
         `;
       }).join("") : `<p class="text-xs text-[#a69b8d]">No packages found yet.</p>`;
+
+      // Render QR Code unik untuk setiap paket
+      if (window.QRCode) {
+        pkgList.forEach(p => {
+          const qrEl = document.getElementById(`qr-box-${p.id}`);
+          if (!qrEl || !p.qr_token) return;
+          qrEl.innerHTML = "";
+          new QRCode(qrEl, {
+            text: p.qr_token,
+            width: 108,
+            height: 108,
+            colorDark: "#14100b",
+            colorLight: "#f5efe6",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        });
+      }
   
       // 2. Booked Class Slots + Cancel >= 12 Hours
       const bookingsBox = document.getElementById("adv-bookings-list");
