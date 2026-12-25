@@ -748,26 +748,15 @@
       document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
       document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
       document.getElementById("edit-pkg-valid-until").value = pkg.valid_until || "";
-      document.getElementById("edit-pkg-desc").value = pkg.description || "";
-
-      document.getElementById("edit-package-modal").classList.remove("hidden");
-    }
-
-function openEditPackageModal(id) {
-      const pkg = adminPackagesList.find(row => String(row.id) === String(id));
-      if (!pkg) return;
-
-      document.getElementById("edit-pkg-id").value = pkg.id;
-      document.getElementById("edit-pkg-name").value = pkg.package_name || "";
-      document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
-      document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
-      document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
-      document.getElementById("edit-pkg-valid-until").value = pkg.valid_until || "";
 
       const descInput = document.getElementById("edit-pkg-desc");
       if (descInput) descInput.value = pkg.description || "";
 
       document.getElementById("edit-package-modal").classList.remove("hidden");
+    }
+
+function closeEditPackageModal() {
+      document.getElementById("edit-package-modal")?.classList.add("hidden");
     }
 
     async function saveClassPackageEdit() {
