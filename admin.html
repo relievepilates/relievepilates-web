@@ -242,8 +242,8 @@
           </div>
 
           <div>
-            <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until</label>
-            <input id="pkg-valid-until" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until (Months)</label>
+            <input id="pkg-valid-months" type="number" min="0" max="60" placeholder="3" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6]" />
           </div>
           
           <div class="flex items-end">
@@ -653,6 +653,12 @@
       return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
     }
 
+    function formatValidityMonths(months) {
+      const m = Number(months || 0);
+      if (!m || m <= 0) return "No expiry";
+      return m === 1 ? "1 month" : `${m} months`;
+    }
+    
     async function loadClassPackages() {
       const tbody = document.getElementById("admin-packages-tbody");
       if (!tbody) return;
@@ -679,7 +685,7 @@
         const pax = Math.max(1, Number(pkg.pax_per_session || 1));
         const totalPrice = Number(pkg.total_price || 0);
         const perSession = Math.round(totalPrice / sessions);
-        const validUntilLabel = pkg.valid_until ? formatDayAndDateEN(pkg.valid_until) : "No expiry";
+        const validUntilLabel = formatValidityMonths(pkg.validity_months);
 
         return `
           <tr class="hover:bg-[#d9b573]/5 transition">
@@ -708,11 +714,11 @@
       const pax_per_session = Math.max(1, Number(document.getElementById("pkg-pax").value) || 1);
       const total_price = Math.max(0, Number(document.getElementById("pkg-total-price").value) || 0);
       const description = document.getElementById("pkg-desc").value.trim();
-      const valid_until = document.getElementById("pkg-valid-until").value || null;
-
+      const validity_months = Math.max(0, Number(document.getElementById("pkg-valid-months").value) || 0);
+      
       if (!package_name || total_price <= 0) {
-        alert("Please fill in Package Name and a valid Total Price.");
-        return;
+          alert("Please fill in Package Name and a valid Total Price.");
+          return;
       }
 
       const { error } = await sb.from("class_packages").insert({
@@ -720,7 +726,7 @@
         sessions,
         pax_per_session,
         total_price,
-        valid_until,
+        validity_months: validity_months || null,
         description
       });
 
@@ -732,8 +738,7 @@
       document.getElementById("pkg-name").value = "";
       document.getElementById("pkg-total-price").value = "";
       document.getElementById("pkg-desc").value = "";
-      document.getElementById("pkg-valid-until").value = "";
-
+      document.getElementById("pkg-valid-months").value = "";
       await loadClassPackages();
       alert("Package added and live on the main site.");
     }
@@ -747,7 +752,7 @@
       document.getElementById("edit-pkg-sessions").value = pkg.sessions ?? 1;
       document.getElementById("edit-pkg-pax").value = pkg.pax_per_session ?? 1;
       document.getElementById("edit-pkg-total-price").value = pkg.total_price ?? 0;
-      document.getElementById("edit-pkg-valid-until").value = pkg.valid_until || "";
+      document.getElementById("edit-pkg-valid-months").value = pkg.validity_months ?? "";
 
       const descInput = document.getElementById("edit-pkg-desc");
       if (descInput) descInput.value = pkg.description || "";
@@ -765,7 +770,7 @@ function closeEditPackageModal() {
       const sessions = Math.max(1, Number(document.getElementById("edit-pkg-sessions").value) || 1);
       const pax_per_session = Math.max(1, Number(document.getElementById("edit-pkg-pax").value) || 1);
       const total_price = Math.max(0, Number(document.getElementById("edit-pkg-total-price").value) || 0);
-      const valid_until = document.getElementById("edit-pkg-valid-until").value || null;
+      const validity_months = Math.max(0, Number(document.getElementById("edit-pkg-valid-months").value) || 0);
       const description = (document.getElementById("edit-pkg-desc")?.value || "").trim();
 
       if (!package_name || total_price <= 0) {
@@ -775,7 +780,7 @@ function closeEditPackageModal() {
 
       const { error } = await sb
         .from("class_packages")
-        .update({ package_name, sessions, pax_per_session, total_price, valid_until, description })
+        .update({ package_name, sessions, pax_per_session, total_price, validity_months: validity_months || null, description })
         .eq("id", id);
 
       if (error) {
@@ -856,7 +861,33 @@ let adminClientsList = [];
       }).join("");
     }
 
+    function addMonthsToIsoDate(baseDateInput, monthsToAdd) {
+      const months = Number(monthsToAdd || 0);
+      if (!months || months <= 0) return null;
+
+      const baseDate = baseDateInput ? new Date(baseDateInput) : new Date();
+      if (Number.isNaN(baseDate.getTime())) return null;
+
+      const year = baseDate.getUTCFullYear();
+      const month = baseDate.getUTCMonth();
+      const day = baseDate.getUTCDate();
+
+      const targetMonthIndex = month + months;
+      const targetYear = year + Math.floor(targetMonthIndex / 12);
+      const normalizedMonth = ((targetMonthIndex % 12) + 12) % 12;
+
+      const lastDayOfTargetMonth = new Date(Date.UTC(targetYear, normalizedMonth + 1, 0)).getUTCDate();
+      const clampedDay = Math.min(day, lastDayOfTargetMonth);
+
+      return `${String(targetYear).padStart(4, "0")}-${String(normalizedMonth + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+    }
+
     async function upsertClientPackageWithReset(clientId, pkg) {
+      const computedValidUntil = addMonthsToIsoDate(
+        new Date().toISOString().slice(0, 10),
+        pkg.validity_months
+      );
+
       const { data: existing } = await sb
         .from("client_packages")
         .select("*")
@@ -874,6 +905,7 @@ let adminClientsList = [];
           total_sessions: pkg.sessions,
           remaining_sessions: pkg.sessions,
           qr_token: generateQrToken(),
+          valid_until: computedValidUntil,
           status: "active"
         }).select().single();
         return inserted;
@@ -884,6 +916,7 @@ let adminClientsList = [];
           total_sessions: pkg.sessions,
           remaining_sessions: pkg.sessions,
           qr_token: generateQrToken(),
+          valid_until: computedValidUntil,
           status: "active",
           reset_count: (current.reset_count || 0) + 1
         }).eq("id", current.id).select().single();
@@ -1090,8 +1123,8 @@ let adminClientsList = [];
           <input id="edit-pkg-total-price" type="number" min="0" step="1000" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until</label>
-          <input id="edit-pkg-valid-until" type="date" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Valid Until (Months)</label>
+          <input id="edit-pkg-valid-months" type="number" min="0" max="60" placeholder="3" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
         <div class="sm:col-span-2">
           <label class="block text-xs text-[#a69b8d] mb-1.5">Short Note (Optional)</label>
