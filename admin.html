@@ -173,6 +173,13 @@
             <input id="sched-total-slots" type="number" value="12" min="1" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
           </div>
 
+          <div>
+            <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect</label>
+            <select id="sched-package-connect" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]">
+              <option value="">Any Active Package</option>
+            </select>
+          </div>
+
           <div class="flex items-end">
             <button onclick="createClassSchedule()" class="w-full py-2.5 px-4 rounded-full btn-gold font-semibold text-xs uppercase tracking-[0.16em]">
               + Publish Session
@@ -201,6 +208,7 @@
                 <th class="p-3.5">Instructor</th>
                 <th class="p-3.5">Difficulty/Level</th>
                 <th class="p-3.5">Slots (Avail / Total)</th>
+                <th class="p-3.5">Package Connect</th>
                 <th class="p-3.5 text-right">Manage</th>
               </tr>
             </thead>
@@ -480,6 +488,33 @@
       });
     }
 
+    function getConnectedPackageLabel(packageId) {
+      if (!packageId) return "Any Active Package";
+      const pkg = (adminPackagesList || []).find(p => String(p.id) === String(packageId));
+      return pkg ? pkg.package_name : "Linked Package";
+    }
+
+    function populatePackageConnectSelects(selectedEditId = "") {
+      const optionsHtml =
+        `<option value="">Any Active Package</option>` +
+        (adminPackagesList || [])
+          .map(p => `<option value="${p.id}">${p.package_name} (${p.sessions} sess)</option>`)
+          .join("");
+
+      const createSel = document.getElementById("sched-package-connect");
+      if (createSel) {
+        const prev = createSel.value;
+        createSel.innerHTML = optionsHtml;
+        if (prev) createSel.value = prev;
+      }
+
+      const editSel = document.getElementById("edit-sched-package-connect");
+      if (editSel) {
+        editSel.innerHTML = optionsHtml;
+        editSel.value = selectedEditId ? String(selectedEditId) : "";
+      }
+    }
+    
     async function loadClassSchedules() {
       const statusPill = document.getElementById("db-status-pill");
       const tbody = document.getElementById("admin-schedule-tbody");
@@ -494,7 +529,7 @@
         console.error("Supabase error:", error);
         statusPill.textContent = "DB Error — Check Table";
         statusPill.className = "px-3 py-1 rounded-full text-[11px] border border-rose-400/40 bg-rose-500/10 text-rose-300";
-        tbody.innerHTML = `<tr><td colspan="8" class="p-5 text-center text-rose-300">Failed to load table <code>class_schedules</code>: ${error.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="p-5 text-center text-rose-300">Failed to load table <code>class_schedules</code>: ${error.message}</td></tr>`;
         return;
       }
 
@@ -521,6 +556,7 @@
             <td class="p-3.5 text-[#c7bfb2]">${item.instructor}</td>
             <td class="p-3.5 text-[#c7bfb2]">${item.focus_area}</td>
             <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${available} / ${total}</td>
+            <td class="p-3.5 text-[#f5efe6] whitespace-nowrap">${getConnectedPackageLabel(item.connected_package_id)}</td>
             <td class="p-3.5 text-right whitespace-nowrap space-x-2">
               <button onclick="openEditScheduleModal('${item.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
                 Edit
@@ -542,6 +578,7 @@
       const instructor = document.getElementById("sched-instructor").value.trim();
       const focus_area = document.getElementById("sched-focus").value.trim();
       const total_slots = Number(document.getElementById("sched-total-slots").value) || 12;
+      const connected_package_id = document.getElementById("sched-package-connect")?.value || null;
 
       if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
         alert("Please complete Date, Time, Class Name, Instructor, and Focus.");
@@ -556,7 +593,8 @@
         instructor,
         focus_area,
         total_slots,
-        booked_slots: 0
+        booked_slots: 0,
+        connected_package_id
       });
 
       if (error) {
@@ -596,7 +634,7 @@
       document.getElementById("edit-sched-focus").value = item.focus_area || "";
       document.getElementById("edit-sched-total-slots").value = item.total_slots ?? 12;
       document.getElementById("edit-sched-booked-slots").value = item.booked_slots ?? 0;
-
+      populatePackageConnectSelects(item.connected_package_id || "");
       document.getElementById("edit-schedule-modal").classList.remove("hidden");
     }
 
@@ -614,6 +652,7 @@
       const focus_area = document.getElementById("edit-sched-focus").value.trim();
       const total_slots = Number(document.getElementById("edit-sched-total-slots").value) || 1;
       const booked_slots = Math.max(0, Number(document.getElementById("edit-sched-booked-slots").value) || 0);
+      const connected_package_id = document.getElementById("edit-sched-package-connect")?.value || null;
 
       if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
         alert("Please complete Date, Time, Class Name, Instructor, and Difficulty/Level.");
@@ -635,7 +674,8 @@
           instructor,
           focus_area,
           total_slots,
-          booked_slots
+          booked_slots,
+          connected_package_id
         })
         .eq("id", id);
 
@@ -679,6 +719,9 @@
         tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-[#a69b8d]">No packages yet. Add one above.</td></tr>`;
         return;
       }
+
+      populatePackageConnectSelects();
+      if (adminSchedulesList.length) loadClassSchedules();
 
       tbody.innerHTML = adminPackagesList.map(pkg => {
         const sessions = Math.max(1, Number(pkg.sessions || 1));
@@ -1080,6 +1123,12 @@ let adminClientsList = [];
         <div>
           <label class="block text-xs text-[#a69b8d] mb-1.5">Booked Slots</label>
           <input id="edit-sched-booked-slots" type="number" min="0" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect</label>
+          <select id="edit-sched-package-connect" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]">
+            <option value="">Any Active Package</option>
+          </select>
         </div>
       </div>
 
