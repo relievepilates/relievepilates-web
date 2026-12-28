@@ -1247,6 +1247,46 @@ let classPackagesList = [];
         return;
       }
 
+      const selectedSchedule = classSchedulesList.find(
+        s => String(s.id) === String(pendingBookingScheduleId)
+      );
+
+      if (selectedSchedule?.connected_package_id) {
+        const requiredPkg = classPackagesList.find(
+          p => String(p.id) === String(selectedSchedule.connected_package_id)
+        );
+        const requiredPkgName = requiredPkg?.package_name || "paket yang sesuai";
+
+        const { data: matchedClients } = await sb
+          .from("clients")
+          .select("id")
+          .eq("phone_normalized", phoneNorm);
+
+        const clientIds = (matchedClients || []).map(c => c.id);
+        let hasMatchingPackage = false;
+
+        if (clientIds.length) {
+          const { data: clientPkgs } = await sb
+            .from("client_packages")
+            .select("id, package_id, package_name, remaining_sessions, status")
+            .in("client_id", clientIds)
+            .eq("status", "active")
+            .gt("remaining_sessions", 0);
+
+          hasMatchingPackage = (clientPkgs || []).some(cp =>
+            String(cp.package_id) === String(selectedSchedule.connected_package_id) ||
+            (requiredPkg && cp.package_name === requiredPkg.package_name)
+          );
+        }
+
+        if (!hasMatchingPackage) {
+          closeBookVerifyModal();
+          alert(`Untuk book slot ${selectedSchedule.class_name}, Anda harus membeli class package "${requiredPkgName}" terlebih dahulu.`);
+          navigateTo("class");
+          return;
+        }
+      }
+
       const { data, error } = await sb.rpc("rpc_book_class_slot", {
         p_schedule_id: pendingBookingScheduleId,
         p_full_name: fullName,
