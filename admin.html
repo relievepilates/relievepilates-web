@@ -173,11 +173,9 @@
             <input id="sched-total-slots" type="number" value="12" min="1" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
           </div>
 
-          <div>
-            <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect</label>
-            <select id="sched-package-connect" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]">
-              <option value="">Any Active Package</option>
-            </select>
+          <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect (Multi-select)</label>
+              <div id="sched-package-connect-box" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl p-2.5 space-y-1.5 max-h-32 overflow-y-auto text-xs"></div>
           </div>
 
           <div class="flex items-end">
@@ -488,31 +486,89 @@
       });
     }
 
-    function getConnectedPackageLabel(packageId) {
-      if (!packageId) return "Any Active Package";
-      const pkg = (adminPackagesList || []).find(p => String(p.id) === String(packageId));
-      return pkg ? pkg.package_name : "Linked Package";
+let editingSchedulePackageIds = [];
+
+    function getConnectedPackageIds(item) {
+      if (Array.isArray(item?.connected_package_ids) && item.connected_package_ids.length) {
+        return item.connected_package_ids.map(String);
+      }
+      if (item?.connected_package_id) {
+        return [String(item.connected_package_id)];
+      }
+      return [];
     }
 
-    function populatePackageConnectSelects(selectedEditId = "") {
-      const optionsHtml =
-        `<option value="">Any Active Package</option>` +
-        (adminPackagesList || [])
-          .map(p => `<option value="${p.id}">${p.package_name} (${p.sessions} sess)</option>`)
-          .join("");
+    function getConnectedPackageLabel(item) {
+      const ids = getConnectedPackageIds(item);
+      if (!ids.length) return "Any Active Package";
 
-      const createSel = document.getElementById("sched-package-connect");
-      if (createSel) {
-        const prev = createSel.value;
-        createSel.innerHTML = optionsHtml;
-        if (prev) createSel.value = prev;
-      }
+      const names = ids.map(id => {
+        const pkg = (adminPackagesList || []).find(p => String(p.id) === String(id));
+        return pkg ? pkg.package_name : "Linked Package";
+      });
+      return names.join(", ");
+    }
 
-      const editSel = document.getElementById("edit-sched-package-connect");
-      if (editSel) {
-        editSel.innerHTML = optionsHtml;
-        editSel.value = selectedEditId ? String(selectedEditId) : "";
-      }
+    function renderPackageConnectBox(containerId, selectedIds = [], isAnySelected = false) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+
+      const selectedSet = new Set((selectedIds || []).map(String));
+      const anyChecked = isAnySelected || selectedSet.size === 0;
+
+      const anyHtml = `
+        <label class="flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-[#d9b573]/10 cursor-pointer text-[#f0d7a3] font-medium">
+          <input type="checkbox" data-pkg-any="1" ${anyChecked ? "checked" : ""} class="accent-[#d9b573] rounded" />
+          <span>Any Active Package (Unrestricted)</span>
+        </label>
+        <div class="border-t border-[#d9b573]/15 my-1"></div>
+      `;
+
+      const pkgsHtml = (adminPackagesList || []).map(p => {
+        const checked = !anyChecked && selectedSet.has(String(p.id));
+        return `
+          <label class="flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-[#d9b573]/10 cursor-pointer text-[#f5efe6]">
+            <input type="checkbox" data-pkg-id="${p.id}" ${checked ? "checked" : ""} class="accent-[#d9b573] rounded" />
+            <span>${p.package_name} <span class="text-[#a69b8d]">(${p.sessions} sess)</span></span>
+          </label>
+        `;
+      }).join("");
+
+      box.innerHTML = anyHtml + (pkgsHtml || `<div class="text-[#a69b8d] px-1.5 py-1">No packages yet.</div>`);
+
+      const anyCb = box.querySelector('input[data-pkg-any="1"]');
+      const pkgCbs = Array.from(box.querySelectorAll('input[data-pkg-id]'));
+
+      anyCb?.addEventListener("change", () => {
+        if (anyCb.checked) {
+          pkgCbs.forEach(cb => { cb.checked = false; });
+        } else if (!pkgCbs.some(cb => cb.checked)) {
+          anyCb.checked = true;
+        }
+      });
+
+      pkgCbs.forEach(cb => {
+        cb.addEventListener("change", () => {
+          const anyCheckedNow = pkgCbs.some(x => x.checked);
+          if (anyCb) anyCb.checked = !anyCheckedNow;
+        });
+      });
+    }
+
+    function getSelectedPackageIdsFromBox(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return [];
+      const anyCb = box.querySelector('input[data-pkg-any="1"]');
+      if (anyCb?.checked) return [];
+      return Array.from(box.querySelectorAll('input[data-pkg-id]:checked')).map(cb => cb.dataset.pkgId);
+    }
+
+    function populatePackageConnectSelects(editSelectedIds = null) {
+      const currentCreateIds = getSelectedPackageIdsFromBox("sched-package-connect-box");
+      renderPackageConnectBox("sched-package-connect-box", currentCreateIds, currentCreateIds.length === 0);
+
+      const targetEditIds = editSelectedIds !== null ? editSelectedIds : editingSchedulePackageIds;
+      renderPackageConnectBox("edit-sched-package-connect-box", targetEditIds, (targetEditIds || []).length === 0);
     }
     
     async function loadClassSchedules() {
@@ -578,7 +634,8 @@
       const instructor = document.getElementById("sched-instructor").value.trim();
       const focus_area = document.getElementById("sched-focus").value.trim();
       const total_slots = Number(document.getElementById("sched-total-slots").value) || 12;
-      const connected_package_id = document.getElementById("sched-package-connect")?.value || null;
+      const connected_package_ids = getSelectedPackageIdsFromBox("sched-package-connect-box");
+      const connected_package_id = connected_package_ids[0] || null;
 
       if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
         alert("Please complete Date, Time, Class Name, Instructor, and Focus.");
@@ -634,7 +691,8 @@
       document.getElementById("edit-sched-focus").value = item.focus_area || "";
       document.getElementById("edit-sched-total-slots").value = item.total_slots ?? 12;
       document.getElementById("edit-sched-booked-slots").value = item.booked_slots ?? 0;
-      populatePackageConnectSelects(item.connected_package_id || "");
+      editingSchedulePackageIds = getConnectedPackageIds(item);
+      populatePackageConnectSelects(editingSchedulePackageIds);
       document.getElementById("edit-schedule-modal").classList.remove("hidden");
     }
 
@@ -652,7 +710,8 @@
       const focus_area = document.getElementById("edit-sched-focus").value.trim();
       const total_slots = Number(document.getElementById("edit-sched-total-slots").value) || 1;
       const booked_slots = Math.max(0, Number(document.getElementById("edit-sched-booked-slots").value) || 0);
-      const connected_package_id = document.getElementById("edit-sched-package-connect")?.value || null;
+      const connected_package_ids = getSelectedPackageIdsFromBox("edit-sched-package-connect-box");
+      const connected_package_id = connected_package_ids[0] || null;
 
       if (!session_date || !start_time || !class_name || !instructor || !focus_area) {
         alert("Please complete Date, Time, Class Name, Instructor, and Difficulty/Level.");
@@ -1125,10 +1184,8 @@ let adminClientsList = [];
           <input id="edit-sched-booked-slots" type="number" min="0" max="50" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect</label>
-          <select id="edit-sched-package-connect" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#f5efe6] focus:outline-none focus:border-[#d9b573]">
-            <option value="">Any Active Package</option>
-          </select>
+          <label class="block text-xs text-[#a69b8d] mb-1.5">Package Connect (Multi-select)</label>
+          <div id="edit-sched-package-connect-box" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl p-3 space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
         </div>
       </div>
 
