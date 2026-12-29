@@ -593,7 +593,7 @@ let editingSchedulePackageIds = [];
       statusPill.className = "px-3 py-1 rounded-full text-[11px] border border-emerald-400/35 bg-emerald-500/10 text-emerald-300";
 
       if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-[#a69b8d]">No sessions scheduled yet. Add one above.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-[#a69b8d]">No sessions scheduled yet. Add one above.</td></tr>`;
         return;
       }
 
@@ -612,7 +612,7 @@ let editingSchedulePackageIds = [];
             <td class="p-3.5 text-[#c7bfb2]">${item.instructor}</td>
             <td class="p-3.5 text-[#c7bfb2]">${item.focus_area}</td>
             <td class="p-3.5 text-[#f0d7a3] whitespace-nowrap">${available} / ${total}</td>
-            <td class="p-3.5 text-[#f5efe6] whitespace-nowrap">${getConnectedPackageLabel(item.connected_package_id)}</td>
+            <td class="p-3.5 text-[#f5efe6] whitespace-nowrap">${getConnectedPackageLabel(item)}</td>
             <td class="p-3.5 text-right whitespace-nowrap space-x-2">
               <button onclick="openEditScheduleModal('${item.id}')" class="px-3 py-1 rounded-full btn-outline-gold text-[11px]">
                 Edit
@@ -651,7 +651,8 @@ let editingSchedulePackageIds = [];
         focus_area,
         total_slots,
         booked_slots: 0,
-        connected_package_id
+        connected_package_id,
+        connected_package_ids
       });
 
       if (error) {
@@ -734,7 +735,8 @@ let editingSchedulePackageIds = [];
           focus_area,
           total_slots,
           booked_slots,
-          connected_package_id
+          connected_package_id,
+          connected_package_ids
         })
         .eq("id", id);
 
