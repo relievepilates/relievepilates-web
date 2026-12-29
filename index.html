@@ -1247,15 +1247,18 @@ let classPackagesList = [];
         return;
       }
 
-      const selectedSchedule = classSchedulesList.find(
+const selectedSchedule = classSchedulesList.find(
         s => String(s.id) === String(pendingBookingScheduleId)
       );
 
-      if (selectedSchedule?.connected_package_id) {
-        const requiredPkg = classPackagesList.find(
-          p => String(p.id) === String(selectedSchedule.connected_package_id)
-        );
-        const requiredPkgName = requiredPkg?.package_name || "paket yang sesuai";
+      const requiredPkgIds = Array.isArray(selectedSchedule?.connected_package_ids) && selectedSchedule.connected_package_ids.length
+        ? selectedSchedule.connected_package_ids.map(String)
+        : (selectedSchedule?.connected_package_id ? [String(selectedSchedule.connected_package_id)] : []);
+
+      if (requiredPkgIds.length > 0) {
+        const requiredPkgs = classPackagesList.filter(p => requiredPkgIds.includes(String(p.id)));
+        const requiredNames = requiredPkgs.map(p => p.package_name).filter(Boolean);
+        const requiredNamesText = requiredNames.length ? requiredNames.join(" atau ") : "paket yang sesuai";
 
         const { data: matchedClients } = await sb
           .from("clients")
@@ -1274,14 +1277,14 @@ let classPackagesList = [];
             .gt("remaining_sessions", 0);
 
           hasMatchingPackage = (clientPkgs || []).some(cp =>
-            String(cp.package_id) === String(selectedSchedule.connected_package_id) ||
-            (requiredPkg && cp.package_name === requiredPkg.package_name)
+            (cp.package_id && requiredPkgIds.includes(String(cp.package_id))) ||
+            requiredNames.includes(cp.package_name)
           );
         }
 
         if (!hasMatchingPackage) {
           closeBookVerifyModal();
-          alert(`Untuk book slot ${selectedSchedule.class_name}, Anda harus membeli class package "${requiredPkgName}" terlebih dahulu.`);
+          alert(`Untuk book slot ${selectedSchedule.class_name}, Anda harus membeli salah satu class package berikut: ${requiredNamesText}.`);
           navigateTo("class");
           return;
         }
