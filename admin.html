@@ -124,6 +124,9 @@
       <button onclick="switchAdminTab('clients')" id="tab-clients" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
         4. Clients
       </button>
+      <button onclick="switchAdminTab('checkin')" id="tab-checkin" class="px-4 py-2 rounded-full border border-[#d9b573]/20 text-xs uppercase tracking-[0.16em] text-[#a69b8d] hover:text-[#f0d7a3] transition">
+        5. Check-In
+      </button>
     </div>
 
     <!-- ==================== PANEL 1: CLASS SCHEDULE MANAGER ==================== -->
@@ -404,7 +407,81 @@
         </div>
       </div>
     </section>
-    
+
+<!-- ==================== PANEL 5: AUTO-SWITCH CHECK-IN & LOGS ==================== -->
+    <section id="panel-checkin" class="hidden space-y-8">
+      <div class="luxury-surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#d9b573]/15 pb-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#d9b573]">Global HID Scanner Active</span>
+            <h2 class="font-luxury text-3xl font-semibold text-[#f5efe6]">Receptionist Check-In &amp; Attendance Logs</h2>
+            <p class="text-xs text-[#a69b8d] mt-1">
+              Otomatis pindah ke tab ini saat scanner fisik menembak QR dari tab manapun.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="checkin-token-input" type="text" placeholder="Scan / paste QR token..." class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-4 py-2 text-xs font-mono text-[#f5efe6]" />
+            <button onclick="handleGlobalQrScan(document.getElementById('checkin-token-input').value)" class="px-5 py-2 rounded-full btn-gold text-xs font-semibold uppercase tracking-wider">
+              Scan Now
+            </button>
+          </div>
+        </div>
+
+        <!-- KARTU CLIENT TERAKHIR DI-SCAN -->
+        <div id="checkin-latest-card" class="luxury-card rounded-2xl p-5 space-y-4">
+          <div class="text-xs text-[#a69b8d]">Belum ada scan QR di sesi ini.</div>
+        </div>
+
+        <!-- FILTER PERIODE, EXPORT EXCEL & CLEAR LOGS -->
+        <div class="flex flex-wrap items-end justify-between gap-4 pt-2 border-t border-[#d9b573]/15">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[11px] text-[#a69b8d] mb-1">Filter Type</label>
+              <select id="log-filter-mode" onchange="toggleLogFilterInputs(); loadAttendanceLogs();" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3 py-2 text-xs text-[#f5efe6]">
+                <option value="month">Month &amp; Year</option>
+                <option value="date">Specific Date</option>
+                <option value="all">All Logs</option>
+              </select>
+            </div>
+            <div id="log-month-wrap">
+              <label class="block text-[11px] text-[#a69b8d] mb-1">Month (YYYY-MM)</label>
+              <input id="log-filter-month" type="month" onchange="loadAttendanceLogs()" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3 py-2 text-xs text-[#f5efe6]" />
+            </div>
+            <div id="log-date-wrap" class="hidden">
+              <label class="block text-[11px] text-[#a69b8d] mb-1">Date</label>
+              <input id="log-filter-date" type="date" onchange="loadAttendanceLogs()" class="bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-3 py-2 text-xs text-[#f5efe6]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="exportAttendanceLogsExcel()" class="px-4 py-2 rounded-full btn-gold text-xs font-semibold uppercase tracking-wider">
+              Download Excel (.xls)
+            </button>
+            <button onclick="openClearLogsModal()" class="px-4 py-2 rounded-full border border-rose-400/40 text-rose-300 hover:bg-rose-500/10 text-xs uppercase tracking-wider">
+              Clear All Logs
+            </button>
+          </div>
+        </div>
+
+        <!-- TABEL LOG -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[820px]">
+            <thead>
+              <tr class="border-b border-[#d9b573]/20 text-[#f0d7a3] uppercase tracking-wider">
+                <th class="p-3">Scanned At</th>
+                <th class="p-3">Client</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Package</th>
+                <th class="p-3">Remaining</th>
+                <th class="p-3">QR Token</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-logs-tbody" class="divide-y divide-[#d9b573]/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  
   </main>
 
   <script>
@@ -416,7 +493,7 @@
     let adminPackagesList = [];
 
   function switchAdminTab(tab) {
-      ["schedule", "packages", "settings", "clients"].forEach(name => {
+      ["schedule", "packages", "settings", "clients","checkin"].forEach(name => {
         document.getElementById(`panel-${name}`)?.classList.add("hidden");
         const btn = document.getElementById(`tab-${name}`);
         btn?.classList.remove("tab-btn-active");
@@ -431,6 +508,9 @@
       }
       if (tab === "settings") {
         loadLoyaltySettings();
+      }
+      if (tab === "checkin") {
+        loadAttendanceLogs();
       }
   }
 
@@ -1134,7 +1214,204 @@ let adminClientsList = [];
       a.click();
       URL.revokeObjectURL(url);
     }
-    
+
+    let attendanceLogsCache = [];
+    let isProcessingQrScan = false;
+    let scannerBuffer = "";
+    let scannerLastKeyTime = 0;
+
+    function initGlobalScannerListener() {
+      const monthEl = document.getElementById("log-filter-month");
+      if (monthEl && !monthEl.value) {
+        monthEl.value = new Date().toISOString().slice(0, 7);
+      }
+
+      document.addEventListener("keydown", async (e) => {
+        const tag = (e.target?.tagName || "").toLowerCase();
+        const isTypingInForm = tag === "input" || tag === "textarea" || tag === "select";
+
+        // Biarkan input khusus scan tetap bisa Enter
+        if (isTypingInForm && e.target?.id !== "checkin-token-input" && e.target?.id !== "qr-scan-input") {
+          return;
+        }
+
+        const now = Date.now();
+        if (now - scannerLastKeyTime > 120) {
+          scannerBuffer = "";
+        }
+        scannerLastKeyTime = now;
+
+        if (e.key === "Enter") {
+          const candidate = (e.target?.id === "checkin-token-input" || e.target?.id === "qr-scan-input")
+            ? e.target.value.trim()
+            : scannerBuffer.trim();
+          scannerBuffer = "";
+
+          if (/^RLV-[A-Z0-9-]+$/i.test(candidate)) {
+            e.preventDefault();
+            await handleGlobalQrScan(candidate);
+          }
+          return;
+        }
+
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          scannerBuffer += e.key;
+        }
+      });
+    }
+
+    async function handleGlobalQrScan(rawToken) {
+      const token = String(rawToken || "").trim();
+      if (!token || isProcessingQrScan) return;
+
+      isProcessingQrScan = true;
+      switchAdminTab("checkin");
+
+      try {
+        const { data, error } = await sb.rpc("rpc_scan_qr_checkin", { p_qr_token: token });
+        if (error || !data?.ok) {
+          alert(error?.message || data?.error || "QR check-in failed.");
+          return;
+        }
+
+        const pkgRows = Array.isArray(data.packages) ? data.packages : [];
+        document.getElementById("checkin-latest-card").innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d9b573]/15 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-emerald-300">Check-In Success</span>
+              <h3 class="font-luxury text-3xl text-[#f5efe6]">${data.client_name}</h3>
+              <p class="text-xs font-mono text-[#f0d7a3]">${data.phone_display || "-"}</p>
+            </div>
+            <div class="text-xs text-right text-[#c7bfb2]">
+              <div>Deducted: <strong class="text-[#f0d7a3]">${data.package_name}</strong></div>
+              <div>Loyalty Stamps: <strong class="text-[#f0d7a3]">${data.loyalty_stamps} / 10</strong></div>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${pkgRows.map(p => `
+              <div class="rounded-xl border border-[#d9b573]/20 bg-[#13100d] p-3 text-xs space-y-1">
+                <div class="font-semibold text-[#f5efe6]">${p.package_name}</div>
+                <div class="text-[#f0d7a3]">Remaining: ${p.remaining_sessions} / ${p.total_sessions}</div>
+                <div class="text-[#a69b8d]">Valid until: ${p.valid_until || "No expiry"}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const inp = document.getElementById("checkin-token-input");
+        if (inp) inp.value = "";
+        await Promise.all([loadAttendanceLogs(), loadAdminClients()]);
+      } finally {
+        isProcessingQrScan = false;
+      }
+    }
+
+    function toggleLogFilterInputs() {
+      const mode = document.getElementById("log-filter-mode")?.value || "month";
+      document.getElementById("log-month-wrap")?.classList.toggle("hidden", mode !== "month");
+      document.getElementById("log-date-wrap")?.classList.toggle("hidden", mode !== "date");
+    }
+
+    async function loadAttendanceLogs() {
+      const tbody = document.getElementById("attendance-logs-tbody");
+      if (!tbody) return;
+
+      const mode = document.getElementById("log-filter-mode")?.value || "month";
+      let query = sb
+        .from("attendance_logs")
+        .select("id, qr_token, scanned_at, clients(full_name, phone_display), client_packages(package_name, remaining_sessions, total_sessions)")
+        .order("scanned_at", { ascending: false });
+
+      if (mode === "month") {
+        const ym = document.getElementById("log-filter-month")?.value;
+        if (ym) {
+          const [y, m] = ym.split("-").map(Number);
+          const startIso = new Date(Date.UTC(y, m - 1, 1)).toISOString();
+          const endIso = new Date(Date.UTC(y, m, 1)).toISOString();
+          query = query.gte("scanned_at", startIso).lt("scanned_at", endIso);
+        }
+      } else if (mode === "date") {
+        const d = document.getElementById("log-filter-date")?.value;
+        if (d) {
+          query = query.gte("scanned_at", `${d}T00:00:00.000Z`).lte("scanned_at", `${d}T23:59:59.999Z`);
+        }
+      }
+
+      const { data, error } = await query;
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-rose-300">Failed to load logs: ${error.message}</td></tr>`;
+        return;
+      }
+
+      attendanceLogsCache = data || [];
+      if (!attendanceLogsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-[#a69b8d]">No check-in logs for selected period.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = attendanceLogsCache.map(row => `
+        <tr>
+          <td class="p-3 font-mono text-[#f0d7a3] whitespace-nowrap">${new Date(row.scanned_at).toLocaleString("id-ID")}</td>
+          <td class="p-3 text-[#f5efe6]">${row.clients?.full_name || "-"}</td>
+          <td class="p-3 font-mono text-[#c7bfb2]">${row.clients?.phone_display || "-"}</td>
+          <td class="p-3 text-[#f5efe6]">${row.client_packages?.package_name || "-"}</td>
+          <td class="p-3 text-[#f0d7a3]">${row.client_packages?.remaining_sessions ?? "-"} / ${row.client_packages?.total_sessions ?? "-"}</td>
+          <td class="p-3 font-mono text-[11px] text-[#a69b8d]">${row.qr_token}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportAttendanceLogsExcel() {
+      const rows = attendanceLogsCache.map(row => `
+        <tr>
+          <td>${new Date(row.scanned_at).toLocaleString("id-ID")}</td>
+          <td>${row.clients?.full_name || ""}</td>
+          <td>${row.clients?.phone_display || ""}</td>
+          <td>${row.client_packages?.package_name || ""}</td>
+          <td>${row.client_packages?.remaining_sessions ?? ""} / ${row.client_packages?.total_sessions ?? ""}</td>
+          <td>${row.qr_token}</td>
+        </tr>
+      `).join("");
+      const html = `<table><tr><th>Scanned At</th><th>Client</th><th>Phone</th><th>Package</th><th>Remaining</th><th>QR Token</th></tr>${rows}</table>`;
+      const blob = new Blob([html], { type: "application/vnd.ms-excel" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `relieve-attendance-logs-${new Date().toISOString().slice(0, 10)}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openClearLogsModal() {
+      document.getElementById("clear-logs-password").value = "";
+      document.getElementById("clear-logs-modal").classList.remove("hidden");
+    }
+
+    function closeClearLogsModal() {
+      document.getElementById("clear-logs-modal").classList.add("hidden");
+    }
+
+    async function confirmClearAttendanceLogs() {
+      const pwd = document.getElementById("clear-logs-password").value.trim();
+      if (pwd !== "678910") {
+        alert("Password salah.");
+        return;
+      }
+
+      const { data, error } = await sb.rpc("rpc_clear_attendance_logs", { p_password: pwd });
+      if (error || !data?.ok) {
+        alert(error?.message || data?.error || "Failed to clear logs.");
+        return;
+      }
+
+      closeClearLogsModal();
+      document.getElementById("checkin-latest-card").innerHTML = `<div class="text-xs text-[#a69b8d]">Logs cleared (${data.deleted_count} rows removed).</div>`;
+      await loadAttendanceLogs();
+      alert(`Berhasil menghapus ${data.deleted_count} log check-in.`);
+    }
+
+    initGlobalScannerListener();
+    loadAttendanceLogs();
     loadClassSchedules();
     loadClassPackages();
     loadAdminClients();
@@ -1273,6 +1550,22 @@ let adminClientsList = [];
       <div class="flex justify-end gap-3 pt-2">
         <button onclick="document.getElementById('edit-client-modal').classList.add('hidden')" class="px-4 py-2 rounded-full btn-outline-gold text-xs">Cancel</button>
         <button onclick="saveClientEdit()" class="px-6 py-2 rounded-full btn-gold font-semibold text-xs">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="clear-logs-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luxury-surface max-w-md w-full rounded-[2rem] p-6 space-y-5 relative">
+      <button onclick="closeClearLogsModal()" class="absolute top-5 right-5 text-[#a69b8d] hover:text-[#f5efe6]">✕</button>
+      <div class="space-y-1">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-rose-300">Danger Zone</span>
+        <h3 class="font-luxury text-3xl text-[#f5efe6]">Clear All Check-In Logs</h3>
+        <p class="text-xs text-[#c7bfb2]">Masukkan password konfirmasi untuk menghapus seluruh riwayat check-in.</p>
+      </div>
+      <input id="clear-logs-password" type="password" inputmode="numeric" placeholder="Enter password" class="w-full bg-[#15120f] border border-[#d9b573]/25 rounded-xl px-4 py-2.5 text-sm text-[#f5efe6]" />
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeClearLogsModal()" class="px-4 py-2 rounded-full btn-outline-gold text-xs">Cancel</button>
+        <button onclick="confirmClearAttendanceLogs()" class="px-5 py-2 rounded-full bg-rose-500 text-white text-xs font-semibold">Delete All Logs</button>
       </div>
     </div>
   </div>
