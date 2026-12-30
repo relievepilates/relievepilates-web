@@ -1455,6 +1455,7 @@ async function upsertClientPackageWithReset(clientId, pkg) {
       document.getElementById("adventure-dashboard").classList.add("hidden");
       document.getElementById("adventure-login-gate").classList.remove("hidden");
       document.getElementById("badge-sessions").textContent = "0";
+      subscribeAttendanceRealtime(null);
     }
 
     async function restoreAdventureSession() {
@@ -1501,6 +1502,52 @@ async function upsertClientPackageWithReset(clientId, pkg) {
       document.getElementById("adv-client-phone").textContent = client.phone_display;
       if (client.height_cm) document.getElementById("adv-height-input").value = client.height_cm;
 
+      let attendanceRealtimeChannel = null;
+
+      subscribeAttendanceRealtime(client.id);
+
+      function showClientCheckinToast(message) {
+      let toast = document.getElementById("client-checkin-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "client-checkin-toast";
+        toast.className = "fixed top-20 right-4 z-50 max-w-sm luxury-surface rounded-2xl px-5 py-4 border border-[#d9b573]/60 text-xs text-[#f5efe6] shadow-2xl transition";
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `
+        <div class="text-[10px] uppercase tracking-[0.22em] text-[#f0d7a3] font-semibold">Studio Check-In</div>
+        <div class="mt-1 leading-relaxed">${message}</div>
+      `;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__checkinToastTimer);
+      window.__checkinToastTimer = setTimeout(() => toast.classList.add("hidden"), 6500);
+    }
+
+    function subscribeAttendanceRealtime(clientId) {
+      if (attendanceRealtimeChannel) {
+        sb.removeChannel(attendanceRealtimeChannel);
+        attendanceRealtimeChannel = null;
+      }
+      if (!clientId) return;
+
+      attendanceRealtimeChannel = sb
+        .channel(`attendance-client-${clientId}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "attendance_logs",
+            filter: `client_id=eq.${clientId}`
+          },
+          async () => {
+            showClientCheckinToast("Enjoy your lovely class &amp; you get 1 loyalty stamp");
+            await loadAdventurePortalData(clientId);
+          }
+        )
+        .subscribe();
+    }
+      
       // 1. Active Packages + QR + Valid Until
       const pkgList = pkgs || [];
       const totalRemaining = pkgList.reduce((sum, p) => sum + Number(p.remaining_sessions || 0), 0);
