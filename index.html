@@ -1529,8 +1529,8 @@ async function upsertClientPackageWithReset(clientId, pkg) {
         .subscribe();
     }
     
-    async function loadAdventurePortalData(clientId) {
-    if (!opts.skipSettle) {
+      async function loadAdventurePortalData(clientId, opts = {}) {
+      if (!opts.skipSettle) {
         await sb.rpc("rpc_settle_expired_bookings", { p_client_id: clientId });
       }
       const [
