@@ -1468,45 +1468,9 @@ async function upsertClientPackageWithReset(clientId, pkg) {
       }
     }
 
-    async function loadAdventurePortalData(clientId) {
-      const [
-        { data: client },
-        { data: pkgs },
-        { data: logs },
-        { data: orders },
-        { data: bookings },
-        { data: loyaltyRow }
-      ] = await Promise.all([
-        sb.from("clients").select("*").eq("id", clientId).single(),
-        sb.from("client_packages").select("*").eq("client_id", clientId).order("purchased_at", { ascending: false }),
-        sb.from("client_weight_logs").select("*").eq("client_id", clientId).order("recorded_on", { ascending: false }).order("created_at", { ascending: false }),
-        sb.from("client_package_orders").select("*").eq("client_id", clientId).order("created_at", { ascending: false }),
-        sb.from("class_bookings")
-          .select("id, schedule_id, status, booked_at, class_schedules(id, session_date, start_time, duration_mins, class_name, instructor)")
-          .eq("client_id", clientId)
-          .eq("status", "booked")
-          .order("booked_at", { ascending: false }),
-        sb.from("loyalty_settings").select("reward_5_title, reward_10_title").eq("id", 1).maybeSingle()
-      ]);
+    let attendanceRealtimeChannel = null;
 
-      if (!client) {
-        logoutAdventureClient();
-        return;
-      }
-
-      activeClientSession = client;
-      document.getElementById("adventure-login-gate").classList.add("hidden");
-      document.getElementById("adventure-dashboard").classList.remove("hidden");
-
-      document.getElementById("adv-client-name").textContent = client.full_name;
-      document.getElementById("adv-client-phone").textContent = client.phone_display;
-      if (client.height_cm) document.getElementById("adv-height-input").value = client.height_cm;
-
-      let attendanceRealtimeChannel = null;
-
-      subscribeAttendanceRealtime(client.id);
-
-      function showClientCheckinToast(message) {
+    function showClientCheckinToast(message) {
       let toast = document.getElementById("client-checkin-toast");
       if (!toast) {
         toast = document.createElement("div");
@@ -1540,13 +1504,68 @@ async function upsertClientPackageWithReset(clientId, pkg) {
             table: "attendance_logs",
             filter: `client_id=eq.${clientId}`
           },
+          async (payload) => {
+            const src = payload?.new?.scan_source || "";
+            if (src === "auto_expired_booking") {
+              showClientCheckinToast("Class slot ended without QR scan — 1 session deducted & +1 loyalty stamp recorded.");
+            } else {
+              showClientCheckinToast("Enjoy your lovely class & you get 1 loyalty stamp");
+            }
+            await loadAdventurePortalData(clientId, { skipSettle: true });
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "clients",
+            filter: `id=eq.${clientId}`
+          },
           async () => {
-            showClientCheckinToast("Enjoy your lovely class &amp; you get 1 loyalty stamp");
-            await loadAdventurePortalData(clientId);
+            await loadAdventurePortalData(clientId, { skipSettle: true });
           }
         )
         .subscribe();
     }
+    
+    async function loadAdventurePortalData(clientId) {
+    if (!opts.skipSettle) {
+        await sb.rpc("rpc_settle_expired_bookings", { p_client_id: clientId });
+      }
+      const [
+        { data: client },
+        { data: pkgs },
+        { data: logs },
+        { data: orders },
+        { data: bookings },
+        { data: loyaltyRow }
+      ] = await Promise.all([
+        sb.from("clients").select("*").eq("id", clientId).single(),
+        sb.from("client_packages").select("*").eq("client_id", clientId).order("purchased_at", { ascending: false }),
+        sb.from("client_weight_logs").select("*").eq("client_id", clientId).order("recorded_on", { ascending: false }).order("created_at", { ascending: false }),
+        sb.from("client_package_orders").select("*").eq("client_id", clientId).order("created_at", { ascending: false }),
+        sb.from("class_bookings")
+          .select("id, schedule_id, status, booked_at, class_schedules(id, session_date, start_time, duration_mins, class_name, instructor)")
+          .eq("client_id", clientId)
+          .eq("status", "booked")
+          .order("booked_at", { ascending: false }),
+        sb.from("loyalty_settings").select("reward_5_title, reward_10_title").eq("id", 1).maybeSingle()
+      ]);
+
+      if (!client) {
+        logoutAdventureClient();
+        return;
+      }
+
+      activeClientSession = client;
+      document.getElementById("adventure-login-gate").classList.add("hidden");
+      document.getElementById("adventure-dashboard").classList.remove("hidden");
+
+      document.getElementById("adv-client-name").textContent = client.full_name;
+      document.getElementById("adv-client-phone").textContent = client.phone_display;
+      subscribeAttendanceRealtime(client.id)
+      if (client.height_cm) document.getElementById("adv-height-input").value = client.height_cm;
       
       // 1. Active Packages + QR + Valid Until
       const pkgList = pkgs || [];
@@ -1597,7 +1616,13 @@ async function upsertClientPackageWithReset(clientId, pkg) {
   
       // 2. Booked Class Slots + Cancel >= 12 Hours
       const bookingsBox = document.getElementById("adv-bookings-list");
-      const bookingList = bookings || [];
+      const bookingList = (bookings || []).filter(b => {
+        const sched = b.class_schedules || {};
+        const startDt = parseSessionDateTime(sched.session_date, sched.start_time);
+        if (!startDt) return true;
+        const hideAfterMs = startDt.getTime() + 60 * 60 * 1000; // +1 jam dari jam mulai
+        return Date.now() < hideAfterMs;
+      });
       if (bookingsBox) {
         bookingsBox.innerHTML = bookingList.length ? bookingList.map(b => {
           const sched = b.class_schedules || {};
@@ -1994,7 +2019,13 @@ async function resetLoyaltyCard() {
         height: 110
       });
     }
-
+    
+    setInterval(async () => {
+      if (activeClientSession?.id) {
+        await loadAdventurePortalData(activeClientSession.id);
+      }
+    }, 60 * 1000);
+    
     loadClassSchedules();
     loadClassPackages();
     loadFromSupabase();
